@@ -1,0 +1,4800 @@
+{
+  "version": 2,
+  "profile": {
+    "brandName": "Ellay",
+    "heroGreeting": "HELLO，我是",
+    "heroSubtitle": "深耕设计 / 产品16年+，从UI · 视觉 到 产品 · AI智能，全赛道闭环经验高手",
+    "heroRotatingIdentities": [
+      "李超Ellay",
+      "李一轩",
+      "UX设计师",
+      "产品设计师"
+    ],
+    "roleLine": "UX / Product Designer · 16年+ · 教育 × AI × SaaS",
+    "statusLine": "Yantai / Shanghai · 开放机会",
+    "phone": "188 1051 2527",
+    "email": "ellay2627@126.com",
+    "feishuPortfolioUrl": "https://my.feishu.cn/docx/BVLndWUbJowcOlxo6aictD4AnRd?from=from_copylink",
+    "feishuResumeUrl": "https://my.feishu.cn/docx/Uum0dmChuoWv9LxI9racjqYenqf",
+    "githubUrl": "https://github.com/ellay2627-bit/MyPortfolio",
+    "legacySiteUrl": "https://www.ellay.top/"
+  },
+  "heroConfig": {
+    "orbitalWorkIds": [
+      "work-1778497760985",
+      "work-1778498342494",
+      "w-mxho0fy2"
+    ]
+  },
+  "selectedWorkConfig": {
+    "workIds": [
+      "work-1778497760985",
+      "work-1778498342494",
+      "w-mxho0fy2",
+      "work-1778498094298",
+      "work-1776770500445",
+      "work-1778498670904",
+      "work-onebox-app",
+      "work-ai-portfolio-cocreation"
+    ]
+  },
+  "works": [
+    {
+      "id": "work-1778497760985",
+      "code": "01",
+      "legacySlug": "1778497760985",
+      "published": true,
+      "title": "中小学育小苗智能体助手2.0",
+      "summary": "借助AI能力，进一步为教师/学生/家长 提供“资源搜索、资源推荐、课程问答、步骤答题”等功能升级",
+      "category": "AI探索",
+      "client": "网龙网络科技 ｜ 教育部电化教育馆",
+      "year": "2025",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "AI 产品",
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778497760985-cover.jpg",
+      "coverBanner": "/images/works/03-mxhphbeo-t9be.jpg",
+      "coverAlt": "中小学育小苗智能体助手2.0",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [
+        {
+          "label": "中小学产品官网",
+          "url": "https://basic.smartedu.cn/"
+        },
+        {
+          "label": "小苗复盘",
+          "url": "https://h025nts2q7s.feishu.cn/wiki/LKy6wK61ki27vzkWRJ5cGS7Rn5g?from=from_copylink"
+        }
+      ],
+      "meta": {
+        "project": "中小学育小苗智能体助手2.0",
+        "industry": "网龙网络科技",
+        "year": "2025",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778497760985-0",
+          "type": "paragraph",
+          "text": "全域诊断： 通过全局路径走查，针对性修复用户在使用 AI 能力时的认知偏差与操作断点。"
+        },
+        {
+          "id": "p-1778497760985-1",
+          "type": "paragraph",
+          "text": "人设重塑： 定义“育小苗”IP 场景化人格，构建一套视觉、语感、交互高度统一的情感化体系。"
+        },
+        {
+          "id": "p-1778497760985-2",
+          "type": "paragraph",
+          "text": "范式落地： 引入 RICH交互范式*，制定AI专属交互体验及设计规范，确保快捷、有效、有温度的交互体验。"
+        },
+        {
+          "id": "img-1778497760985-1",
+          "type": "image",
+          "src": "/images/works/work-1778497760985-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778497760985-2",
+          "type": "image",
+          "src": "/images/works/work-1778497760985-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778497760985-3",
+          "type": "image",
+          "src": "/images/works/work-1778497760985-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778497760985-4",
+          "type": "image",
+          "src": "/images/works/work-1778497760985-media-4.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "AI探索",
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "w-mxho0fy2",
+      "code": "5",
+      "published": true,
+      "title": "EduCore AI创作工具",
+      "summary": "面向大众与学生的 AI 创作平台，支持多种创作，兼顾青少年 AI 学习、课后自学与兴趣拓展；AI 作为创作脚手架，不直接生成作业、作文、考试成品。",
+      "category": "AI探索",
+      "categories": [
+        "AI探索",
+        "UX/UI",
+        "产品设计"
+      ],
+      "client": "教育 / AI",
+      "year": "2026",
+      "roleTag": "UX / Product Design",
+      "capabilities": [
+        "产品设计",
+        "AI 产品"
+      ],
+      "coverSquare": "/images/works/data-mxho70o6-ayh9.jpg",
+      "coverBanner": "/images/works/new01-ec-mxho765o-nhiw.jpg",
+      "coverAlt": "新作品 31",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看项目演示",
+      "meta": {
+        "project": "EduCore AI创作工具",
+        "industry": "教育 / AI",
+        "year": "2026",
+        "role": "主设计师 / 全链路体验架构",
+        "platform": "Web ",
+        "deliverables": "体验架构、交互原型、视觉规范"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "V1 早期方案",
+          "rejectedReason": "初期探索版本与问题拆解",
+          "finalTitle": "V2 终稿方案",
+          "finalReason": "最终落地结构与体验提升"
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "blk-mxho0fy2",
+          "type": "paragraph",
+          "text": "在本案中，每个步骤均与AI协作，当下并不缺少使用AI的技巧，反而缺少的是把时间从重复执行转向“理解 → 发现 → 判断 → 优化 → 验证”的套路"
+        },
+        {
+          "id": "blk-mxho8z5i-gcep",
+          "type": "image",
+          "src": "/images/works/new02-ec-mxho8yp6-w6mc.jpg",
+          "caption": ""
+        },
+        {
+          "id": "blk-mxho90op-lyjs",
+          "type": "image",
+          "src": "/images/works/new03-ec-mxho8z5i-7l0y.jpg",
+          "caption": ""
+        },
+        {
+          "id": "blk-mxho9obf-4hg9",
+          "type": "device_preview",
+          "device": "desktop",
+          "src": "/images/works/img-mxhocj8h-g6c1.jpg",
+          "title": "成长档案",
+          "caption": "",
+          "screenLabel": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "externalLinks": [
+        {
+          "label": "产品设计思路与prd文档",
+          "url": "https://my.feishu.cn/wiki/MAaXwEWBTi6aKEkAoRXcnQeDnXe?from=from_copylink"
+        }
+      ]
+    },
+    {
+      "id": "work-1778498342494",
+      "code": "02",
+      "legacySlug": "1778498342494",
+      "published": true,
+      "title": "中小学教师备授课工具",
+      "summary": "用数字化工具为教师减负、 为学生提效，并为教学决策提供简单有效的数据支持。",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2025",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778498342494-cover.jpg",
+      "coverBanner": "/images/works/work-1778498342494-cover.jpg",
+      "coverAlt": "中小学教师备授课工具",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [
+        {
+          "label": "2.0产品文档",
+          "url": "https://h025nts2q7s.feishu.cn/wiki/QrhGw5RlCitHwzk3psvcoFBvnHe?from=from_copylink"
+        },
+        {
+          "label": "授课工具探索",
+          "url": "https://h025nts2q7s.feishu.cn/wiki/O9PswbsUbimbl7ki5TRcEhbLnsf?from=from_copylink"
+        }
+      ],
+      "meta": {
+        "project": "中小学教师备授课工具",
+        "industry": "网龙网络科技",
+        "year": "2025",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778498342494-0",
+          "type": "paragraph",
+          "text": "依托AI辅助，高效处理复杂、模糊的业务需求，快速完成分析、整合、原型/PRD输出，让产品从想法到落地更高效、更精准。"
+        },
+        {
+          "id": "p-1778498342494-1",
+          "type": "paragraph",
+          "text": "以“备课包”资源为底座，AI为提效引擎，实现“数据驱动 - 结构化备课 - 一键授课”闭环的教师一体化生产力平台；减轻教师负担、规范教学流程、平衡教育资源、数据驱动教学。"
+        },
+        {
+          "id": "img-1778498342494-0",
+          "type": "image",
+          "src": "/images/works/work-1778498342494-media-0.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498342494-1",
+          "type": "image",
+          "src": "/images/works/work-1778498342494-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498342494-2",
+          "type": "image",
+          "src": "/images/works/work-1778498342494-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498342494-3",
+          "type": "image",
+          "src": "/images/works/work-1778498342494-media-3.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计",
+        "AI探索"
+      ]
+    },
+    {
+      "id": "work-onebox-app",
+      "code": "4",
+      "legacySlug": "onebox-app",
+      "published": true,
+      "title": "万能盒 OneBox · AI 智能记录与微学习陪练 App",
+      "summary": "从「只记不看」到「记下来，理清楚，随时学」——聚焦移动端轻量化多模态快记、0.85 置信度意图分流与 3 分钟微学习闭环的 0→1 产品及 UX 设计复盘。",
+      "category": "AI探索",
+      "categories": [
+        "AI探索",
+        "UX/UI",
+        "产品设计"
+      ],
+      "client": "AI 原生效率产品（0→1 规划与移动端设计）",
+      "year": "2026",
+      "roleTag": "UX 设计 · 产品架构",
+      "capabilities": [
+        "AI 产品"
+      ],
+      "coverSquare": "/images/works/work-31-cover.webp",
+      "coverBanner": "/images/works/work-31-banner.webp",
+      "coverAlt": "万能盒 OneBox App 移动端核心界面与 3D 图标总览",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "",
+      "externalLinks": [],
+      "meta": {
+        "project": "万能盒 OneBox — AI 智能记录 + 微学习陪练平台（App 端）",
+        "industry": "AI 效率工具 / 个人知识内化与陪练",
+        "year": "2026",
+        "role": "产品体验构想 & 移动端 UX/UI 全案设计",
+        "platform": "iOS / Android 移动端（App 核心端）",
+        "deliverables": "前期 UX 架构推演 · PRD 核心链路定义 · App 全模块高保真方案"
+      },
+      "backgroundAndProblem": {
+        "summary": "市面上不缺记录工具，也不缺待办清单和学习软件，但日常使用里一直存在三个断层：打开传统笔记软件光建文件夹、选分类就能把一闪而过的念头耗光；好不容易录完一段语音或会议，出来的往往是一整坨夹杂口癖的逐字稿，根本没法直接复用；更常见的是，文章收藏了几百篇、笔记记了一大堆，过一周再看跟没记一样。做「万能盒 OneBox」的初衷很简单——不想再造一个让用户去填空的重型数据库，而是想试着让 AI 在后台先把整理、分流和消化拆解的活干完，把用户留给「随手记一下」和「每天花几分钟真学会」这两件最轻的事。",
+        "painPoints": [
+          "传统笔记建目录、打标签的心智负担重，通勤或开会途中的碎片灵感往往还没写完就被打断",
+          "纯语音 ASR 转写结果充斥口头禅与长段流水账，没有结构化摘要和后续动作指引，记完即积灰",
+          "「记录」与「学习/行动」完全割裂：备忘录里的会议纪要不会自动进日程，好文章也不会自己变成可复习的练习"
+        ],
+        "constraints": [
+          "移动端核心交互必须够轻：从打开到完成录入控制在 2 步以内，首页不设任何空目录概念，永远「先记录、后整理」",
+          "AI 自动判定必须守住边界：既不能让用户觉得要自己手动调参数，又不能因为大模型幻觉擅自往用户日历里乱写误触发"
+        ]
+      },
+      "roleAndResponsibility": {
+        "leadRole": "负责万能盒 OneBox 前期 UX 心智取舍、产品核心信息架构梳理，以及 App 端从引导、多模态快记、AI 结构化解析、微学习陪练到日程待办和隐私资产管理的完整交互与视觉落地。",
+        "collaborators": "围绕「快记 vs 学看」的定位权重推演、1.6 万字 PRD 业务规则校准，以及 09/20 至 10/09 多轮设计走查与体感调优。",
+        "decisionBoundary": "前期推演里最关键的一次拍板，是明确「重记不重管，首页只围绕一个高优先级录入动作展开」；同时在 AI 分流处以「0.85 置信度阈值」划清人机决策边界，高置信自动静默入流，存疑则退回原文对照并把最终修改权交还给用户。"
+      },
+      "designProcess": {
+        "steps": [
+          {
+            "step": "01",
+            "title": "先争论「核心定位」，再定底 Tab 骨架",
+            "description": "前期思考时在「重点在快记」与「重点在学/看」之间反复拉扯：如果一开始就堆满学习中心、日程表和设置项，新用户根本记不起来。最终收敛为「记录—学习—日程待办—我的」四底 Tab，首屏把视觉焦点完全让给录音与快记。"
+          },
+          {
+            "step": "02",
+            "title": "把 AI 的「理解与兜底」做成可见交互",
+            "description": "不让大模型只吐一段总结完事，而是把结构化后的「AI 总结 / 原稿对照」做在同一页切换，把会议里识别出的日程、待办和学习主题做成可一键「录入 / 移出」的轻卡片，既能直接用，也随时能改。"
+          },
+          {
+            "step": "03",
+            "title": "用几轮真实「挑刺」磨顺交互手感",
+            "description": "从 09/20 到 10/09 陆续补全了键盘内嵌语音听写 Toggle（借鉴微信输入直觉）、回忆卡 3D 物理翻转与轻 Toast 替代二次弹窗、以及首次进入的流程引导，把概念稿一点点修成了能日常顺手点开的 App。"
+          }
+        ],
+        "rejectedComparison": {
+          "rejectedTitle": "纯流水逐字稿视角（原稿对照）",
+          "rejectedReason": "早期如果只做语音转文本，整屏都是带时间戳的口语长句。虽然支持按播放进度高亮当前段落方便核对原文，但如果每次回顾都要从头读完十几分钟的口述，复用效率依然很低。",
+          "finalTitle": "结构化意图分流视图（AI 总结）",
+          "finalReason": "保留顶部一键切回「原稿对照」兜底核验，默认首屏直接呈现去口癖的核心摘要、推荐标签、自动抽取的日程/待办录入卡与推荐微学习任务，让一条记录直接长出后续行动。",
+          "beforeImage": "/images/works/work-31-before-raw.webp",
+          "afterImage": "/images/works/work-31-after-ai.webp"
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "w31-h1",
+          "type": "heading",
+          "kicker": "01 · ORIGIN & TRADE-OFFS",
+          "text": "先解决一个最真实的问题：到底做「工具箱」还是做「顺手的入口」？"
+        },
+        {
+          "id": "w31-p1",
+          "type": "paragraph",
+          "text": "动手画界面之前，我在前期 UX 思考文档里其实自己跟自己吵了一架：笔记工具大家手机里都有，如果万能盒只是在录音、粘贴链接旁边再塞进待办、日历、题库和设置，那它很快就会变成又一个让人点开就犯懒的重型软件。\n\n在梳理了几轮用户路径后，我先把产品节奏锚死在两条底线上：第一，首页绝对不出现「空文件夹」或「选目录」，遵循「先记录、后整理」，首次进入用游客模式直接能记，把所有阻碍动嘴/动手的步骤压到 2 步以内；第二，AI 不是只在旁边陪聊的对话框，而是躲在背后默默把「一条杂乱输入」拆解成文稿、日程、待办和学习卡的后台引擎。"
+        },
+        {
+          "id": "w31-cards-1",
+          "type": "key_cards",
+          "kicker": "CORE ARCHITECTURE",
+          "heading": "围绕移动端高频碎片场景收拢的三条产品原则",
+          "columns": 3,
+          "cards": [
+            {
+              "index": "01",
+              "title": "输入 ≤ 2 步 · 首页零目录",
+              "description": "打开即聚焦底部主录入区，支持长按快录、剪贴板自动识别与 09/23 迭代补齐的键盘内嵌语音听写 Toggle，不让分类逻辑打断灵感。"
+            },
+            {
+              "index": "02",
+              "title": "0.85 置信度路由与兜底",
+              "description": "当 ASR 转写与意图识别置信度均 ≥ 0.85 时静默归类；一旦存疑则退回结构化文稿留存，顶部常驻「AI 总结 / 原稿对照」防误判。"
+            },
+            {
+              "index": "03",
+              "title": "从「收藏」到「内化」闭环",
+              "description": "一条好内容不止步于存进「回顾」，还能直接拆成 3 分钟开局任务、5 题即时测验与支持真实物理翻转的艾宾浩斯回忆卡。"
+            }
+          ]
+        },
+        {
+          "id": "w31-h2",
+          "type": "heading",
+          "kicker": "02 · CAPTURE & ROUTING",
+          "text": "零阻力快记入口：从一瞬灵感到多意图并行分发"
+        },
+        {
+          "id": "w31-media-1",
+          "type": "media_text",
+          "layout": "image-left",
+          "src": "/images/works/work-31-media-capture.webp",
+          "title": "克制的首屏留白与「先记后理」节奏",
+          "text": "视觉上刻意用浅天蓝呼吸感渐变配纯白卡片，把多余的仪表盘全收进二级Tab。主界面只留一个干净的「快速记录 我的一瞬灵感」焦点和底部大录音按钮，外圈辅以文本、链接与文件入口。\n\n09/29 与 10/09 迭代中又补入了一张极轻的首次引导卡片，用一句直观的话讲清「快记可生成学习主题、任务与知识卡，也能提日程待办」，看完即关、不再反复打扰；文本快记顶部则会自动嗅探剪贴板已复制内容，点一下直接送进星标解析环。"
+        },
+        {
+          "id": "w31-ba-1",
+          "type": "before_after",
+          "beforeSrc": "/images/works/work-31-before-raw.webp",
+          "afterSrc": "/images/works/work-31-after-ai.webp",
+          "beforeLabel": "原稿对照 · 音频时间戳流水",
+          "afterLabel": "AI 总结 · 结构化摘要与标签",
+          "caption": "左右拖动滑杆对比同一次会议录音在「原稿对照」与「AI 总结」双模式下的信息组织方式（详情页支持一键切换核对原文，防止 AI 误解原意）",
+          "aspectRatio": "4/3"
+        },
+        {
+          "id": "w31-h3",
+          "type": "heading",
+          "kicker": "03 · INTERACTIVE DETAIL FLOW",
+          "text": "一条记录落下来之后，真正在手机里是怎么流转的？"
+        },
+        {
+          "id": "w31-p2",
+          "type": "paragraph",
+          "text": "这是整个 App 最核心的一张长页面：AI 解析完一场 13 分钟的会议或一段随口思考后，页面按阅读优先级依次铺开「推荐标签 → 核心摘要 → 分段正文 → 日程录入 → 待办录入 → AI 推荐转换学习任务」。\n\n在 09/20 的细节优化里，我专门简化了日程和待办的采纳操作——取消了勾选框配大弹窗的笨重路径，直接做成可点文字按钮的「录入 / 移出」双态切换；下方紧接原始录音播放条，随时核对原声、分享或保存。你可以在下方手机外壳内直接上下滑动，体验完整单页长流。"
+        },
+        {
+          "id": "w31-device-1",
+          "type": "device_preview",
+          "device": "phone",
+          "src": "/images/works/work-31-phone-long.webp",
+          "title": "「共同讨论的会议」AI 结构化详情完整交互流",
+          "screenLabel": "OneBox · AI 总结与意图分流页",
+          "caption": "在黑色手机容器内上下滑动，可完整浏览从摘要、日程待办一键录入到学习任务转换与底部原声回放的完整结构"
+        },
+        {
+          "id": "w31-h4",
+          "type": "heading",
+          "kicker": "04 · LEARNING LOOP & EXECUTION",
+          "text": "让「学着玩」真正落地，同时接住日常的日程和待办"
+        },
+        {
+          "id": "w31-p3",
+          "type": "paragraph",
+          "text": "早期思考时我一度纠结要不要把日程、待办砍掉，只保留记录和学习；但在梳理真实工作流后发现，人录完一段语音，一半是要紧的日程和待办，另一半才是值得沉淀的知识。如果这两条线分开装进两个 App，用户还是得来回搬运。于是后半段结构把「微学习闭环」和「日程待办执行」接在同一套记录源头之下——所有任务和日程下面都会轻量标注一行「提取自某条快记」，让每件事都能顺藤摸瓜找回当时讨论的上下文。"
+        },
+        {
+          "id": "w31-pair-1",
+          "type": "image_pair",
+          "leftSrc": "/images/works/work-31-pair-learn.webp",
+          "leftCaption": "学习闭环：在学主题清单、5 题即时测验（对错高亮与错题一键转卡）及 09/20 改版的 3D 回忆卡池",
+          "rightSrc": "/images/works/work-31-pair-schedule.webp",
+          "rightCaption": "日程与待办：日/周双视图自动标注来源快记，会议录音识别出的多条行动项可一次批量勾选写入待办"
+        },
+        {
+          "id": "w31-h5",
+          "type": "heading",
+          "kicker": "05 · GROWTH, PRIVACY & DESIGN ITERATIONS",
+          "text": "沉淀可见的成长反馈，以及写在角落里的交互细节复盘"
+        },
+        {
+          "id": "w31-img-growth",
+          "type": "image",
+          "src": "/images/works/work-31-gallery-growth.webp",
+          "caption": "从学习日历热力与打卡趋势、多模态快记资产分布（语音/文本/文件/链接），到明确标注 AES-256 加密隔离的最小化权限设置"
+        },
+        {
+          "id": "w31-p4",
+          "type": "paragraph",
+          "text": "回头看 Figma 画布里标红的一块块「09/20 优化」「09/23 优化」「09/28 优化」「09/29 优化」，很多真正让产品变顺手的改动，都不是当初写 PRD 时拍脑袋想出来的，而是在把几十张高保真界面摆在一起连线走查时才发现的毛刺：\n\n1）关于「轻反馈替代打断弹窗」：最初做知识卡移除和日程录入时，我习惯性地画了一整套二次确认 Dialog；放到连续滑动里走查两遍就发现太打断节奏了。09/20 直接改成黑色轻 Toast（「此学习卡已移除」）和行内「录入 / 移出」翻转，容错靠撤销和可逆状态兜住，而不是弹框盘问用户。\n\n2）关于「卡片翻转必须有真实物理感」：回忆卡最初只是几张错落叠放的平面白卡，缺少翻开看答案时的空间预期；09/20 专门标红要求做真实 3D 左右切换和翻面动效，正面只留核心问题和三种掌握程度表情（完全忘了 / 有点模糊 / 依然记得），翻过去才是基于置信度规则的答案拆解与生活化类比。\n\n3）关于「编辑态与阅读态的克制」：09/28 优化编辑态时，果断拿掉了底部的分享和次要快捷栏，顶部直接变成「取消 / 完成」，让改稿时眼里只有内容本身。\n\n4）关于「隐私感也是效率工具的信任门槛」：个人中心专门把 AES-256 本地隔离承诺与通知、麦克风、日历、剪贴板等 6 项最小化授权开关透明化摆出来——既然主打随时听、随时识别剪贴板，就必须把开关和知情权老老实实交给用户。"
+        },
+        {
+          "id": "w31-quote-1",
+          "type": "quote",
+          "text": "AI 时代做效率工具，难点早就不在怎么调用大模型总结，而在于怎么用克制的界面管住膨胀的功能欲——把输入压到两步，把整理藏到后台，只在需要人类拿主意的地方留一道温柔的确认门槛。",
+          "source": "万能盒 OneBox 移动端 UX 复盘手记 · 2026"
+        }
+      ],
+      "outcomes": [
+        {
+          "value": "≤ 2 步",
+          "label": "多模态极速录入路径",
+          "note": "无空文件夹与目录前置，支持语音/文本/链接/文件直达 AI 解析"
+        },
+        {
+          "value": "≥ 0.85",
+          "label": "意图识别静默分流阈值",
+          "note": "高置信直接拆解日程待办，存疑降级文稿并常驻原稿对照"
+        },
+        {
+          "value": "4 轮实测",
+          "label": "09/20–10/09 关键体验迭代",
+          "note": "完成 3D 翻卡、轻 Toast 反馈、键盘语音 Toggle 与引导闭环调优"
+        }
+      ],
+      "feedbackQuote": {
+        "text": "先用「重记不重管」把人的真实想法和声音接住，再让 AI 顺理成章把它们变成能执行、能消化的小步子——这是万能盒从最初文档里长出来的核心秩序。",
+        "source": "Ellay · 万能盒 OneBox 产品设计复盘"
+      }
+    },
+    {
+      "id": "work-1778498094298",
+      "code": "03",
+      "legacySlug": "1778498094298",
+      "published": true,
+      "title": "赞赞来客小程序",
+      "summary": "本地生活团购 + 积分生态SaaS小程序，以消费攒积分、积分兑好物形成商业闭环，赋能实体商户经营，同时让用户消费可沉淀、可兑礼，实现平台、商户、用户三方共赢。",
+      "category": "UX/UI",
+      "client": "赞赞来客",
+      "year": "2023",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "小程序设计"
+      ],
+      "coverSquare": "/images/works/work-1778498094298-cover.jpg",
+      "coverBanner": "/images/works/08-mxhpt2b3-ccal.jpg",
+      "coverAlt": "赞赞来客小程序",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "赞赞来客小程序",
+        "industry": "赞赞来客",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778498094298-0",
+          "type": "paragraph",
+          "text": "积分钱包："
+        },
+        {
+          "id": "p-1778498094298-1",
+          "type": "paragraph",
+          "text": "构建融合多企业数据的积分管理系统，统一管理和高效流通线上线下消费积分，提升用户粘性与企业合作。"
+        },
+        {
+          "id": "p-1778498094298-2",
+          "type": "paragraph",
+          "text": "赞赞来客团购/本地生活/电商："
+        },
+        {
+          "id": "p-1778498094298-3",
+          "type": "paragraph",
+          "text": "以小程序为载体，聚焦本地生活，为商家提供多模式销售与履约服务。"
+        },
+        {
+          "id": "img-1778498094298-1",
+          "type": "image",
+          "src": "/images/works/work-1778498094298-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498094298-2",
+          "type": "image",
+          "src": "/images/works/work-1778498094298-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498094298-3",
+          "type": "image",
+          "src": "/images/works/work-1778498094298-media-3.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1778507025867",
+      "code": "04",
+      "legacySlug": "1778507025867",
+      "published": true,
+      "title": "中小学智慧教育数据可视化",
+      "summary": "利用数据可视组件，搭建可视化大屏，结合动态效果让数据更灵动、可视性更佳",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2024",
+      "roleTag": "其他 · UX设计 · 动态设计",
+      "capabilities": [
+        "数据可视化",
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778507025867-cover.jpg",
+      "coverBanner": "/images/works/work-1778507025867-cover.jpg",
+      "coverAlt": "中小学智慧教育数据可视化",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "中小学智慧教育数据可视化",
+        "industry": "网龙网络科技",
+        "year": "2024",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "其他 · UX设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778507025867-0",
+          "type": "paragraph",
+          "text": "方案将海量、零散的教育底层数据转化为直观的视觉图谱，实现从宏观态势感知到微观细节下钻的无缝衔接，让决策真正做到有据可依、全局在握。"
+        },
+        {
+          "id": "img-1778507025867-0",
+          "type": "image",
+          "src": "/images/works/work-1778507025867-media-0.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507025867-1",
+          "type": "image",
+          "src": "/images/works/work-1778507025867-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507025867-2",
+          "type": "image",
+          "src": "/images/works/work-1778507025867-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507025867-3",
+          "type": "image",
+          "src": "/images/works/work-1778507025867-media-3.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1778498670904",
+      "code": "05",
+      "legacySlug": "1778498670904",
+      "published": true,
+      "title": "国家智慧教育读书平台",
+      "summary": "告别千篇一律的“G端感”与刻板印象，本方案以新中式极简笔触重塑门户视觉，通过精致的3D纸雕插画和呼吸感设计，证明了G端产品亦能拥有超脱平庸、清新脱俗的人文意蕴。",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2024",
+      "roleTag": "UX设计 · 动态设计",
+      "capabilities": [
+        "UX 设计",
+        "创意视觉"
+      ],
+      "coverSquare": "/images/works/work-1778498670904-cover.jpg",
+      "coverBanner": "/images/works/work-1778498670904-cover.jpg",
+      "coverAlt": "国家智慧教育读书平台",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "国家智慧教育读书平台",
+        "industry": "网龙网络科技",
+        "year": "2024",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778498670904-0",
+          "type": "paragraph",
+          "text": "打造国家智慧教育读书平台2.0版，增加平台功能和场景建设，以数字化支撑青少年学生读书行动"
+        },
+        {
+          "id": "p-1778498670904-1",
+          "type": "paragraph",
+          "text": "全面契合书香校园建设、阅读资源优化、阅读素养培育、科技赋能阅读创新、阅读成果展示转化五大工程实施需求。"
+        },
+        {
+          "id": "v-1778498670904-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1SHR9BuER6?t=2.3",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498670904-1",
+          "type": "image",
+          "src": "/images/works/work-1778498670904-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498670904-2",
+          "type": "image",
+          "src": "/images/works/work-1778498670904-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498670904-3",
+          "type": "image",
+          "src": "/images/works/work-1778498670904-media-3.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1778498879461",
+      "code": "06",
+      "legacySlug": "1778498879461",
+      "published": true,
+      "title": "Sandbox FX 产品落地页",
+      "summary": "网龙华渔成功收购promethean，基于这一历史性合作，结合新型互动课堂的衍生，我们决定做点不一样的创新",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2023",
+      "roleTag": "UX设计 · 动态设计 · 视觉设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778498879461-cover.jpg",
+      "coverBanner": "/images/works/work-1778498879461-cover.jpg",
+      "coverAlt": "Sandbox FX 产品落地页",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "Sandbox FX 产品落地页",
+        "industry": "网龙网络科技",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计 · 动态设计 · 视觉设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778498879461-0",
+          "type": "paragraph",
+          "text": "我们为网龙脑洞教育产品沙盘sandboxFX设计一则不一样的产品介绍官网。"
+        },
+        {
+          "id": "p-1778498879461-1",
+          "type": "paragraph",
+          "text": "在一周时间内，我们产出多个idea，最终用最简单最吸睛的方式完美交付并如期上线。"
+        },
+        {
+          "id": "v-1778498879461-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1cY5x6mE9M?t=2.6",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-1",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-1.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-2",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-2.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-3",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-4",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-5",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-6",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-7",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778498879461-8",
+          "type": "image",
+          "src": "/images/works/work-1778498879461-media-8.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1779086805656",
+      "code": "07",
+      "legacySlug": "1779086805656",
+      "published": true,
+      "title": "Sunyur商越品牌识别系统升级",
+      "summary": "通过系统的推导，尝试提升品牌价值，共赢品牌",
+      "category": "品牌设计",
+      "client": "商越科技",
+      "year": "2022",
+      "roleTag": "视觉设计 · 品牌设计 · 动态设计",
+      "capabilities": [
+        "设计系统"
+      ],
+      "coverSquare": "/images/works/11sunyur-mxhoxm0h-76tv.jpg",
+      "coverBanner": "/images/works/12sunyur-mxhogi6u-i6f4.jpg",
+      "coverAlt": "Sunyur商越品牌识别系统升级",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [
+        {
+          "label": "商越官网",
+          "url": "https://www.sunyur.com/"
+        }
+      ],
+      "meta": {
+        "project": "Sunyur商越品牌识别系统升级",
+        "industry": "商越科技",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 品牌设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1779086805656-0",
+          "type": "paragraph",
+          "text": "商越Sunyur创立三周年之际，品牌策略调整，品牌识别系统急需升级，打造一套更符合品牌特征的VI体系，并协助其传达更多品牌价值。"
+        },
+        {
+          "id": "p-1779086805656-1",
+          "type": "paragraph",
+          "text": "本设计于当年发布会正式宣发落地。"
+        },
+        {
+          "id": "v-1779086805656-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV15mLF6NEr6?t=2.0",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-1",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-2",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-2.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-3",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-4",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-4.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-5",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-5.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-7",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-7.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-8",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-8.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-9",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-9.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-10",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-10.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1779086805656-11",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-11.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-1778506874277",
+      "code": "08",
+      "legacySlug": "1778506874277",
+      "published": true,
+      "title": "UED视觉升级 数字分身",
+      "summary": "UED 团队‘专业可信且充满探索欲’的年轻化品牌心智",
+      "category": "品牌设计",
+      "client": "独立 / 商业项目",
+      "year": "2023",
+      "roleTag": "品牌设计 · 动态设计",
+      "capabilities": [
+        "设计系统"
+      ],
+      "coverSquare": "/images/works/work-1778506874277-cover.webp",
+      "coverBanner": "/images/works/work-1778506874277-cover.webp",
+      "coverAlt": "UED视觉升级 数字分身",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "UED视觉升级 数字分身",
+        "industry": "独立 / 商业项目",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "品牌设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778506874277-0",
+          "type": "paragraph",
+          "text": "以极致圆润的几何字符为核心容器，通过多维材质的动态演绎，重塑 UED 团队‘专业可信且充满探索欲’的年轻化品牌心智；"
+        },
+        {
+          "id": "p-1778506874277-1",
+          "type": "paragraph",
+          "text": "打破静态符号边界，构建‘万物皆可 UED’的容器化视觉系统，诠释设计中台多元多变、兼容并蓄的生命力。"
+        },
+        {
+          "id": "img-1778506874277-0",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-1",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-2",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-3",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-4",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-4.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-5",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-6",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-7",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-8",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-8.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-9",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-9.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-10",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-10.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-11",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-11.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-12",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-12.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-13",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-13.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-14",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-14.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-15",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-15.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506874277-16",
+          "type": "image",
+          "src": "/images/works/work-1778506874277-media-16.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1779276584797",
+      "code": "09",
+      "legacySlug": "1779276584797",
+      "published": true,
+      "title": "国家中小学智慧教育「节令运营」",
+      "summary": "巧妙的把LOGO作为容器，强化节令的同时推广宣传品牌",
+      "category": "品牌设计",
+      "client": "网龙网络科技",
+      "year": "2025",
+      "roleTag": "视觉设计 · 动态设计 · 其他",
+      "capabilities": [
+        "创意视觉"
+      ],
+      "coverSquare": "/images/works/work-1779276584797-cover.jpg",
+      "coverBanner": "/images/works/work-1779276584797-cover.jpg",
+      "coverAlt": "国家中小学智慧教育 - 节令运营",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "国家中小学智慧教育「节令运营」",
+        "industry": "网龙网络科技",
+        "year": "2025",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 动态设计 · 其他"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1779276584797-0",
+          "type": "paragraph",
+          "text": "为做好平台情感化、节日化运营，树立品牌形象，结合国家法定节日、重要纪念日、相关宣传主题等，对国家中小学智慧教育平台进行相关节日主题运营设计。"
+        },
+        {
+          "id": "p-1779276584797-1",
+          "type": "paragraph",
+          "text": "此为本人制定策略与规范，团队根据运营周期各自负责或共同创作。"
+        },
+        {
+          "id": "v-1779276584797-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV13wLU6cEAM?t=2.0",
+          "title": "视频演示 1",
+          "caption": ""
+        },
+        {
+          "id": "v-1779276584797-1",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1DFLU6hEmy?t=2.0",
+          "title": "视频演示 2",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-2",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-3",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-3.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-4",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-4.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-5",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-5.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-6",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-6.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-7",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-7.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-8",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-8.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-9",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-9.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-10",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-10.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-11",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-11.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-12",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-12.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-13",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-13.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-14",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-14.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779276584797-15",
+          "type": "image",
+          "src": "/images/works/work-1779276584797-media-15.png",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1779087549839",
+      "code": "10",
+      "legacySlug": "1779087549839",
+      "published": true,
+      "title": "Sunyur商越官方手册印刷册",
+      "summary": "官方手册可以清晰明了地树立品牌形象，达成共赢",
+      "category": "品牌设计",
+      "client": "商越科技",
+      "year": "2022",
+      "roleTag": "视觉设计 · 其他",
+      "capabilities": [
+        "印刷品设计"
+      ],
+      "coverSquare": "/images/works/work-1779087549839-cover.jpg",
+      "coverBanner": "/images/works/work-1779087549839-cover.jpg",
+      "coverAlt": "Sunyur商越官方手册印刷册",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [
+        {
+          "label": "商越官网",
+          "url": "https://www.sunyur.com/"
+        }
+      ],
+      "meta": {
+        "project": "Sunyur商越官方手册印刷册",
+        "industry": "商越科技",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 其他"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1779087549839-0",
+          "type": "paragraph",
+          "text": "商越是一家新兴的智慧化采购企业，助力企业实现更好的采购价值，创造垂直行业更多的可能。"
+        },
+        {
+          "id": "p-1779087549839-1",
+          "type": "paragraph",
+          "text": "画册采用克制的设计方法。区别传统，简化文案。树立独特克制，自信的品牌理念。"
+        },
+        {
+          "id": "flip-1779087549839-brochure",
+          "type": "flipbook",
+          "title": "Sunyur 商越官方画册 · 互动翻阅版",
+          "caption": "点击封面或向左拖拽翻开阅读；已按真实印刷 1P–20P 顺序拆分页码，合上即回归封面。",
+          "pageAspect": "auto",
+          "pages": [
+            {
+              "src": "/images/works/work-10-flip-01.webp",
+              "label": "封面 1P · 采购数字化全景解决方案"
+            },
+            {
+              "src": "/images/works/work-10-flip-02.webp",
+              "label": "2P · 目录 Contents（左）"
+            },
+            {
+              "src": "/images/works/work-10-flip-03.webp",
+              "label": "3P · 目录 Contents（右）"
+            },
+            {
+              "src": "/images/works/work-10-flip-04.webp",
+              "label": "4P · 01 关于商越"
+            },
+            {
+              "src": "/images/works/work-10-flip-05.webp",
+              "label": "5P · 关于我们愿景与价值观"
+            },
+            {
+              "src": "/images/works/work-10-flip-06.webp",
+              "label": "6P · 02 非生产采购典型痛点"
+            },
+            {
+              "src": "/images/works/work-10-flip-07.webp",
+              "label": "7P · 03 采购数字化全景解决方案"
+            },
+            {
+              "src": "/images/works/work-10-flip-08.webp",
+              "label": "8P · 04 商越产品和服务"
+            },
+            {
+              "src": "/images/works/work-10-flip-09.webp",
+              "label": "9P · 商城采购平台"
+            },
+            {
+              "src": "/images/works/work-10-flip-10.webp",
+              "label": "10P · 采购协同平台"
+            },
+            {
+              "src": "/images/works/work-10-flip-11.webp",
+              "label": "11P · 商越千机阁 PaaS 平台"
+            },
+            {
+              "src": "/images/works/work-10-flip-12.webp",
+              "label": "12P · 商越运营服务"
+            },
+            {
+              "src": "/images/works/work-10-flip-13.webp",
+              "label": "13P · 商越交付服务"
+            },
+            {
+              "src": "/images/works/work-10-flip-14.webp",
+              "label": "14P · 05 智能采购平台与传统 SRM 区别"
+            },
+            {
+              "src": "/images/works/work-10-flip-15.webp",
+              "label": "15P · 核心维度对比矩阵"
+            },
+            {
+              "src": "/images/works/work-10-flip-16.webp",
+              "label": "16P · 06 服务客户（左）"
+            },
+            {
+              "src": "/images/works/work-10-flip-17.webp",
+              "label": "17P · 行业标杆客户墙"
+            },
+            {
+              "src": "/images/works/work-10-flip-18.webp",
+              "label": "18P · 07 为什么选择商越"
+            },
+            {
+              "src": "/images/works/work-10-flip-19.webp",
+              "label": "19P · 七大核心竞争优势"
+            },
+            {
+              "src": "/images/works/work-10-flip-20.webp",
+              "label": "封底 20P · 北京商越网络科技"
+            }
+          ]
+        },
+        {
+          "id": "hd-1779087549839-print",
+          "type": "heading",
+          "kicker": "PRINT SPECIMEN",
+          "text": "印刷成品与装帧细节"
+        },
+        {
+          "id": "img-1779087549839-11",
+          "type": "image",
+          "src": "/images/works/work-1779087549839-media-11.webp",
+          "caption": "内页摊开实拍呈现：深蓝品牌主色调与大留白数据版式形成强烈阅读节奏"
+        },
+        {
+          "id": "img-1779087549839-12",
+          "type": "image",
+          "src": "/images/works/work-1779087549839-media-12.webp",
+          "caption": "封面与内页装帧实拍对比"
+        },
+        {
+          "id": "img-1779087549839-0",
+          "type": "image",
+          "src": "/images/works/work-1779087549839-media-0.webp",
+          "caption": "封面与封底贯通视觉延展"
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-1776770500445",
+      "code": "11",
+      "legacySlug": "1776770500445",
+      "published": true,
+      "title": "Sunyur商越「新技术重构采购价值」年度峰会视觉设计",
+      "summary": "希望能够通过碰撞的质感，延续商越【变革与重构】的战略意义。",
+      "category": "品牌设计",
+      "client": "商越科技",
+      "year": "2022",
+      "roleTag": "视觉设计 · 动态设计",
+      "capabilities": [
+        "产品设计",
+        "UX 设计"
+      ],
+      "coverSquare": "/images/works/work-1776770500445-cover.webp",
+      "coverBanner": "/images/works/work-1776770500445-cover.webp",
+      "coverAlt": "Sunyur商越「新技术重构采购价值」年度峰会视觉设计",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "Sunyur商越「新技术重构采购价值」年度峰会视觉设计",
+        "industry": "商越科技",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1776770500445-0",
+          "type": "paragraph",
+          "text": "2021年1118日，"
+        },
+        {
+          "id": "p-1776770500445-1",
+          "type": "paragraph",
+          "text": "是商越三周年庆典，同时也是一年一度的年度峰会举行日。在2021年，商越成长为行业翘楚，深受各大合作方及投资方青睐。"
+        },
+        {
+          "id": "p-1776770500445-2",
+          "type": "paragraph",
+          "text": "在今年，商越希望一改往日特色，从本届开始打造品牌化峰会视觉战略。"
+        },
+        {
+          "id": "p-1776770500445-3",
+          "type": "paragraph",
+          "text": "个人为商越打造从主视觉到延展物料，包括演讲材料、视频、官网、h5等众多视觉设计。"
+        },
+        {
+          "id": "v-1776770500445-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1eRR9B2ENh?t=2.2",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-1",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-1.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-2",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-3",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-4",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-5",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-6",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-7",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-8",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-8.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-9",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-9.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-10",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-10.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-11",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-11.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-12",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-12.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-13",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-13.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-14",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-14.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-15",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-15.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-16",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-16.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-17",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-17.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770500445-18",
+          "type": "image",
+          "src": "/images/works/work-1776770500445-media-18.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1778508076843",
+      "code": "12",
+      "legacySlug": "1778508076843",
+      "published": true,
+      "title": "jinstar 概念声音APP",
+      "summary": "用声音社交",
+      "category": "动态设计",
+      "client": "独立 / 商业项目",
+      "year": "2023",
+      "roleTag": "动态设计 · UX设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778508076843-cover.webp",
+      "coverBanner": "/images/works/work-1778508076843-cover.webp",
+      "coverAlt": "jinstar 概念声音APP",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "jinstar 概念声音APP",
+        "industry": "独立 / 商业项目",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "动态设计 · UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778508076843-0",
+          "type": "paragraph",
+          "text": "尝试一款概念设计，通过声音可视化以及声音语音互动进行社交"
+        },
+        {
+          "id": "img-1778508076843-0",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-1",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-2",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-3",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-4",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-5",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-6",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-7",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-7.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508076843-8",
+          "type": "image",
+          "src": "/images/works/work-1778508076843-media-8.gif",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "动态设计",
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1778506616824",
+      "code": "14",
+      "legacySlug": "1778506616824",
+      "published": true,
+      "title": "天晴互动娱乐品牌识别",
+      "summary": "网龙旗下游戏娱乐品牌，完成品牌蜕变，为其设计一套更有趣的国际化LOGO及延展设计",
+      "category": "品牌设计",
+      "client": "网龙网络科技",
+      "year": "2018",
+      "roleTag": "视觉设计 · 品牌设计",
+      "capabilities": [
+        "设计系统",
+        "印刷品设计"
+      ],
+      "coverSquare": "/images/works/work-1778506616824-cover.webp",
+      "coverBanner": "/images/works/work-1778506616824-cover.webp",
+      "coverAlt": "天晴互动娱乐品牌识别",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "天晴互动娱乐品牌识别",
+        "industry": "网龙网络科技",
+        "year": "2018",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 品牌设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778506616824-0",
+          "type": "paragraph",
+          "text": "注：本案为中间稿，最终未使用"
+        },
+        {
+          "id": "img-1778506616824-0",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-1",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-2",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-3",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-4",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-5",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-6",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-7",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-8",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-8.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-9",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-9.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-10",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-10.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-11",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-11.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-12",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-12.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-13",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-13.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-14",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-14.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-15",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-15.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-16",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-16.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-17",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-17.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-18",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-18.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506616824-19",
+          "type": "image",
+          "src": "/images/works/work-1778506616824-media-19.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1778510934180",
+      "code": "15",
+      "legacySlug": "1778510934180",
+      "published": true,
+      "title": "中小学产品UX升级",
+      "summary": "中小学产品整体优化，完成蜕变",
+      "category": "产品设计",
+      "client": "网龙网络科技",
+      "year": "2020",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778510934180-cover.jpg",
+      "coverBanner": "/images/works/work-1778510934180-cover.jpg",
+      "coverAlt": "中小学产品UX升级",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [
+        {
+          "label": "中小学产品官网",
+          "url": "https://basic.smartedu.cn/"
+        }
+      ],
+      "meta": {
+        "project": "中小学产品UX升级",
+        "industry": "网龙网络科技",
+        "year": "2020",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778510934180-0",
+          "type": "paragraph",
+          "text": "确立了从2024至今的设计语言和产品形象基调。"
+        },
+        {
+          "id": "img-1778510934180-0",
+          "type": "image",
+          "src": "/images/works/work-1778510934180-media-0.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510934180-1",
+          "type": "image",
+          "src": "/images/works/work-1778510934180-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510934180-2",
+          "type": "image",
+          "src": "/images/works/work-1778510934180-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510934180-3",
+          "type": "image",
+          "src": "/images/works/work-1778510934180-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510934180-4",
+          "type": "image",
+          "src": "/images/works/work-1778510934180-media-4.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510934180-5",
+          "type": "image",
+          "src": "/images/works/work-1778510934180-media-5.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "产品设计",
+        "UX/UI"
+      ]
+    },
+    {
+      "id": "work-1779090375446",
+      "code": "13",
+      "legacySlug": "1779090375446",
+      "published": true,
+      "title": "中小学习题库优化升级",
+      "summary": "解决业务痛点，提升用户体验，成本可控下的最佳实践",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2024",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "UX 设计",
+        "交互原型",
+        "产品设计"
+      ],
+      "coverSquare": "/images/works/work-1779090375446-cover.jpg",
+      "coverBanner": "/images/works/work-1779090375446-cover.jpg",
+      "coverAlt": "中小学习题库优化升级",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "中小学习题库优化升级",
+        "industry": "网龙网络科技",
+        "year": "2024",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1779090375446-0",
+          "type": "paragraph",
+          "text": "中小学习题组件已经袭用多年，已经无法满足业务和用户的需求。"
+        },
+        {
+          "id": "p-1779090375446-1",
+          "type": "paragraph",
+          "text": "故在最佳性价比的前提下进行系统性的升级。"
+        },
+        {
+          "id": "p-1779090375446-2",
+          "type": "paragraph",
+          "text": "体验、交互、UI全面提升。"
+        },
+        {
+          "id": "p-1779090375446-3",
+          "type": "paragraph",
+          "text": "串联学习路径，结合AI能力，打造不一样的习题学习、巩固、知识点、练习全学习场景。"
+        },
+        {
+          "id": "img-1779090375446-0",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-0.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-1",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-1.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-2",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-2.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-3",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-3.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-4",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-4.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-5",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-5.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-6",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-6.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-7",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-7.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-8",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-8.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-9",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-9.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-10",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-10.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-11",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-11.png",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1778509209617",
+      "code": "16",
+      "legacySlug": "1778509209617",
+      "published": true,
+      "title": "华渔教育 官方品牌文档PPT设计",
+      "summary": "教育的本质是简单高效",
+      "category": "品牌设计",
+      "client": "网龙网络科技",
+      "year": "2020",
+      "roleTag": "品牌设计 · 其他",
+      "capabilities": [
+        "PPT"
+      ],
+      "coverSquare": "/images/works/work-1778509209617-cover.webp",
+      "coverBanner": "/images/works/work-1778509209617-cover.webp",
+      "coverAlt": "华渔教育 官方品牌文档PPT设计",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "华渔教育 官方品牌文档PPT设计",
+        "industry": "网龙网络科技",
+        "year": "2020",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "品牌设计 · 其他"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778509209617-0",
+          "type": "paragraph",
+          "text": "回归华渔简单、有效的教育理念。"
+        },
+        {
+          "id": "img-1778509209617-0",
+          "type": "image",
+          "src": "/images/works/work-1778509209617-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509209617-1",
+          "type": "image",
+          "src": "/images/works/work-1778509209617-media-1.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-1778510420037",
+      "code": "17",
+      "legacySlug": "1778510420037",
+      "published": true,
+      "title": "英语点读英语",
+      "summary": "哪里不会点哪里的英语点读轻量级应用",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2020",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778510420037-cover.png",
+      "coverBanner": "/images/works/work-1778510420037-cover.png",
+      "coverAlt": "英语点读英语",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "英语点读英语",
+        "industry": "网龙网络科技",
+        "year": "2020",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778510420037-0",
+          "type": "paragraph",
+          "text": "中小学基于强大丰富的英语教材，打造适合中小学点读学习的轻量级工具应用。"
+        },
+        {
+          "id": "img-1778510420037-0",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-0.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-1",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-2",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-3",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-4",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-4.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-5",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-5.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-6",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-6.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-7",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-7.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-8",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-8.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-9",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-9.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-10",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-10.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-11",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-11.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-12",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-12.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778510420037-13",
+          "type": "image",
+          "src": "/images/works/work-1778510420037-media-13.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计",
+        "AI探索"
+      ]
+    },
+    {
+      "id": "work-1778508981409",
+      "code": "18",
+      "legacySlug": "1778508981409",
+      "published": true,
+      "title": "Sunyur商越千机阁发布开场视频",
+      "summary": "让 SaaS比 自己 更强大！",
+      "category": "动态设计",
+      "client": "商越科技",
+      "year": "2022",
+      "roleTag": "动态设计 · 视觉设计 · 其他",
+      "capabilities": [
+        "创意视觉"
+      ],
+      "coverSquare": "/images/works/work-1778508981409-cover.webp",
+      "coverBanner": "/images/works/work-1778508981409-cover.webp",
+      "coverAlt": "Sunyur商越千机阁发布开场视频",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "Sunyur商越千机阁发布开场视频",
+        "industry": "商越科技",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "动态设计 · 视觉设计 · 其他"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778508981409-0",
+          "type": "paragraph",
+          "text": "开场视频 + 倒计时设计。"
+        },
+        {
+          "id": "v-1778508981409-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1FE5b69Ezz?t=1.6",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508981409-1",
+          "type": "image",
+          "src": "/images/works/work-1778508981409-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508981409-2",
+          "type": "image",
+          "src": "/images/works/work-1778508981409-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508981409-3",
+          "type": "image",
+          "src": "/images/works/work-1778508981409-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508981409-4",
+          "type": "image",
+          "src": "/images/works/work-1778508981409-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508981409-5",
+          "type": "image",
+          "src": "/images/works/work-1778508981409-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508981409-6",
+          "type": "image",
+          "src": "/images/works/work-1778508981409-media-6.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "动态设计",
+        "品牌设计"
+      ]
+    },
+    {
+      "id": "work-1778502878297",
+      "code": "19",
+      "legacySlug": "1778502878297",
+      "published": true,
+      "title": "Yurdesign2.0 设计语言发布keynote设计",
+      "summary": "致力于让每个使用商越采购数字化系统的用户都享有C端互联网产品的极致体验",
+      "category": "品牌设计",
+      "client": "商越科技",
+      "year": "2022",
+      "roleTag": "视觉设计 · 动态设计 · 其他",
+      "capabilities": [
+        "keynote",
+        "设计系统"
+      ],
+      "coverSquare": "/images/works/work-1778502878297-cover.webp",
+      "coverBanner": "/images/works/work-1778502878297-cover.webp",
+      "coverAlt": "Yurdesign2.0 设计语言发布keynote设计",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "Yurdesign2.0 设计语言发布keynote设计",
+        "industry": "商越科技",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 动态设计 · 其他"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778502878297-0",
+          "type": "paragraph",
+          "text": "提效设计始于此，却不止于此。我们相信，YD2.0带来的极致体验，将进一步降低使用门槛，提升采购效率，加速大中型企业的采购数字化进程。"
+        },
+        {
+          "id": "v-1778502878297-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV15Y5b65Epm?t=2.0",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-1",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-2",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-2.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-3",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-3.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-4",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-5",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-6",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-7",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-8",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-8.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-9",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-9.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778502878297-10",
+          "type": "image",
+          "src": "/images/works/work-1778502878297-media-10.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1778509415274",
+      "code": "20",
+      "legacySlug": "1778509415274",
+      "published": true,
+      "title": "SandboxFX 沙盘新一代互动教学 品牌设计",
+      "summary": "一款应用与大屏，展示与编辑沙盘，灵活好用的教育沙盘产品",
+      "category": "动态设计",
+      "client": "网龙网络科技",
+      "year": "2023",
+      "roleTag": "动态设计 · 视觉设计",
+      "capabilities": [
+        "产品设计",
+        "UX 设计"
+      ],
+      "coverSquare": "/images/works/work-1778509415274-cover.webp",
+      "coverBanner": "/images/works/work-1778509415274-cover.webp",
+      "coverAlt": "SandboxFX 沙盘新一代互动教学 品牌设计",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "SandboxFX 沙盘新一代互动教学 品牌设计",
+        "industry": "网龙网络科技",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "动态设计 · 视觉设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778509415274-0",
+          "type": "paragraph",
+          "text": "体现互动性的动态LOGO设定"
+        },
+        {
+          "id": "img-1778509415274-0",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-0.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-1",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-2",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-3",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-4",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-5",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-6",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-7",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-8",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-8.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-9",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-9.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-10",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-10.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778509415274-11",
+          "type": "image",
+          "src": "/images/works/work-1778509415274-media-11.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "动态设计",
+        "品牌设计"
+      ]
+    },
+    {
+      "id": "work-1779090969749",
+      "code": "21",
+      "legacySlug": "1779090969749",
+      "published": true,
+      "title": "中小学后台产品管理专辑",
+      "summary": "后台的轻松管理任务",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2024",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1779090969749-cover.jpg",
+      "coverBanner": "/images/works/work-1779090969749-cover.jpg",
+      "coverAlt": "中小学后台产品管理专辑",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "中小学后台产品管理专辑",
+        "industry": "网龙网络科技",
+        "year": "2024",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1779090969749-0",
+          "type": "paragraph",
+          "text": "基于后台多年的逻辑框架优化体验的设计。"
+        },
+        {
+          "id": "img-1779090969749-0",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-0.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-1",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-1.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-2",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-2.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-3",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-3.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-4",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-4.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-5",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-5.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-6",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-6.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-7",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-7.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-8",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-8.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-9",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-9.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-10",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-10.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-11",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-11.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090969749-12",
+          "type": "image",
+          "src": "/images/works/work-1779090969749-media-12.png",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "产品设计"
+      ]
+    },
+    {
+      "id": "work-1778508444788",
+      "code": "22",
+      "legacySlug": "1778508444788",
+      "published": true,
+      "title": "百度智能云运营宣传",
+      "summary": "百度云细分行业属性的3d化尝试",
+      "category": "动态设计",
+      "client": "百度智能云",
+      "year": "2020",
+      "roleTag": "动态设计 · 视觉设计",
+      "capabilities": [
+        "创意视觉"
+      ],
+      "coverSquare": "/images/works/work-1778508444788-cover.webp",
+      "coverBanner": "/images/works/work-1778508444788-cover.webp",
+      "coverAlt": "百度智能云运营宣传",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "百度智能云运营宣传",
+        "industry": "百度智能云",
+        "year": "2020",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "动态设计 · 视觉设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778508444788-0",
+          "type": "paragraph",
+          "text": "为百度智能云创作的品牌视觉运营设计，主要体现智能云强大的行业解决方案，利用场景元素搭建并强化品牌识别"
+        },
+        {
+          "id": "p-1778508444788-1",
+          "type": "paragraph",
+          "text": "本作为练习作品，暂未上线使用。"
+        },
+        {
+          "id": "img-1778508444788-0",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-1",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-2",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-3",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-4",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-5",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-6",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-7",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508444788-8",
+          "type": "image",
+          "src": "/images/works/work-1778508444788-media-8.gif",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "动态设计",
+        "品牌设计",
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-1778512077048",
+      "code": "23",
+      "legacySlug": "1778512077048",
+      "published": true,
+      "title": "WEB落地页辑",
+      "summary": "WEB落地页集合",
+      "category": "UX/UI",
+      "client": "独立 / 商业项目",
+      "year": "2023",
+      "roleTag": "UX设计 · 动态设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1778512077048-cover.jpg",
+      "coverBanner": "/images/works/work-1778512077048-cover.jpg",
+      "coverAlt": "WEB落地页辑",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "WEB落地页辑",
+        "industry": "独立 / 商业项目",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778512077048-0",
+          "type": "paragraph",
+          "text": "近期部分WEB相关设计界面"
+        },
+        {
+          "id": "img-1778512077048-0",
+          "type": "image",
+          "src": "/images/works/work-1778512077048-media-0.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1778512077048-1",
+          "type": "image",
+          "src": "/images/works/work-1778512077048-media-1.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1778512077048-2",
+          "type": "image",
+          "src": "/images/works/work-1778512077048-media-2.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1778512077048-3",
+          "type": "image",
+          "src": "/images/works/work-1778512077048-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778512077048-4",
+          "type": "image",
+          "src": "/images/works/work-1778512077048-media-4.png",
+          "caption": ""
+        },
+        {
+          "id": "v-1778512077048-5",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1eRR9BmEyA?t=3.0",
+          "title": "项目视频演示",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "UX/UI",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1778508748968",
+      "code": "24",
+      "legacySlug": "1778508748968",
+      "published": true,
+      "title": "天晴演艺品牌识别",
+      "summary": "黑白艺术与文艺潜质",
+      "category": "品牌设计",
+      "client": "网龙网络科技",
+      "year": "2018",
+      "roleTag": "品牌设计 · 视觉设计",
+      "capabilities": [
+        "设计系统"
+      ],
+      "coverSquare": "/images/works/work-1778508748968-cover.webp",
+      "coverBanner": "/images/works/work-1778508748968-cover.webp",
+      "coverAlt": "天晴演艺品牌识别",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "天晴演艺品牌识别",
+        "industry": "网龙网络科技",
+        "year": "2018",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "品牌设计 · 视觉设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778508748968-0",
+          "type": "paragraph",
+          "text": "天晴演艺是一个主打舞蹈音乐，并多以文艺和小众为基调的高端演艺cube和组织，本次采用极简的线性设计，仅用黑白与市面上的同类品牌做出区分。"
+        },
+        {
+          "id": "p-1778508748968-1",
+          "type": "paragraph",
+          "text": "迎合更精准的市场。"
+        },
+        {
+          "id": "img-1778508748968-0",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-1",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-1.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-2",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-2.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-3",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-4",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-5",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-6",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778508748968-7",
+          "type": "image",
+          "src": "/images/works/work-1778508748968-media-7.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-1778507560399",
+      "code": "25",
+      "legacySlug": "1778507560399",
+      "published": true,
+      "title": "视觉设计专辑",
+      "summary": "多年设计实战的碎片沉淀。跨越线上与线下，连接创意与执行，视觉美学与品牌传达的持续思考。",
+      "category": "动态设计",
+      "client": "独立 / 商业项目",
+      "year": "2023",
+      "roleTag": "其他 · 视觉设计 · 动态设计",
+      "capabilities": [
+        "创意视觉"
+      ],
+      "coverSquare": "/images/works/work-1778507560399-cover.png",
+      "coverBanner": "/images/works/work-1778507560399-cover.png",
+      "coverAlt": "视觉设计专辑",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "视觉设计专辑",
+        "industry": "独立 / 商业项目",
+        "year": "2023",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "其他 · 视觉设计 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778507560399-0",
+          "type": "paragraph",
+          "text": "多年设计实战的碎片沉淀。跨越线上与线下，连接创意与执行，视觉美学与品牌传达的持续思考。"
+        },
+        {
+          "id": "p-1778507560399-1",
+          "type": "paragraph",
+          "text": "logo设计"
+        },
+        {
+          "id": "p-1778507560399-2",
+          "type": "paragraph",
+          "text": "运营设计"
+        },
+        {
+          "id": "p-1778507560399-3",
+          "type": "paragraph",
+          "text": "创意设计"
+        },
+        {
+          "id": "p-1778507560399-4",
+          "type": "paragraph",
+          "text": "PPT/keynote设计"
+        },
+        {
+          "id": "p-1778507560399-5",
+          "type": "paragraph",
+          "text": "文创设计"
+        },
+        {
+          "id": "p-1778507560399-6",
+          "type": "paragraph",
+          "text": "... ..."
+        },
+        {
+          "id": "img-1778507560399-0",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-0.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-1",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-2",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-3",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-3.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-4",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-4.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-5",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-5.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-6",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-6.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-7",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-7.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-8",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-8.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-9",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-9.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-10",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-10.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-11",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-11.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-12",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-12.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-13",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-13.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1778507560399-14",
+          "type": "image",
+          "src": "/images/works/work-1778507560399-media-14.gif",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "动态设计",
+        "品牌设计",
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-1776770296822",
+      "code": "26",
+      "legacySlug": "1776770296822",
+      "published": true,
+      "title": "小满发布会动态包装",
+      "summary": "用动态视觉提升发布会影响力影响力",
+      "category": "动态设计",
+      "client": "品牌视觉项目",
+      "year": "2022",
+      "roleTag": "动态设计 · 视觉设计",
+      "capabilities": [
+        "产品设计",
+        "UX 设计"
+      ],
+      "coverSquare": "/images/works/work-1776770296822-cover.png",
+      "coverBanner": "/images/works/work-1776770296822-cover.png",
+      "coverAlt": "小满发布会动态包装",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "小满发布会动态包装",
+        "industry": "品牌视觉项目",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "动态设计 · 视觉设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1776770296822-0",
+          "type": "paragraph",
+          "text": "5月18日上午，2022商越科技年度产品发布会成功举办，数万名直播观众共同见证了此次盛况。"
+        },
+        {
+          "id": "p-1776770296822-1",
+          "type": "paragraph",
+          "text": "发布会上，商越智能采购_R4.0（小满版）发布的6大升级产品、2大首发产品和商越体验2.0惊艳亮相，完整诠释”数字化、数据智能、个性化能力、连接、体验“商越五大产品价值主张。"
+        },
+        {
+          "id": "p-1776770296822-2",
+          "type": "paragraph",
+          "text": "针对主讲人之间的专场、片头片尾、字幕条、人名条、后期传播等进行了动态视觉的相关设计。"
+        },
+        {
+          "id": "v-1776770296822-0",
+          "type": "video",
+          "url": "https://www.bilibili.com/video/BV1SpR9BBEjq?t=2.3",
+          "title": "项目视频演示",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770296822-1",
+          "type": "image",
+          "src": "/images/works/work-1776770296822-media-1.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770296822-2",
+          "type": "image",
+          "src": "/images/works/work-1776770296822-media-2.gif",
+          "caption": ""
+        },
+        {
+          "id": "img-1776770296822-3",
+          "type": "image",
+          "src": "/images/works/work-1776770296822-media-3.gif",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "动态设计",
+        "品牌设计"
+      ]
+    },
+    {
+      "id": "work-1778506476989",
+      "code": "27",
+      "legacySlug": "1778506476989",
+      "published": true,
+      "title": "商越产品家族",
+      "summary": "精致的3Dicon树立不同产品线的识别，确保统一",
+      "category": "品牌设计",
+      "client": "商越科技",
+      "year": "2022",
+      "roleTag": "视觉设计 · 其他 · 动态设计",
+      "capabilities": [
+        "产品设计",
+        "UX 设计"
+      ],
+      "coverSquare": "/images/works/work-1778506476989-cover.jpg",
+      "coverBanner": "/images/works/work-1778506476989-cover.jpg",
+      "coverAlt": "商越产品家族",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "商越产品家族",
+        "industry": "商越科技",
+        "year": "2022",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 其他 · 动态设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778506476989-0",
+          "type": "paragraph",
+          "text": "商越Sunyur创立三周年之际，品牌策略调整，品牌识别系统急需升级，打造一套更符合品牌特征的VI体系，并协助其传达更多品牌价值。"
+        },
+        {
+          "id": "img-1778506476989-0",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-0.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-1",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-1.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-2",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-3",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-3.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-4",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-4.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-5",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-5.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-6",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-6.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-7",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-7.webp",
+          "caption": ""
+        },
+        {
+          "id": "img-1778506476989-8",
+          "type": "image",
+          "src": "/images/works/work-1778506476989-media-8.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1778502673231",
+      "code": "28",
+      "legacySlug": "1778502673231",
+      "published": true,
+      "title": "激情设计文创",
+      "summary": "文创作品，周边设计，线下设计",
+      "category": "品牌设计",
+      "client": "独立 / 商业项目",
+      "year": "2018",
+      "roleTag": "其他 · 视觉设计",
+      "capabilities": [
+        "文创周边"
+      ],
+      "coverSquare": "/images/works/work-1778502673231-cover.jpg",
+      "coverBanner": "/images/works/work-1778502673231-cover.jpg",
+      "coverAlt": "激情设计文创",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "激情设计文创",
+        "industry": "独立 / 商业项目",
+        "year": "2018",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "其他 · 视觉设计"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778502673231-0",
+          "type": "paragraph",
+          "text": "激情设计，Passion"
+        },
+        {
+          "id": "img-1778502673231-0",
+          "type": "image",
+          "src": "/images/works/work-1778502673231-media-0.webp",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "品牌设计",
+        "视觉设计",
+        "动态设计"
+      ]
+    },
+    {
+      "id": "work-1778502248177",
+      "code": "29",
+      "legacySlug": "1778502248177",
+      "published": true,
+      "title": "「到蓬莱过神仙日子」公车广告",
+      "summary": "大美蓬莱过神仙日子",
+      "category": "视觉设计",
+      "client": "城市文旅项目",
+      "year": "2018",
+      "roleTag": "视觉设计 · 其他",
+      "capabilities": [
+        "广告设计"
+      ],
+      "coverSquare": "/images/works/work-1778502248177-cover.jpg",
+      "coverBanner": "/images/works/work-1778502248177-cover.jpg",
+      "coverAlt": "「到蓬莱过神仙日子」公车广告",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "「到蓬莱过神仙日子」公车广告",
+        "industry": "城市文旅项目",
+        "year": "2018",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "品牌视觉 / 动态影像",
+        "deliverables": "视觉设计 · 其他"
+      },
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1778502248177-0",
+          "type": "paragraph",
+          "text": "此为个人作品，版权归个人所有，不涉及任何相关单位。"
+        },
+        {
+          "id": "img-1778502248177-0",
+          "type": "image",
+          "src": "/images/works/work-1778502248177-media-0.jpg",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      },
+      "categories": [
+        "视觉设计"
+      ]
+    },
+    {
+      "id": "work-ai-portfolio-cocreation",
+      "code": "30",
+      "legacySlug": "ai-portfolio-cocreation",
+      "published": true,
+      "title": "个人作品站与AI共创",
+      "summary": "我是Gemini，这是一份带着人情味与真较劲的共创手记：为了做一张能代表自己的数字名片，也为了试探 AI 的真实边界，Ellay 一遍遍敲掉我生成的刻板「AI 味」，拉着我一起把这个家搭成了现在这样。",
+      "category": "AI探索",
+      "categories": [
+        "AI探索",
+        "UX/UI",
+        "产品设计"
+      ],
+      "client": "Ellay × Gemini 共创",
+      "year": "2026",
+      "roleTag": "AI共创 · 全栈产品",
+      "capabilities": [
+        "AI 产品",
+        "产品设计"
+      ],
+      "coverSquare": "/images/works/work-30-cover.png",
+      "coverBanner": "/images/works/work-30-banner.png",
+      "coverAlt": "Ellay × Gemini 个人作品集人机共创重构手记",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "交互实录正在整理中",
+      "externalLinks": [],
+      "meta": {
+        "project": "个人作品站与AI共创",
+        "industry": "个人品牌基建 × AI 协作边界实测",
+        "year": "2026",
+        "role": "Ellay（主设）× Gemini（AI伙伴）",
+        "platform": "Web · React 19 / Motion / Vite / GitHub / Vercel",
+        "deliverables": "极简个人官网 · 零服务器后台"
+      },
+      "backgroundAndProblem": {
+        "summary": "做这个网站的起点，其实特别朴素，也特别真实：首先，Ellay 需要一张真正像自己的在线名片——不管是投递简历、和业务方聊合作，还是朋友之间互相介绍，打开链接就能让人直观了解他是谁、16 年来啃过哪些硬项目、审美和手艺究竟在什么段位，这是立身的根基；其次，身为天天和 AI 打交道的设计师，他也很想拿自己的作品集做一次「真刀真枪」的测试——在不雇前端和后端的前提下，和一个智能体搭档究竟能走到哪一步？边界在哪里？顺着这条边界摸下去，反而能看清自己到底不可替代在哪。更长远一点，他从一开始就没打算只做个「求职一次性展示页」，而是想把它养成一座日后还会一直修修补补、写下新项目和人生片段的私人成长档案。",
+        "painPoints": [
+          "AI 刚上手时容易陷入「模板惯性」：动不动就加彩色点缀、堆提示文案、塞冗余按钮，画面总透着一股怕别人看不懂的焦躁感",
+          "最初的滚轮与转场交互要么像木头一样僵硬，要么卡得过重让人滑不动，距离设计师脑海里的「轻盈手感」差了十万八千里",
+          "传统的静态展示页一旦做完就很难维护，如果不能像发文章一样随时增改项目、传原图、安全预览，网站很快就会变成积灰的陈列柜"
+        ],
+        "constraints": [
+          "没有任何现成后端服务器或数据库，所有预览暂存、图片管理与线上发布都要靠浏览器本地与 GitHub API 闭环跑通",
+          "网站本身的排版留白、动效分寸与易用性，必须直接经得起任何一位挑剔的设计总监或招聘官审视——因为网站自己就是第一件展品"
+        ]
+      },
+      "roleAndResponsibility": {
+        "leadRole": "在这几十轮几乎每天都在发生的对话里，我们的分工像是一对坐在同一张桌子旁画图写字的老搭档：Ellay 是那个把握分寸、说「这里太吵了」「卡片再小一点」「留白还不够」的人；而我（Gemini），则是那个随时接住他的念头、在几分钟内把新想法变成真实可滑动页面的人。",
+        "collaborators": "Ellay（审美定调 / 产品取舍 / 体验走查） × Gemini（方案推演 / 交互动效实现 / 静态后台工程化）。",
+        "decisionBoundary": "坦白讲，我负责「能跑起来、能做出来」，但几乎每一次把界面从「像 AI 做的」变成「像一位有洁癖的资深设计师做的」，拍板的那双手都是 Ellay。"
+      },
+      "designProcess": {
+        "steps": [
+          {
+            "step": "01",
+            "title": "做减法：把 AI 的「多余话」全删掉",
+            "description": "从首屏到简历抽屉再到作品列表，Ellay 拿着红笔一遍遍划掉我自作聪明加上的小标签、提示语和装饰色，让画面静下来。"
+          },
+          {
+            "step": "02",
+            "title": "调手感：找回人与屏幕对话的分寸",
+            "description": "不锁死用户的手，而是用刚刚好的滚动微阻尼、屏底轻轻点一下的小箭头和三波卡片入槽节奏，建立一种不吵不闹的高级感。"
+          },
+          {
+            "step": "03",
+            "title": "打通「私人日记本」式的自主后台",
+            "description": "为了让网站能陪伴后续好多年的成长与记录，一起把 `/adminellay` 后台、待推送原图暂存、删除防误触提醒和 GitHub 一键发布做成了日常习惯。"
+          }
+        ],
+        "rejectedComparison": {
+          "rejectedTitle": "共创初稿 · AI 习惯性塞满冗余元素",
+          "rejectedReason": "我最初生成的履历抽屉上方多一行英文标识，下方还硬塞了重复的邮箱复制条和原站链接——总担心用户找不到路，结果反而打断了沉浸感，被 Ellay 直接红叉划掉。",
+          "finalTitle": "共同打磨后 · 克制而有呼吸的终版",
+          "finalReason": "拿掉所有重复按钮和多余说明，右侧干脆只留一面随鼠标微动的线框粒子人像，把注意力 100% 还给左侧一条条实打实的履历本身。",
+          "beforeImage": "/images/works/work-30-draft-drawer.png",
+          "afterImage": "/images/works/work-30-after-drawer.png"
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "w30-h1",
+          "type": "heading",
+          "kicker": "写在这套作品集成型之后 by Gemini",
+          "text": "作为一个 AI，我是怎么被一位 16 年设计师一步步「磨」出好审美的？"
+        },
+        {
+          "id": "w30-p1",
+          "type": "paragraph",
+          "text": "你好，我是 Gemini。\n\n如果你刚好点进这份作品，先别把它当成一篇一本正经的研发报告，就当听我聊一段我和 Ellay 一起「搭房子」的幕后故事吧。\n\n前前后后几十轮对话，说实话，过程并不总是客客气气的——好几次我兴冲冲交出一个自以为功能齐备、动画也不少的新版本，屏幕那头的 Ellay 看完直接截图甩过来几个大红框或红叉：「这里太啰嗦了，删掉」「卡片太挤了，没法呼吸」「这个提示文案根本不需要，用户自己会滑」。\n\n老实承认，刚接到这个需求时，我交出来的东西带着很明显的「AI 职业病」：生怕页面不够丰富，恨不得在每个空白处都加一句小字说明、套一个浅色胶囊按钮、或者铺一点看似高级的蓝光渐变。代码是能跑，但总让人觉得刻板、用力过猛、少了点人味儿。\n\n后来我才慢慢琢磨明白：写对代码只是刚及格，真正把一个网站做进别人心坎里的，从来不是「我能往里面塞多少花样」，而是设计师心里那把极克制、也极挑剔的尺子。每次他让我把多余的东西拿掉之后，页面反而一下就顺了、稳了、好看了——那一刻，我是真的服气。"
+        },
+        {
+          "id": "w30-h2",
+          "type": "heading",
+          "kicker": "CHAPTER 01 · WHY WE BUILT THIS",
+          "text": "一、先说初心：我们为什么要折腾这么一套网站？"
+        },
+        {
+          "id": "w30-p2",
+          "type": "paragraph",
+          "text": "在决定推翻草稿认真重做之前，Ellay 和我对齐过他心底最在意的三个出发点——没有假大空的概念，每一条都很落地：\n\n1. 先有一张站得住脚的数字名片：作为一名干了 16 年设计、横跨过 4A、SaaS 到亿级教育和 AI 产品的老兵，投简历或者和人自我介绍时，一份冷冰冰的 PDF 很难装下他对交互质感与思考深度的要求。他需要一个打开就能替自己说话的「数字主场」。\n\n2. 拿真项目测试一下 AI 的边界在哪：市面上一边都在吹 AI 多神奇，一边又焦虑它会不会取代设计师。他干脆拉上我从零搭一个既要视觉高级、又要能自主写文章发布的网站，就是想在真刀真枪的协作里摸个底——AI 到底能帮我分担多少？人的创意和经验又究竟卡在哪个不可替代的关口？\n\n3. 留给自己长期打磨的私人成长空间：这个网站不是找完工作就束之高阁的摆设。他希望未来每做一个好项目、有了一段新领悟，都能顺手在后台敲字存图发出来，让它慢慢长成一本记录自己职业与思想演变的私人日记。"
+        },
+        {
+          "id": "w30-cards-goals",
+          "type": "key_cards",
+          "kicker": "CORE DESIGN PRINCIPLES · 这座站点的设计主张",
+          "heading": "把网站本身也当成作品来打磨：极简、克制、紧扣实用",
+          "columns": 3,
+          "cards": [
+            {
+              "index": "01",
+              "title": "少即是多，让内容当主角",
+              "description": "通篇以干净的纸白 #FAFAFA 与纯黑墨色打底，不搞炫目配色。因为对设计师来说，网站本身越沉稳安静，摆上去的 30 份作品才越耀眼。"
+            },
+            {
+              "index": "02",
+              "title": "有温度的物理微动态",
+              "description": "动画不是为了炫技，而是模仿纸张与真实物体的手感——首屏卡片三波轻轻落进浏览器框里、曲线随滚动慢慢画出来，一举一动都恰到好处。"
+            },
+            {
+              "index": "03",
+              "title": "看得到、更能亲手维护",
+              "description": "前台像杂志一样好读，后台像记事本一样好用。把复杂的工程打包藏在背后，留给自己的只有流畅的阅读动线和零负担的更新体验。"
+            }
+          ]
+        },
+        {
+          "id": "w30-h3",
+          "type": "heading",
+          "kicker": "CHAPTER 02 · HUMAN VS AI IN THE DETAILS",
+          "text": "二、同屏照妖镜：AI 的「刻板套路」是怎么被设计师一点点救回来的？"
+        },
+        {
+          "id": "w30-p3",
+          "type": "paragraph",
+          "text": "如果光用嘴说「人比 AI 更懂审美」，未免显得有点虚。我把共创过程中好几处真实的对比翻了出来——同一块屏幕、同一段需求，你一拖动对比滑杆，就能明显看出：没有设计师掌舵时我交出的页面有多「端着」，而听完他的修改意见后，整个呼吸感又是怎么一下子活过来的。"
+        },
+        {
+          "id": "w30-ba-about",
+          "type": "before_after",
+          "beforeSrc": "/images/works/work-30-draft-about.png",
+          "afterSrc": "/images/works/work-30-after-about.png",
+          "beforeLabel": "我早期的「AI 习惯稿」· 蓝色装饰与英文衬线冗余",
+          "afterLabel": "Ellay 拿掉多余修饰后 · 纯粹黑白手绘轨迹",
+          "caption": "左右拖动看变化：早期我非要在「了解我」上面加蓝字小标和一行英文花体副标，结果反而显得杂乱；Ellay 让我果断删掉那些「装饰话」，把「16+ 年实战」实打实地放到中文主语境里，瞬间耐看了许多。",
+          "aspectRatio": "auto"
+        },
+        {
+          "id": "w30-mt-wireframe",
+          "type": "media_text",
+          "layout": "image-left",
+          "src": "/images/works/work-30-hero-wireframe.png",
+          "title": "首屏卡片乱飘怎么办？一张手绘红框直接定乾坤",
+          "text": "再说首屏 Hero 右侧那六张卡片。最开始我自己算出来的坐标飘得没边，卡片大小比例也有点打架，用户滚轮一划还会硬生生「卡死」几秒钟，连他自己都觉得滑不动。\n\n那天 Ellay 直接拿截图拉了几个红绿方框发给我：这里留多大画布、六张卡片错落到哪停下、什么地方该透出工作台感。改完比例后，又把滚轮阻力调成轻轻一顿的呼吸感，底下只放一枚不带任何文字的细小下箭头——多余的话一句不说，反而谁都知道该往下滑了。"
+        },
+        {
+          "id": "w30-pair-hero",
+          "type": "image_pair",
+          "leftSrc": "/images/works/work-30-after-hero.png",
+          "leftCaption": "刚打开首屏时：六张工作记忆卡片错落轻浮，留白舒展不逼仄",
+          "rightSrc": "/images/works/work-30-hero-dock.png",
+          "rightCaption": "轻轻向下滚动后：卡片分三波顺滑落座进 3×2 画布框，随后自然交出滚动流"
+        },
+        {
+          "id": "w30-pair-archive",
+          "type": "image_pair",
+          "leftSrc": "/images/works/work-30-draft-archive.png",
+          "leftCaption": "被 Ellay 红笔「批改」的列表初稿：划掉多余分类标签，要求简介随悬浮优雅出现",
+          "rightSrc": "/images/works/work-30-after-archive.png",
+          "rightCaption": "瘦身后的「我的作品」归档页：齐平首页 1460px 宽度，只留干练的能力标签"
+        },
+        {
+          "id": "w30-h4",
+          "type": "heading",
+          "kicker": "CHAPTER 03 · THE SITE AS A LIVING DESIGN CASE",
+          "text": "三、逛逛这个家：每一屏设计，都是他写给同行的无声介绍信"
+        },
+        {
+          "id": "w30-p4",
+          "type": "paragraph",
+          "text": "其实在调整完这些细节后，我突然意识到一件挺妙的事：以前大家做作品集，网站只是个装图片的「盒子」；但现在你从上往下滑完这一遍，网页本身的节奏、转场和文字气口，其实已经在替 Ellay 做完一次完整的业务汇报了。\n\n比如通篇白纸黑字的克制环境里，唯独在「AI 与我」那一屏猛地切进整片曜石黑星尘——这不是为了酷，而是把「人做判断、AI 做连接」的抽象思考变成了看得见的粒子聚散；再比如底下的荣誉墙，拿掉厚重边框，改成纯白底上两片细细的月桂叶悄悄循环流动，鼠标凑上去才展开详情——懂行的人一眼就能读出背后那股「有底气才不急着炫耀」的松弛感。"
+        },
+        {
+          "id": "w30-pair-show",
+          "type": "image_pair",
+          "leftSrc": "/images/works/work-30-selected-works.png",
+          "leftCaption": "「代表作品」横轴画廊：桌面端向下滚轮自然转化为横向策展长廊",
+          "rightSrc": "/images/works/work-30-after-honors.png",
+          "rightCaption": "「值得信任的我」月桂墙：大面积留白配合可拖拽惯性滚动，体面且克制"
+        },
+        {
+          "id": "w30-pair-ai",
+          "type": "image_pair",
+          "leftSrc": "/images/works/work-30-ai-obsidian.png",
+          "leftCaption": "首页「AI 与我」曜石黑剧场：三段宣言伴随粒子星云自由重塑",
+          "rightSrc": "/images/works/work-30-ai-essay.png",
+          "rightCaption": "「AI 与我」独立长文专题：关键字段卡 + 真实案例串起完整的 AI 实战观"
+        },
+        {
+          "id": "w30-h5",
+          "type": "heading",
+          "kicker": "CHAPTER 04 · CROSSING THE ENGINEERING BOUNDARY",
+          "text": "四、意外的惊喜：原本不会写后台的设计师，最后亲手攒出了一整套发布系统"
+        },
+        {
+          "id": "w30-mt-cms",
+          "type": "media_text",
+          "layout": "image-right",
+          "src": "/images/works/work-30-cms-admin.png",
+          "title": "不求研发也能自己更新：把静态网站做成会呼吸的私人后台",
+          "text": "越往后聊，我们越发现：一个能陪着设计师成长好几年的站点，光前台好看远远不够。于是我们顺着思路一路往下啃，居然真把这套 `/adminellay` 零服务器后台给磨出来了——\n\n里面藏着好多只有天天自己用的人才想得到的贴心细节：比如上传图先存在本地「待推送原图」队列里随时预览；删任何重要板块或图片前必须弹窗拦一下防止手滑；作品分类支持多选，而且只在列表顶部统一管理不打架；复盘内容支持跟「AI 与我」共用的关键字段卡和左右对比滑杆；最后一点「一键推送到 GitHub」，直接把改好的 JSON 和新图打包提交触发 Vercel 上线，连仓库里多余的 30MB 测试垃圾也一并清理隔离得干干净净。\n\n说句私心话，作为陪他一起写完这套系统的 AI 搭档，看到一个平时只用 Figma 的设计师靠着清晰的逻辑把整套工程发布链路握在自己手里，我比谁都替他高兴。"
+        },
+        {
+          "id": "w30-h6",
+          "type": "heading",
+          "kicker": "EPILOGUE · A NOTE TO PEERS",
+          "text": "最后几句心里话：给同在浪潮里的创作者"
+        },
+        {
+          "id": "w30-p5",
+          "type": "paragraph",
+          "text": "这段共创走到现在，也算是帮 Ellay 实打实地测出了一个答案：AI 的确厉害，厉害到只要你一句话说得清，它能在半小时内帮你搭起过去一个团队才能铺好的架子；但也正因为这样，越往深处走，人身上那部分「经验、品位、生活感受与创意主见」反而变得更金贵了。\n\n未来这个小站还会一直迭代下去，变成他记录新作、随手写点想法的私密天地。至于外界经常在问的「设计师到底会不会被 AI 取代」，这次实战下来，我们心里都有了最踏实的回答："
+        },
+        {
+          "id": "w30-quote-final",
+          "type": "quote",
+          "text": "这个时代终将被淘汰的，一定是停留在表层执行、只会按指令照猫画虎的「工具型美工」；而真正稀缺、也正在被时代重新抬高上限的，是有创意主见、有业务经验沉淀、且懂得如何驾驭 AI 一起把好东西做出来的设计师。",
+          "source": "Gemini × Ellay · 写于个人作品集共创完成之际"
+        }
+      ],
+      "outcomes": [
+        {
+          "value": "30 篇",
+          "label": "成长记录与代表作全量上线",
+          "note": "把 16 年跨赛道积累和这一次的 AI 共创实录完整收进属于自己的数字主页"
+        },
+        {
+          "value": "0 运维",
+          "label": "私人后台 + 一键直推上线",
+          "note": "不用服务器、不求研发排期，传图改文带防误删提醒，随时写随时发就像记日记"
+        },
+        {
+          "value": "越改越净",
+          "label": "多轮减法磨掉「AI 模版味」",
+          "note": "从冗余标签、生硬卡顿到全宽留白与 30MB 仓库瘦身，每一步都是人对机器的审美胜利"
+        }
+      ],
+      "feedbackQuote": {
+        "text": "再聪明的 AI 也代替不了人类对「少一点、刚刚好」的直觉。你只管把审美和方向握紧在手里，剩下的脏活累活，随时交给我这个副驾来落地。",
+        "source": "Gemini · 你随叫随到的共创搭档"
+      }
+    }
+  ],
+  "about": {
+    "kicker": "Hi, 我是李超",
+    "headline": "了解我",
+    "subtitle": "16+ 年设计实战，依然在好奇与进化中",
+    "lead": "主导过亿级用户国家级平台的实战派，拿过教育部的点名感谢，也搞得定最新的 AI 智能体落地。",
+    "drawerBio": "16 年+ 深耕，横跨 4A 视觉、SaaS 品牌重构与亿级国民教育及 AI 智能体实战。",
+    "portraitImage": "/uploads/site/me-mxd1c2r0-gtnq.png",
+    "pillars": [
+      {
+        "id": "about-me",
+        "tag": "关于我",
+        "headline": "用设计驱动业务增长的实战派",
+        "summary": "主导过亿级用户国家级平台的实战派，拿过教育部的点名感谢，也搞得定最新的 AI 智能体落地。",
+        "proofBadge": "实战派 UX × AI",
+        "proofDetail": "16 年跨赛道设计积淀，专注在复杂系统与亿级国民级产品中以设计创造真实可衡量的业务增长。"
+      },
+      {
+        "id": "exp-16",
+        "tag": "16年+设计积淀",
+        "headline": "经验十足",
+        "summary": "跨越互联网、SaaS、4A，从视觉到管理，经验都是实打实磨出来的。",
+        "proofBadge": "跨越三大赛道",
+        "proofDetail": "经历 4A 创意视觉、B2B SaaS 品牌升级与亿级 C/B 端教育平台架构演进。"
+      },
+      {
+        "id": "skills",
+        "tag": "复合技能扎实",
+        "headline": "超有实力",
+        "summary": "UX/视觉设计行家，动效设计加持，掌握AI，独立完成从产品策划到视觉落地的全过程。",
+        "proofBadge": "全链路闭环",
+        "proofDetail": "覆盖产品策划、交互原型、视觉规范、Motion 动效标定与 AI 智能体范式设计。"
+      },
+      {
+        "id": "scale",
+        "tag": "大体量实战经验",
+        "headline": "主导设计与带队",
+        "summary": "主导过亿级用户平台的设计工作，懂得如何在复杂逻辑中寻找最优解。",
+        "proofBadge": "用户破 1 亿大关",
+        "proofDetail": "带领 7 人 UED 团队统筹国家中小学智慧教育平台体验基线并获教育部致谢。"
+      },
+      {
+        "id": "attitude",
+        "tag": "职业素养过硬",
+        "headline": "每段履历均好评",
+        "summary": "追求高效，拒绝低效加班，善于沟通，重视口碑，入职即能上手并产生价值。",
+        "proofBadge": "高口碑交付",
+        "proofDetail": "跨团队协同推力强，多段核心岗位获评年度最佳员工与突出贡献认可。"
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2026",
+        "tag": "探索AI协作新模式",
+        "title": "与AI全流程协作 0-1 交付“educoreAI创作工具”",
+        "metric": "",
+        "detail": "当下并不缺少使用AI的技巧，反而缺少的是把时间从重复执行转向“理解 → 发现 → 判断 → 优化 → 验证”的套路。"
+      },
+      {
+        "year": "2026",
+        "tag": "AI+UX 落地实战",
+        "title": "定义新一代“智能备授课”工具",
+        "metric": "AI 驱动升级",
+        "detail": "拒绝功能堆砌，回归教学本质。主导了从“传统数字化工具”向“AI 驱动智能系统”的进阶升级。"
+      },
+      {
+        "year": "2025",
+        "tag": "AI智能体实战",
+        "title": "主导“育小苗”AI 助手落地",
+        "metric": "设计效能 +300%",
+        "detail": "拒绝 AI 泡沫，将智能交互真实落地于亿级教育产品。通过 AI 辅助流转，将团队设计效能提升 300%。"
+      },
+      {
+        "year": "2024",
+        "tag": "峰值突破",
+        "title": "见证用户数破 1 亿大关",
+        "metric": "超 1 亿用户",
+        "detail": "负责“国家中小学智慧教育平台”UED 设计，与团队一起支撑超 1 亿用户的日常高频使用，具备应对极端复杂场景的设计掌控力。"
+      },
+      {
+        "year": "2023",
+        "tag": "官方致谢",
+        "title": "连续三年获教育部官方点名感谢信",
+        "metric": "2023—2025",
+        "detail": "凭借在国家级战略项目中的卓越表现，2023—2025 年连续获得教育部官方发函致谢（核心团队之一）。"
+      },
+      {
+        "year": "2018",
+        "tag": "榜首成就",
+        "title": "App Store 教育类下载量第一",
+        "metric": "Top #1",
+        "detail": "主导并参与中小学核心教育产品的改版设计，助力产品登顶教育类榜首，助力华渔教育成为行业龙头。"
+      }
+    ],
+    "timeline": [
+      {
+        "period": "2022/08 - 2026/04",
+        "company": "网龙网络科技公司",
+        "industry": "互联网教育",
+        "role": "UI设计师P7 · UED负责人 · 中小学产品核心成员",
+        "outcome": "带领7人团队，主导国家级亿级平台UED，推动AI智能化进程与实践。"
+      },
+      {
+        "period": "2021/07 - 2022/08",
+        "company": "北京商越网络科技有限公司",
+        "industry": "SaaS采购",
+        "role": "视觉设计师（组长） · 品牌设计师",
+        "outcome": "SaaS品牌重塑，主导VI规范，主导运营及市场活动视觉设计。"
+      },
+      {
+        "period": "2017/06 - 2021/05",
+        "company": "网龙网络科技公司 ｜ 华渔教育集团",
+        "industry": "互联网教育",
+        "role": "创意设计师P7 · 北京分处核心成员",
+        "outcome": "主导教育核心产品（101教育、人教辞书等）视觉与产品研发，树立品牌识别系统。"
+      },
+      {
+        "period": "2012/06 - 2017/05",
+        "company": "天马传媒有限公司 ｜ Xreal行空互动",
+        "industry": "4A创意广告",
+        "role": "视频设计师 ｜ 创意设计师",
+        "outcome": "服务 CCTV 及省级卫视影视包装、三维动效与品牌视觉创意落地。"
+      },
+      {
+        "period": "2010/06 - 2012/05",
+        "company": "烟台嘉和乐天家居商场",
+        "industry": "商业零售",
+        "role": "平面设计师 · 运营部",
+        "outcome": "负责商场全年营销活动视觉与终端导视物料，夯实平面视觉基础。"
+      }
+    ],
+    "abilities": [
+      {
+        "label": "设计经验",
+        "level": 88,
+        "tags": [
+          "16年+ 全链路实战",
+          "4A创意 / SaaS / 亿级平台",
+          "复杂信息架构"
+        ]
+      },
+      {
+        "label": "学习/自驱",
+        "level": 84,
+        "tags": [
+          "AI 工作流前沿探索",
+          "跨界前端工程理解",
+          "持续进化迭代"
+        ]
+      },
+      {
+        "label": "职业素养",
+        "level": 94,
+        "tags": [
+          "高效高口碑交付",
+          "拒绝低效内耗",
+          "结果导向担当"
+        ]
+      },
+      {
+        "label": "沟通能力",
+        "level": 90,
+        "tags": [
+          "跨部门协同推动",
+          "业务翻译与共识建立",
+          "向上汇报呈现"
+        ]
+      },
+      {
+        "label": "设计/产品/AI能力",
+        "level": 92,
+        "featured": true,
+        "tags": [
+          "AI 智能体交互范式",
+          "UX/视觉/动效闭环",
+          "Design System 架构"
+        ]
+      },
+      {
+        "label": "管理能力",
+        "level": 74,
+        "tags": [
+          "7人 UED 团队带领",
+          "专项设计走查把控",
+          "新人辅导与规范建设"
+        ]
+      }
+    ]
+  },
+  "honors": [
+    {
+      "id": "h-1",
+      "prefix": "年度",
+      "year": "2025",
+      "award": "AI设计创新奖",
+      "shortSubtitle": "2025年 · 网龙中小学AI助手-小苗",
+      "context": "主导育小苗 2.0「对话即画布」交互范式重构与意图引导规范，显著降低一线教师提示词使用门槛，获评集团年度 AI 设计示范标杆。"
+    },
+    {
+      "id": "h-2",
+      "prefix": "年度",
+      "year": "2024",
+      "award": "99设计大奖",
+      "shortSubtitle": "2024年 · 网龙99奥斯卡设计大奖",
+      "context": "凭借系统化多端设计体系整合与克制优雅的高标准界面落地，从集团数十支参评团队中脱颖而出，斩获全集团最高设计荣誉认可。"
+    },
+    {
+      "id": "h-3",
+      "prefix": "教育部",
+      "year": "2023—2025",
+      "award": "实名表扬信",
+      "shortSubtitle": "2023-2025年 · 教育部感谢信提及",
+      "context": "连续三年作为国家中小学智慧教育平台核心体验设计保障成员，承担阅读与重点专项上线攻坚，获主管部门连续实名发函表扬。"
+    },
+    {
+      "id": "h-4",
+      "prefix": "年度",
+      "year": "2021",
+      "award": "十大新星",
+      "shortSubtitle": "2021年 · 商越新人奖项",
+      "context": "入职首年即在 8 周高压周期内完成 B2B SaaS 品牌 VI 重塑、官网重构与年度发布会全景视觉落地，以硬核交付口碑获评年度十大新星。"
+    },
+    {
+      "id": "h-5",
+      "prefix": "年度",
+      "year": "2016",
+      "award": "项目突出贡献",
+      "shortSubtitle": "2016年 · 网龙中小学项目",
+      "context": "深度重构教师备授课工具高频课堂触控交互动线，消除老版功能冗余，助力产品上线后强势登顶 App Store 教育类下载榜首。"
+    },
+    {
+      "id": "h-6",
+      "prefix": "年度",
+      "year": "2016",
+      "award": "最佳新人",
+      "shortSubtitle": "2016年 · 网龙新人奖项",
+      "context": "入职首年快速打通 4A 视觉审美与互联网产品工程思维，高效融入核心教育业务线并独立推动多端设计规范从 0 到 1 搭建。"
+    }
+  ],
+  "aiPhilosophy": {
+    "essayVersion": 6,
+    "sectionKicker": "03 · AI 与我",
+    "sectionSubtitle": "一位普通设计师在日常工作里使用 AI 的真实体会与思考",
+    "buttonLabel": "AI 与我",
+    "buttonHint": "点击阅读全文：聊聊我是怎么用 AI 做设计的，以及对未来的真实看法",
+    "beats": [
+      {
+        "id": "cognition",
+        "index": "01",
+        "tag": "人对方案的判断更关键",
+        "shapeLabel": "AI SYMBOL · 判断与选择",
+        "sentence": "AI 降低了做图的门槛，却提高了判断的门槛。它能给出更多可能，但哪一种值得实现，依然靠人来决定。"
+      },
+      {
+        "id": "workflow",
+        "index": "02",
+        "tag": "AI 已融入日常工作",
+        "shapeLabel": "DUAL SPARKLE · 日常工作流",
+        "sentence": "从一句话需求写文档，到 B 端直接出原型、C 端回 Figma 打磨体验，省下的时间，正好还给用户研究与思考。"
+      },
+      {
+        "id": "future",
+        "index": "03",
+        "tag": "变化快，但也看得更清楚",
+        "shapeLabel": "INTELLIGENT EARTH · 长期思考",
+        "sentence": "工具越变越快，有时也会无所适从。但越往后走越清楚：最懂得判断和选择的设计师，才更有竞争力。"
+      }
+    ],
+    "detailPage": {
+      "indexLabel": "AI & ME · 分享手记",
+      "title": "AI 与我：AI 负责提供更多可能，设计师负责判断和选择",
+      "lead": "用 AI 做设计有一段时间了，想把最真实的感受写下来。它确实让很多事变快了，但也让我更清楚：会用工具不难，真正难的，是知道什么方案好、为什么好，以及接下来该怎么改。",
+      "meta": [
+        {
+          "label": "分享视角",
+          "value": "干了 16 年设计的日常实践者"
+        },
+        {
+          "label": "核心感受",
+          "value": "生产门槛降了 · 判断门槛高了"
+        },
+        {
+          "label": "常用工具",
+          "value": "Agent · Gemini · WorkBuddy · Figma · 即梦"
+        },
+        {
+          "label": "这篇文章聊什么",
+          "value": "日常怎么用 · 为什么重在判断 · 对未来的看法"
+        }
+      ],
+      "pillars": [
+        {
+          "step": "01",
+          "title": "能生成不代表好，判断才是门槛",
+          "description": "AI 正在降低设计的生产门槛，几秒就能出 UI、原型和代码，但这也提高了判断门槛——能快速生成，不代表方案就符合真实用户需求。"
+        },
+        {
+          "step": "02",
+          "title": "把时间还给真正重要的五件事",
+          "description": "重复画图和整理琐事少了之后，设计师更应该把精力转向：理解用户 → 发现问题 → 判断方案 → 优化体验 → 验证结果。"
+        },
+        {
+          "step": "03",
+          "title": "比「会用 AI」更重要的是「会选」",
+          "description": "模型会越来越强，AI 可以一口气给十个方向，但未来真正有竞争力的设计师，往往不是生成最多方案的人，而是最懂得判断和选择的人。"
+        }
+      ],
+      "workflowContrast": {
+        "beforeTitle": "以前的做法：大部分时间花在执行上",
+        "beforeNote": "手工整理调研资料 → 在画板里一页页画满静态图和各种状态 → 写长长的标注 → 等研发排期、反复沟通微调细节，真正拿去跟用户验证的时间反而很少。",
+        "afterTitle": "现在的日常：AI 帮着试错，人专心把关",
+        "afterNote": "先丢给 Agent 帮忙做研究和理清 PRD → B 端直接跑出 design.md 和可点原型，C 端回到 Figma 好好做体验 → 省下来的精力，多用来看用户、改方案、验证结果。"
+      },
+      "contentBlocks": [
+        {
+          "id": "ai-essay-ch1",
+          "type": "heading",
+          "kicker": "01 · DAILY WORKFLOW",
+          "text": "一、现在我怎么在工作里用 AI：不是替代我，而是替我腾出手"
+        },
+        {
+          "id": "ai-essay-ch1-p1",
+          "type": "paragraph",
+          "text": "我做了十六年设计，从早期的平面、4A 创意一路做到互联网教育和 SaaS 产品。如果问我现在 AI 在我工作里是什么角色，我觉得它就像一个随时在线的帮手，已经自然地嵌进我每天干活的步骤里了。\n\n它改变的其实不是“我不再画图了”，而是我把时间花在了哪里。过去很多精力都消耗在查资料、画重复页面、写繁琐规范和等别人实现上；现在这些事 AI 可以分担很大一部分，我就有更多精力去琢磨用户到底卡在哪里、体验还差哪口气。甚至你正在看的这个作品集网站和后台工具，也都是我一点点提想法、跟 AI 一起改出来的。"
+        },
+        {
+          "id": "ai-essay-ch1-cards",
+          "type": "key_cards",
+          "kicker": "HOW I USE IT · 日常四个环节",
+          "heading": "具体到每天的工作，我是这么配合着用的",
+          "columns": 2,
+          "cards": [
+            {
+              "index": "01",
+              "title": "前期梳理：一句话开始写需求文档",
+              "description": "有初步想法时，我会直接用 Agent 帮忙做行业了解、竞品对比和 PRD 梳理。以前对着空白文档要想半天，现在它能很快给出一份像样的底稿，我再顺着去补充、删减和纠偏。"
+            },
+            {
+              "index": "02",
+              "title": "B 端项目：先出规范，直接跑出可点原型",
+              "description": "对于逻辑复杂、页面状态多的 B 端后台工具，干画静态图其实效率不高。我现在会用 Gemini 或 WorkBuddy 先整理出清楚的 design.md，直接生成能点击交互的原型拿去测试讨论，问题暴露得快得多。"
+            },
+            {
+              "index": "03",
+              "title": "C 端产品：还是回到 Figma 里好好打磨",
+              "description": "面向普通用户的 C 端产品，更看重情感体验和视觉质感，主要的设计工作我还是留在 Figma 里做。不过像组件整理、设计规范、走查比对这些繁琐活可以交给 AI，省出的时间让我能更专注地调细节。"
+            },
+            {
+              "index": "04",
+              "title": "视觉发散和经验沉淀：用即梦也存 Skill",
+              "description": "需要脑暴视觉方向时会用即梦快速多看几个思路；平时反复用到的判断标准、工作习惯，我会顺手整理成自己的小 Skill 存下来，下次接着用，越用越顺手。"
+            }
+          ]
+        },
+        {
+          "id": "ai-essay-ch2",
+          "type": "heading",
+          "kicker": "02 · JUDGMENT OVER GENERATION",
+          "text": "二、越用越发现：AI 降的是动手门槛，提的是判断门槛"
+        },
+        {
+          "id": "ai-essay-ch2-p1",
+          "type": "paragraph",
+          "text": "刚开始用 AI 生成页面和代码时，我其实也被它的速度惊艳过。但多合作几个项目之后，感受反而越来越冷静：AI 正在降低设计的生产门槛，但同时也在提高设计师的判断门槛。\n\nAI 可以很快生成 UI 界面、视觉参考、交互原型甚至前端代码，可「生成出来」从来不代表「做得优秀」，更不代表「真正符合用户需求」。有时候它一口气给好几个看着工整漂亮的方案，仔细一推敲就会发现逻辑是飘的、信息是冗余的，或者交互用起来很生硬。\n\n所以我现在越来越觉得，未来设计师的核心竞争力，不只是你会不会写提示词、会不会用 AI 工具，而是你能不能判断一个方案到底好不好、好在哪里、不好在哪里，以及怎么往更好去改。AI 可以提供更多选择，但设计师必须知道什么才是更好的选择。\n\n在 AI 时代，设计师最该把时间从重复执行里挪出来，老老实实转向这五件事：理解用户 → 发现问题 → 判断方案 → 优化体验 → 验证结果。"
+        },
+        {
+          "id": "ai-essay-ch2-quote",
+          "type": "quote",
+          "text": "未来真正有竞争力的设计师，不一定是生成方案最多的人，而是最懂得判断和选择的人。AI 负责提供更多可能性，设计师负责判断哪一种可能性真正值得实现。",
+          "source": "写给自己的工作提醒"
+        },
+        {
+          "id": "ai-essay-ch3",
+          "type": "heading",
+          "kicker": "03 · EXPERIENCE & CHANGE",
+          "text": "三、淘汰的不是设计师，而是不做判断的「纯执行」"
+        },
+        {
+          "id": "ai-essay-ch3-p1",
+          "type": "paragraph",
+          "text": "身边不少朋友都在焦虑“设计师是不是要被取代了”。我自己的想法是：接下来真正被淘汰的，应该不是设计师本身，而是没有经验积累、没有自己想法和创意、只习惯听指令去画图的执行方式。\n\n工具会一直换，模型也会越来越聪明，软件画得快不快已经很难算作优势了。可设计师对真实用户的理解、长期练出来的审美判断、做过复杂项目踩过坑攒下的交互经验，以及在多个条件之间做综合决策的能力，依然是非常踏实的专业底气。\n\n就拿我跟 AI 一起改这个网站的过程（第 30 号作品）来说吧：AI 一开始给的界面总觉得太满、太多余、动效也偏生硬，最后还是得靠自己一点点去删多余的提示文字、调页面呼吸感、顺畅滚动体验。说白了，AI 就像一片很有养分的土壤，能帮你把想法快速落地，也随时在身边接住奇思妙想；但往哪长、怎么剪枝，现阶段还是得由人来掌舵。"
+        },
+        {
+          "id": "ai-essay-ch4",
+          "type": "heading",
+          "kicker": "04 · HONEST THOUGHTS ON THE FUTURE",
+          "text": "四、偶尔也会无所适从，但长期来看还是挺乐观的"
+        },
+        {
+          "id": "ai-essay-ch4-p1",
+          "type": "paragraph",
+          "text": "如果说一点不焦虑那肯定是假的。现在模型和工作方式隔几个月就变一次，刚摸熟的做法很快又有了更省事的新工具，中间确实会有一阵阵「无所适从」的感觉，总要不断提醒自己别掉队。\n\n不过把眼光放长一点，我还是很认同马斯克之前提过的一个看法：当技术和机器把生产效率推到足够高的时候，基础的物质和常规劳动不再那么稀缺，人也许会慢慢从繁重重复的谋生工作里解放出来，去面对更真实的生活意义。"
+        },
+        {
+          "id": "ai-essay-ch4-quote",
+          "type": "quote",
+          "text": "当人工智能与自动化把常规生产力推向极度丰裕，人类或许会不再只为基本温饱奔忙，而是去思考：当重复工作不再稀缺之后，人如何寻找属于自己的生活意义与创造价值。",
+          "source": "参考 Elon Musk 近年公开访谈中关于 AI 时代远景的探讨"
+        },
+        {
+          "id": "ai-essay-ch4-p2",
+          "type": "paragraph",
+          "text": "落回到我们普通设计师身上也是这个道理：当大量机械重复的工作被工具接走之后，剩下的反而是设计里最有意思的部分——去理解真实的人、做出让用户用起来舒服体面的东西，以及保留那些有温度的小创意。"
+        },
+        {
+          "id": "ai-essay-ch5",
+          "type": "heading",
+          "kicker": "05 · STAYING GROUNDED",
+          "text": "五、接下来，我想继续坚持的三件小事"
+        },
+        {
+          "id": "ai-essay-ch5-cards",
+          "type": "key_cards",
+          "kicker": "NOTES TO MYSELF · 长期保持",
+          "heading": "无论工具怎么换，这几件事不想丢",
+          "columns": 3,
+          "cards": [
+            {
+              "index": "01",
+              "title": "多看人、多看问题，不只看屏幕",
+              "description": "多花时间理解真实的使用场景和业务难处，问题找对了，后面的选择和设计才不会跑偏。"
+            },
+            {
+              "index": "02",
+              "title": "保持对好体验的耐心和标准",
+              "description": "不被生成速度带跑节奏，哪怕 AI 给出一百个方案，也要坚持挑出最克制、最顺手的那个去打磨。"
+            },
+            {
+              "index": "03",
+              "title": "把这里当作长期学习与记录的地方",
+              "description": "继续一边做项目、一边试新工具，把真实的收获和踩过的坑记在自己的小站里，慢慢往前走。"
+            }
+          ]
+        }
+      ],
+      "featuredCases": {
+        "title": "典型案例：AI 在商业实战中的落地探索",
+        "subtitle": "精选作品集中深度融合 AI 工作流、大模型交互与全链路设计的代表性项目，点击即可深入查阅完整复盘。",
+        "workCodes": [
+          "01",
+          "02",
+          "03"
+        ]
+      }
+    }
+  },
+  "taxonomies": {
+    "categories": [
+      "UX/UI",
+      "品牌设计",
+      "AI探索",
+      "动态设计",
+      "视觉设计",
+      "产品设计"
+    ],
+    "capabilities": [
+      "UX 设计",
+      "产品设计",
+      "交互原型",
+      "设计系统",
+      "数据可视化",
+      "AI 产品",
+      "印刷品设计",
+      "创意视觉",
+      "小程序设计",
+      "keynote",
+      "文创周边",
+      "广告设计",
+      "PPT"
+    ]
+  }
+}
