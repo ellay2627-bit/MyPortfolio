@@ -1,9 +1,8 @@
 {
-  "git": {
-    "deploymentEnabled": {
-      "main": true
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
-  },
-  "buildCommand": "rm -rf .next/cache && next build",
-  "installCommand": "npm install"
+  ]
 }

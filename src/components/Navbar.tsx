@@ -1,282 +1,200 @@
-'use client';
-import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { Menu, X } from 'lucide-react';
+import { scrollToChapter } from './ParallaxChapter';
 
-export default function Navbar() {
-  const [showDropdown, setShowDropdown] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+interface NavbarProps {
+  onOpenArchive: () => void;
+  onNavigateHomeSection?: (href: string) => void;
+}
+
+const NAV_LINKS = [
+  { href: '#about', label: '了解我' },
+  { href: '#work', label: '作品' },
+  { href: '#philosophy', label: 'AI与我' },
+  { href: '#honors', label: '荣誉' },
+];
+
+export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const prefersReduced = useReducedMotion();
+
+  const logoX = useMotionValue(0);
+  const logoY = useMotionValue(0);
+  const smoothLogoX = useSpring(logoX, { stiffness: 320, damping: 24 });
+  const smoothLogoY = useSpring(logoY, { stiffness: 320, damping: 24 });
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
+      if (window.scrollY < 200) {
+        setActiveSection('');
+        return;
+      }
+      const offsets = NAV_LINKS.map((link) => {
+        const el = document.querySelector(link.href);
+        if (!el) return { id: link.href, dist: Infinity };
+        return { id: link.href, dist: Math.abs(el.getBoundingClientRect().top - 140) };
+      });
+      const nearest = offsets.reduce((a, b) => (b.dist < a.dist ? b : a));
+      setActiveSection(nearest.id);
     };
 
-    // 初始检查一次，确保刷新时状态正确
-    handleScroll();
-    
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (hideTimeoutRef.current) {
-        clearTimeout(hideTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const toggleDropdown = () => {
-    setShowDropdown(!showDropdown);
-  };
-
-  const showDropdownHandler = () => {
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-      hideTimeoutRef.current = null;
+  const handleLinkClick = (href: string) => {
+    setMobileOpen(false);
+    if (onNavigateHomeSection) {
+      onNavigateHomeSection(href);
+      return;
     }
-    setShowDropdown(true);
-  };
-
-  const hideDropdownHandler = () => {
-    hideTimeoutRef.current = setTimeout(() => {
-      setShowDropdown(false);
-    }, 300);
-  };
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+    scrollToChapter(href);
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[9999]">
-      <motion.div
-        className="flex items-center w-full"
-        initial={{ 
-          padding: '1.25rem 1rem',
-          height: 64,
-          backgroundColor: 'transparent',
-          border: 'none'
-        }}
-        animate={{ 
-          padding: isScrolled ? '1rem 1rem' : '1.25rem 1rem',
-          height: isScrolled ? 56 : 64,
-          backgroundColor: isScrolled ? 'rgba(0, 14, 12, 0.4)' : 'transparent',
-          backdropFilter: isScrolled ? 'blur(20px)' : 'none',
-          border: isScrolled ? '1px solid rgba(255, 255, 255, 0.05)' : 'none'
-        }}
-        transition={{ 
-          duration: 0.4,
-          ease: "easeInOut"
-        }}
-      >
-        <div className="w-full flex items-center justify-between md:px-8 md:max-w-[1920px] md:mx-auto">
-          {/* LOGO和导航链接居左 */}
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center mr-12">
-              <motion.img loading="lazy" 
-                src="/images/logo.svg" 
-                alt="Logo" 
-                className="w-auto" 
-                initial={{ height: 24 }}
-                animate={{ height: isScrolled ? 20 : 24 }}
-                transition={{ 
-                  duration: 0.4,
-                  ease: "easeInOut"
-                }}
-              />
-            </Link>
-
-            {/* 桌面端导航链接 */}
-            <div className="hidden md:flex space-x-12">
-              <a href="#" className="text-white/80 hover:text-white text-sm transition-colors">
-                首页
-              </a>
-              <a href="#about" className="text-white/80 hover:text-white text-sm transition-colors">
-                关于我
-              </a>
-              <a href="#work" className="text-white/80 hover:text-white text-sm transition-colors">
-                我的作品
-              </a>
-            </div>
-          </div>
-
-          {/* 桌面端右侧按钮组 */}
-          <div className="hidden md:flex items-center gap-4">
-            {/* 联系我按钮 - 次按钮 */}
-            <motion.a 
-              href="#contact" 
-              className="px-4 py-2 font-light text-sm border border-[1px] bg-white/10 text-white transition-colors"
-              style={{ 
-                borderRadius: '9999px',
-                borderColor: 'rgba(255, 255, 255, 0.12)'
-              }}
-              whileHover={{ 
-                scale: 1.05, 
-                boxShadow: '0 0 20px rgba(255, 255, 255, 0.1)'
-              }}
-              whileTap={{ scale: 0.95 }}
-            >
-              联系我
-            </motion.a>
-
-            {/* 主按钮 - 作品集与简历 */}
-            <div 
-              className="relative"
-              onMouseEnter={showDropdownHandler}
-              onMouseLeave={hideDropdownHandler}
-            >
-              <motion.button
-                onClick={toggleDropdown}
-                className="px-4 py-2 rounded-full font-light text-sm border border-[1px] transition-colors relative overflow-hidden"
-                style={{
-                  background: '#00ECB2',
-                  borderColor: '#00ECB2'
-                }}
-                whileHover={{ 
-                  scale: 1.05, 
-                  boxShadow: '0 0 30px rgba(0, 236, 178, 0.5)'
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {/* 扫光效果 */}
-                <div className="scan-light"></div>
-                <span className="relative z-10 text-dark-bg font-medium flex items-center gap-1.5">
-                  作品集与简历
-                  <svg 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    className={`h-3.5 w-3.5 text-dark-bg transition-transform ${showDropdown ? 'rotate-180' : ''}`}
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </span>
-              </motion.button>
-              
-              {/* 下拉菜单 - 放在按钮容器内，确保与按钮对齐 */}
-              {showDropdown && (
-                <div 
-                  className="absolute right-0 mt-0.25 w-48 bg-black/90 backdrop-blur-xl p-2 rounded-xl shadow-2xl border border-white/10 z-50"
-                  style={{ 
-                    top: isScrolled ? '48px' : '56px',
-                    transform: 'translateX(0)'
-                  }}
-                  onMouseEnter={showDropdownHandler}
-                  onMouseLeave={hideDropdownHandler}
-                >
-                  <a 
-                    href="https://my.feishu.cn/docx/BVLndWUbJowcOlxo6aictD4AnRd?from=from_copylink"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 text-white/80 hover:text-white text-sm"
-                    onClick={() => setShowDropdown(false)}
-                  >
-                    <span>查看作品集</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                  <a 
-                    href="https://my.feishu.cn/docx/Uum0dmChuoWv9LxI9racjqYenqf?from=from_copylink"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 text-white/80 hover:text-white text-sm"
-                    onClick={() => setShowDropdown(false)}
-                  >
-                    <span>查看简历</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* 移动端菜单按钮 */}
-          <div className="md:hidden">
-            <motion.button
-              onClick={toggleMobileMenu}
-              className="text-white"
-              whileTap={{ scale: 0.95 }}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                {isMobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </motion.button>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* 移动端菜单 */}
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-black/95 backdrop-blur-xl border-t border-white/10"
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
+        scrolled
+          ? 'bg-[#FAFAFA]/88 backdrop-blur-md border-b border-[#E5E5E5]'
+          : 'bg-[#FAFAFA]/65 backdrop-blur-sm border-b border-transparent'
+      }`}
+    >
+      <div className="max-w-[1460px] mx-auto px-5 sm:px-10 xl:px-20 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-Element Magnetic Wordmark */}
+        <motion.a
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            handleLinkClick('#top');
+          }}
+          onMouseMove={(e) => {
+            if (prefersReduced) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.25;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.25;
+            logoX.set(dx);
+            logoY.set(dy);
+          }}
+          onMouseLeave={() => {
+            logoX.set(0);
+            logoY.set(0);
+          }}
+          style={prefersReduced ? undefined : { x: smoothLogoX, y: smoothLogoY }}
+          className="text-base sm:text-lg font-semibold tracking-tight text-[#111111] whitespace-nowrap shrink-0 hover:text-[#595959] transition-colors"
         >
-          <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
+          Ellay
+        </motion.a>
 
-            <div className="pt-4">
-              <a 
-                href="https://my.feishu.cn/docx/BVLndWUbJowcOlxo6aictD4AnRd?from=from_copylink"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 text-white/80 hover:text-white text-sm"
+        {/* Zone 2: Center Anchor Menu (Without Contact) */}
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#595959]">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(link.href);
+                }}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  isActive ? 'text-[#111111]' : 'hover:text-[#111111]'
+                }`}
               >
-                <span>查看作品集</span>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="top-nav-underline"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#111111]"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
               </a>
-              <a 
-                href="https://my.feishu.cn/docx/Uum0dmChuoWv9LxI9racjqYenqf?from=from_copylink"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 text-white/80 hover:text-white text-sm mt-2"
-              >
-                <span>查看简历</span>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-              <div className="pt-4 border-t border-white/10 mt-4">
-                <div 
-                  className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 text-white/80 hover:text-white text-sm"
-                  onClick={() => {
-                    navigator.clipboard.writeText('188 1051 2527');
-                    alert('电话号码已复制');
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Right Actions ("作品" Opens Works List, "联系" Scrolls to Contact) */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenArchive}
+            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium text-[#111111] bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] hover:border-[#111111] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            作品
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleLinkClick('#contact')}
+            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium text-white bg-[#111111] hover:bg-[#333333] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            联系
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((p) => !p)}
+            aria-label={mobileOpen ? '关闭菜单' : '打开菜单'}
+            aria-expanded={mobileOpen}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#111111] hover:bg-[#F2F2F2] transition-colors"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden border-b border-[#E5E5E5] bg-[#FAFAFA] px-5 pb-5 pt-2"
+          >
+            <nav className="flex flex-col">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.href);
                   }}
+                  className="py-3 text-base font-medium text-[#111111] border-b border-[#E5E5E5]/70 last:border-none"
                 >
-                  <span>我的电话</span>
-                  <span className="text-primary">188 1051 2527</span>
-                </div>
-                <div 
-                  className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/10 text-white/80 hover:text-white text-sm mt-2"
+                  {link.label}
+                </a>
+              ))}
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <button
+                  type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText('ellay2627@126.com');
-                    alert('邮箱已复制');
+                    setMobileOpen(false);
+                    onOpenArchive();
                   }}
+                  className="w-full py-3 px-4 text-sm font-medium text-[#111111] bg-white border border-[#D4D4D4] hover:border-[#111111] rounded-full transition-colors"
                 >
-                  <span>我的邮箱</span>
-                  <span className="text-primary">ellay2627@126.com</span>
-                </div>
+                  作品
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#contact')}
+                  className="w-full py-3 px-4 text-sm font-medium text-white bg-[#111111] hover:bg-[#333333] rounded-full transition-colors"
+                >
+                  联系
+                </button>
               </div>
-            </div>
-          </div>
-        </motion.div>
-      )}
-
-    </nav>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

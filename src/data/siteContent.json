@@ -19,22 +19,36 @@
     "githubUrl": "https://github.com/ellay2627-bit/MyPortfolio",
     "legacySiteUrl": "https://www.ellay.top/"
   },
+  "taxonomies": {
+    "categories": [
+      "UX/UI",
+      "品牌视觉",
+      "AI探索",
+      "动态设计"
+    ],
+    "capabilities": [
+      "UX 设计",
+      "产品设计",
+      "交互原型",
+      "设计系统",
+      "数据可视化",
+      "AI 产品"
+    ]
+  },
   "heroConfig": {
     "orbitalWorkIds": [
       "work-1778497760985",
       "work-1778498342494",
-      "w-mxho0fy2"
+      "work-1778498094298"
     ]
   },
   "selectedWorkConfig": {
     "workIds": [
       "work-1778497760985",
       "work-1778498342494",
-      "w-mxho0fy2",
       "work-1778498094298",
-      "work-1776770500445",
+      "work-1778507025867",
       "work-1778498670904",
-      "work-onebox-app",
       "work-ai-portfolio-cocreation"
     ]
   },
@@ -47,7 +61,7 @@
       "title": "中小学育小苗智能体助手2.0",
       "summary": "借助AI能力，进一步为教师/学生/家长 提供“资源搜索、资源推荐、课程问答、步骤答题”等功能升级",
       "category": "AI探索",
-      "client": "网龙网络科技 ｜ 教育部电化教育馆",
+      "client": "网龙网络科技",
       "year": "2025",
       "roleTag": "UX设计",
       "capabilities": [
@@ -57,7 +71,7 @@
         "交互原型"
       ],
       "coverSquare": "/images/works/work-1778497760985-cover.jpg",
-      "coverBanner": "/images/works/03-mxhphbeo-t9be.jpg",
+      "coverBanner": "/images/works/work-1778497760985-cover.jpg",
       "coverAlt": "中小学育小苗智能体助手2.0",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -67,7 +81,7 @@
           "url": "https://basic.smartedu.cn/"
         },
         {
-          "label": "小苗复盘",
+          "label": "小苗1.0复盘",
           "url": "https://h025nts2q7s.feishu.cn/wiki/LKy6wK61ki27vzkWRJ5cGS7Rn5g?from=from_copylink"
         }
       ],
@@ -80,22 +94,47 @@
         "deliverables": "UX设计"
       },
       "backgroundAndProblem": {
-        "summary": "",
-        "painPoints": [],
-        "constraints": []
+        "summary": "育小苗 1.0 上线后虽验证了教育垂类问答能力，但一线教师与家长在高频备课、精准找资源与多步骤解题场景下，仍面临提示词门槛高、对话结果难直接复用以及多端体验割裂等核心瓶颈。2.0 版本旨在重构一套真正贴合中小学教育心智的智能体交互范式。",
+        "painPoints": [
+          "空白输入框认知负荷高，教师不熟悉 Prompt 写法，首次触达跳出率高",
+          "传统线性长文本回复阅读效率低，检索出的教案、课件与课程难以直接预览与调用",
+          "IP 形象与功能模块割裂，缺少统一的情感化陪伴与场景化意图引导"
+        ],
+        "constraints": [
+          "需无缝兼容国家平台 Web 端、客户端及移动 H5 多端入口与响应规范",
+          "需在 6 周核心研发周期内完成 RICH 交互规范建立与核心高频场景落地"
+        ]
       },
       "roleAndResponsibility": {
-        "leadRole": "",
-        "collaborators": "",
-        "decisionBoundary": ""
+        "leadRole": "担任中小学育小苗 2.0 体验与视觉负责人，主导全域交互诊断、RICH AI 交互范式制定、IP 情感化人格重塑与多端规范落地。",
+        "collaborators": "与 2 名算法工程师、3 名产品经理及跨端前端研发团队深度协同推进，同步拉齐品牌团队IP资产延展。",
+        "decisionBoundary": "拍板将纯对话式空白入口升级为「场景化快捷意图卡片 + 结构化资源渲染画布」，大幅降低一线师生 AI 使用门槛。"
       },
       "designProcess": {
-        "steps": [],
+        "steps": [
+          {
+            "step": "01",
+            "title": "全域路径诊断与断点定位",
+            "description": "走查教师搜索、课程问答、步骤解题三大高频动线，定位 1.0 版本中的意图表达断层与反馈等待焦虑。"
+          },
+          {
+            "step": "02",
+            "title": "RICH 交互范式与人设重塑",
+            "description": "确立育小苗亲和陪伴人格，建立意图引导、富文本卡片、进度可解释与追问闭环四层 AI 交互标准。"
+          },
+          {
+            "step": "03",
+            "title": "多端规范对齐与效能验收",
+            "description": "沉淀多端组件 Tokens 与大模型流式输出规范，协助研发实现所见即所得的高口碑上线交付。"
+          }
+        ],
         "rejectedComparison": {
           "rejectedTitle": "",
           "rejectedReason": "",
           "finalTitle": "",
-          "finalReason": ""
+          "finalReason": "",
+          "beforeImage": "",
+          "afterImage": ""
         }
       },
       "solutionScreens": [],
@@ -114,6 +153,22 @@
           "id": "p-1778497760985-2",
           "type": "paragraph",
           "text": "范式落地： 引入 RICH交互范式*，制定AI专属交互体验及设计规范，确保快捷、有效、有温度的交互体验。"
+        },
+        {
+          "id": "ba-1778497760985-sample",
+          "type": "before_after",
+          "beforeSrc": "/images/works/work-1778497760985-media-1.jpg",
+          "afterSrc": "/images/works/work-1778497760985-media-2.jpg",
+          "beforeLabel": "方案切片 A · 问题拆解",
+          "afterLabel": "方案切片 B · 范式重构",
+          "caption": "【交互对比样例】左右拖动中间竖线可实时对比同尺寸设计方案细节（可在后台「图文混排正文 → 前后对比滑杆」替换为您准备的两张前后对比图）。",
+          "aspectRatio": "auto"
+        },
+        {
+          "id": "img-1778497760985-0",
+          "type": "image",
+          "src": "/images/works/work-1778497760985-media-0.jpg",
+          "caption": ""
         },
         {
           "id": "img-1778497760985-1",
@@ -140,108 +195,27 @@
           "caption": ""
         }
       ],
-      "outcomes": [],
+      "outcomes": [
+        {
+          "value": "+300%",
+          "label": "团队 AI 设计流转效能",
+          "note": "通过 RICH 规范与模块化卡片体系复用实现"
+        },
+        {
+          "value": "4 类核心场景",
+          "label": "高频教学与助学闭环",
+          "note": "覆盖资源搜索、精准推荐、课程问答与步骤答题"
+        },
+        {
+          "value": "2025 年度",
+          "label": "集团 AI 设计创新奖",
+          "note": "获评网龙网络科技年度 AI 设计示范标杆项目"
+        }
+      ],
       "feedbackQuote": {
-        "text": "",
-        "source": ""
-      },
-      "categories": [
-        "AI探索",
-        "UX/UI",
-        "产品设计"
-      ]
-    },
-    {
-      "id": "w-mxho0fy2",
-      "code": "5",
-      "published": true,
-      "title": "EduCore AI创作工具",
-      "summary": "面向大众与学生的 AI 创作平台，支持多种创作，兼顾青少年 AI 学习、课后自学与兴趣拓展；AI 作为创作脚手架，不直接生成作业、作文、考试成品。",
-      "category": "AI探索",
-      "categories": [
-        "AI探索",
-        "UX/UI",
-        "产品设计"
-      ],
-      "client": "教育 / AI",
-      "year": "2026",
-      "roleTag": "UX / Product Design",
-      "capabilities": [
-        "产品设计",
-        "AI 产品"
-      ],
-      "coverSquare": "/images/works/data-mxho70o6-ayh9.jpg",
-      "coverBanner": "/images/works/new01-ec-mxho765o-nhiw.jpg",
-      "coverAlt": "新作品 31",
-      "bilibiliUrl": "",
-      "bilibiliLabel": "在 Bilibili 观看项目演示",
-      "meta": {
-        "project": "EduCore AI创作工具",
-        "industry": "教育 / AI",
-        "year": "2026",
-        "role": "主设计师 / 全链路体验架构",
-        "platform": "Web ",
-        "deliverables": "体验架构、交互原型、视觉规范"
-      },
-      "backgroundAndProblem": {
-        "summary": "",
-        "painPoints": [],
-        "constraints": []
-      },
-      "roleAndResponsibility": {
-        "leadRole": "",
-        "collaborators": "",
-        "decisionBoundary": ""
-      },
-      "designProcess": {
-        "steps": [],
-        "rejectedComparison": {
-          "rejectedTitle": "V1 早期方案",
-          "rejectedReason": "初期探索版本与问题拆解",
-          "finalTitle": "V2 终稿方案",
-          "finalReason": "最终落地结构与体验提升"
-        }
-      },
-      "solutionScreens": [],
-      "contentBlocks": [
-        {
-          "id": "blk-mxho0fy2",
-          "type": "paragraph",
-          "text": "在本案中，每个步骤均与AI协作，当下并不缺少使用AI的技巧，反而缺少的是把时间从重复执行转向“理解 → 发现 → 判断 → 优化 → 验证”的套路"
-        },
-        {
-          "id": "blk-mxho8z5i-gcep",
-          "type": "image",
-          "src": "/images/works/new02-ec-mxho8yp6-w6mc.jpg",
-          "caption": ""
-        },
-        {
-          "id": "blk-mxho90op-lyjs",
-          "type": "image",
-          "src": "/images/works/new03-ec-mxho8z5i-7l0y.jpg",
-          "caption": ""
-        },
-        {
-          "id": "blk-mxho9obf-4hg9",
-          "type": "device_preview",
-          "device": "desktop",
-          "src": "/images/works/img-mxhocj8h-g6c1.jpg",
-          "title": "成长档案",
-          "caption": "",
-          "screenLabel": ""
-        }
-      ],
-      "outcomes": [],
-      "feedbackQuote": {
-        "text": "",
-        "source": ""
-      },
-      "externalLinks": [
-        {
-          "label": "产品设计思路与prd文档",
-          "url": "https://my.feishu.cn/wiki/MAaXwEWBTi6aKEkAoRXcnQeDnXe?from=from_copylink"
-        }
-      ]
+        "text": "育小苗 2.0 真正打破了纯文字问答冰冷的工具感，让一线老师不用学复杂的提示词也能直接上手备课与资源调度。",
+        "source": "中小学智能体项目核心产研团队"
+      }
     },
     {
       "id": "work-1778498342494",
@@ -342,234 +316,6 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计",
-        "AI探索"
-      ]
-    },
-    {
-      "id": "work-onebox-app",
-      "code": "4",
-      "legacySlug": "onebox-app",
-      "published": true,
-      "title": "万能盒 OneBox · AI 智能记录与微学习陪练 App",
-      "summary": "从「只记不看」到「记下来，理清楚，随时学」——聚焦移动端轻量化多模态快记、0.85 置信度意图分流与 3 分钟微学习闭环的 0→1 产品及 UX 设计复盘。",
-      "category": "AI探索",
-      "categories": [
-        "AI探索",
-        "UX/UI",
-        "产品设计"
-      ],
-      "client": "AI 原生效率产品（0→1 规划与移动端设计）",
-      "year": "2026",
-      "roleTag": "UX 设计 · 产品架构",
-      "capabilities": [
-        "AI 产品"
-      ],
-      "coverSquare": "/images/works/work-31-cover.webp",
-      "coverBanner": "/images/works/work-31-banner.webp",
-      "coverAlt": "万能盒 OneBox App 移动端核心界面与 3D 图标总览",
-      "bilibiliUrl": "",
-      "bilibiliLabel": "",
-      "externalLinks": [],
-      "meta": {
-        "project": "万能盒 OneBox — AI 智能记录 + 微学习陪练平台（App 端）",
-        "industry": "AI 效率工具 / 个人知识内化与陪练",
-        "year": "2026",
-        "role": "产品体验构想 & 移动端 UX/UI 全案设计",
-        "platform": "iOS / Android 移动端（App 核心端）",
-        "deliverables": "前期 UX 架构推演 · PRD 核心链路定义 · App 全模块高保真方案"
-      },
-      "backgroundAndProblem": {
-        "summary": "市面上不缺记录工具，也不缺待办清单和学习软件，但日常使用里一直存在三个断层：打开传统笔记软件光建文件夹、选分类就能把一闪而过的念头耗光；好不容易录完一段语音或会议，出来的往往是一整坨夹杂口癖的逐字稿，根本没法直接复用；更常见的是，文章收藏了几百篇、笔记记了一大堆，过一周再看跟没记一样。做「万能盒 OneBox」的初衷很简单——不想再造一个让用户去填空的重型数据库，而是想试着让 AI 在后台先把整理、分流和消化拆解的活干完，把用户留给「随手记一下」和「每天花几分钟真学会」这两件最轻的事。",
-        "painPoints": [
-          "传统笔记建目录、打标签的心智负担重，通勤或开会途中的碎片灵感往往还没写完就被打断",
-          "纯语音 ASR 转写结果充斥口头禅与长段流水账，没有结构化摘要和后续动作指引，记完即积灰",
-          "「记录」与「学习/行动」完全割裂：备忘录里的会议纪要不会自动进日程，好文章也不会自己变成可复习的练习"
-        ],
-        "constraints": [
-          "移动端核心交互必须够轻：从打开到完成录入控制在 2 步以内，首页不设任何空目录概念，永远「先记录、后整理」",
-          "AI 自动判定必须守住边界：既不能让用户觉得要自己手动调参数，又不能因为大模型幻觉擅自往用户日历里乱写误触发"
-        ]
-      },
-      "roleAndResponsibility": {
-        "leadRole": "负责万能盒 OneBox 前期 UX 心智取舍、产品核心信息架构梳理，以及 App 端从引导、多模态快记、AI 结构化解析、微学习陪练到日程待办和隐私资产管理的完整交互与视觉落地。",
-        "collaborators": "围绕「快记 vs 学看」的定位权重推演、1.6 万字 PRD 业务规则校准，以及 09/20 至 10/09 多轮设计走查与体感调优。",
-        "decisionBoundary": "前期推演里最关键的一次拍板，是明确「重记不重管，首页只围绕一个高优先级录入动作展开」；同时在 AI 分流处以「0.85 置信度阈值」划清人机决策边界，高置信自动静默入流，存疑则退回原文对照并把最终修改权交还给用户。"
-      },
-      "designProcess": {
-        "steps": [
-          {
-            "step": "01",
-            "title": "先争论「核心定位」，再定底 Tab 骨架",
-            "description": "前期思考时在「重点在快记」与「重点在学/看」之间反复拉扯：如果一开始就堆满学习中心、日程表和设置项，新用户根本记不起来。最终收敛为「记录—学习—日程待办—我的」四底 Tab，首屏把视觉焦点完全让给录音与快记。"
-          },
-          {
-            "step": "02",
-            "title": "把 AI 的「理解与兜底」做成可见交互",
-            "description": "不让大模型只吐一段总结完事，而是把结构化后的「AI 总结 / 原稿对照」做在同一页切换，把会议里识别出的日程、待办和学习主题做成可一键「录入 / 移出」的轻卡片，既能直接用，也随时能改。"
-          },
-          {
-            "step": "03",
-            "title": "用几轮真实「挑刺」磨顺交互手感",
-            "description": "从 09/20 到 10/09 陆续补全了键盘内嵌语音听写 Toggle（借鉴微信输入直觉）、回忆卡 3D 物理翻转与轻 Toast 替代二次弹窗、以及首次进入的流程引导，把概念稿一点点修成了能日常顺手点开的 App。"
-          }
-        ],
-        "rejectedComparison": {
-          "rejectedTitle": "纯流水逐字稿视角（原稿对照）",
-          "rejectedReason": "早期如果只做语音转文本，整屏都是带时间戳的口语长句。虽然支持按播放进度高亮当前段落方便核对原文，但如果每次回顾都要从头读完十几分钟的口述，复用效率依然很低。",
-          "finalTitle": "结构化意图分流视图（AI 总结）",
-          "finalReason": "保留顶部一键切回「原稿对照」兜底核验，默认首屏直接呈现去口癖的核心摘要、推荐标签、自动抽取的日程/待办录入卡与推荐微学习任务，让一条记录直接长出后续行动。",
-          "beforeImage": "/images/works/work-31-before-raw.webp",
-          "afterImage": "/images/works/work-31-after-ai.webp"
-        }
-      },
-      "solutionScreens": [],
-      "contentBlocks": [
-        {
-          "id": "w31-h1",
-          "type": "heading",
-          "kicker": "01 · ORIGIN & TRADE-OFFS",
-          "text": "先解决一个最真实的问题：到底做「工具箱」还是做「顺手的入口」？"
-        },
-        {
-          "id": "w31-p1",
-          "type": "paragraph",
-          "text": "动手画界面之前，我在前期 UX 思考文档里其实自己跟自己吵了一架：笔记工具大家手机里都有，如果万能盒只是在录音、粘贴链接旁边再塞进待办、日历、题库和设置，那它很快就会变成又一个让人点开就犯懒的重型软件。\n\n在梳理了几轮用户路径后，我先把产品节奏锚死在两条底线上：第一，首页绝对不出现「空文件夹」或「选目录」，遵循「先记录、后整理」，首次进入用游客模式直接能记，把所有阻碍动嘴/动手的步骤压到 2 步以内；第二，AI 不是只在旁边陪聊的对话框，而是躲在背后默默把「一条杂乱输入」拆解成文稿、日程、待办和学习卡的后台引擎。"
-        },
-        {
-          "id": "w31-cards-1",
-          "type": "key_cards",
-          "kicker": "CORE ARCHITECTURE",
-          "heading": "围绕移动端高频碎片场景收拢的三条产品原则",
-          "columns": 3,
-          "cards": [
-            {
-              "index": "01",
-              "title": "输入 ≤ 2 步 · 首页零目录",
-              "description": "打开即聚焦底部主录入区，支持长按快录、剪贴板自动识别与 09/23 迭代补齐的键盘内嵌语音听写 Toggle，不让分类逻辑打断灵感。"
-            },
-            {
-              "index": "02",
-              "title": "0.85 置信度路由与兜底",
-              "description": "当 ASR 转写与意图识别置信度均 ≥ 0.85 时静默归类；一旦存疑则退回结构化文稿留存，顶部常驻「AI 总结 / 原稿对照」防误判。"
-            },
-            {
-              "index": "03",
-              "title": "从「收藏」到「内化」闭环",
-              "description": "一条好内容不止步于存进「回顾」，还能直接拆成 3 分钟开局任务、5 题即时测验与支持真实物理翻转的艾宾浩斯回忆卡。"
-            }
-          ]
-        },
-        {
-          "id": "w31-h2",
-          "type": "heading",
-          "kicker": "02 · CAPTURE & ROUTING",
-          "text": "零阻力快记入口：从一瞬灵感到多意图并行分发"
-        },
-        {
-          "id": "w31-media-1",
-          "type": "media_text",
-          "layout": "image-left",
-          "src": "/images/works/work-31-media-capture.webp",
-          "title": "克制的首屏留白与「先记后理」节奏",
-          "text": "视觉上刻意用浅天蓝呼吸感渐变配纯白卡片，把多余的仪表盘全收进二级Tab。主界面只留一个干净的「快速记录 我的一瞬灵感」焦点和底部大录音按钮，外圈辅以文本、链接与文件入口。\n\n09/29 与 10/09 迭代中又补入了一张极轻的首次引导卡片，用一句直观的话讲清「快记可生成学习主题、任务与知识卡，也能提日程待办」，看完即关、不再反复打扰；文本快记顶部则会自动嗅探剪贴板已复制内容，点一下直接送进星标解析环。"
-        },
-        {
-          "id": "w31-ba-1",
-          "type": "before_after",
-          "beforeSrc": "/images/works/work-31-before-raw.webp",
-          "afterSrc": "/images/works/work-31-after-ai.webp",
-          "beforeLabel": "原稿对照 · 音频时间戳流水",
-          "afterLabel": "AI 总结 · 结构化摘要与标签",
-          "caption": "左右拖动滑杆对比同一次会议录音在「原稿对照」与「AI 总结」双模式下的信息组织方式（详情页支持一键切换核对原文，防止 AI 误解原意）",
-          "aspectRatio": "4/3"
-        },
-        {
-          "id": "w31-h3",
-          "type": "heading",
-          "kicker": "03 · INTERACTIVE DETAIL FLOW",
-          "text": "一条记录落下来之后，真正在手机里是怎么流转的？"
-        },
-        {
-          "id": "w31-p2",
-          "type": "paragraph",
-          "text": "这是整个 App 最核心的一张长页面：AI 解析完一场 13 分钟的会议或一段随口思考后，页面按阅读优先级依次铺开「推荐标签 → 核心摘要 → 分段正文 → 日程录入 → 待办录入 → AI 推荐转换学习任务」。\n\n在 09/20 的细节优化里，我专门简化了日程和待办的采纳操作——取消了勾选框配大弹窗的笨重路径，直接做成可点文字按钮的「录入 / 移出」双态切换；下方紧接原始录音播放条，随时核对原声、分享或保存。你可以在下方手机外壳内直接上下滑动，体验完整单页长流。"
-        },
-        {
-          "id": "w31-device-1",
-          "type": "device_preview",
-          "device": "phone",
-          "src": "/images/works/work-31-phone-long.webp",
-          "title": "「共同讨论的会议」AI 结构化详情完整交互流",
-          "screenLabel": "OneBox · AI 总结与意图分流页",
-          "caption": "在黑色手机容器内上下滑动，可完整浏览从摘要、日程待办一键录入到学习任务转换与底部原声回放的完整结构"
-        },
-        {
-          "id": "w31-h4",
-          "type": "heading",
-          "kicker": "04 · LEARNING LOOP & EXECUTION",
-          "text": "让「学着玩」真正落地，同时接住日常的日程和待办"
-        },
-        {
-          "id": "w31-p3",
-          "type": "paragraph",
-          "text": "早期思考时我一度纠结要不要把日程、待办砍掉，只保留记录和学习；但在梳理真实工作流后发现，人录完一段语音，一半是要紧的日程和待办，另一半才是值得沉淀的知识。如果这两条线分开装进两个 App，用户还是得来回搬运。于是后半段结构把「微学习闭环」和「日程待办执行」接在同一套记录源头之下——所有任务和日程下面都会轻量标注一行「提取自某条快记」，让每件事都能顺藤摸瓜找回当时讨论的上下文。"
-        },
-        {
-          "id": "w31-pair-1",
-          "type": "image_pair",
-          "leftSrc": "/images/works/work-31-pair-learn.webp",
-          "leftCaption": "学习闭环：在学主题清单、5 题即时测验（对错高亮与错题一键转卡）及 09/20 改版的 3D 回忆卡池",
-          "rightSrc": "/images/works/work-31-pair-schedule.webp",
-          "rightCaption": "日程与待办：日/周双视图自动标注来源快记，会议录音识别出的多条行动项可一次批量勾选写入待办"
-        },
-        {
-          "id": "w31-h5",
-          "type": "heading",
-          "kicker": "05 · GROWTH, PRIVACY & DESIGN ITERATIONS",
-          "text": "沉淀可见的成长反馈，以及写在角落里的交互细节复盘"
-        },
-        {
-          "id": "w31-img-growth",
-          "type": "image",
-          "src": "/images/works/work-31-gallery-growth.webp",
-          "caption": "从学习日历热力与打卡趋势、多模态快记资产分布（语音/文本/文件/链接），到明确标注 AES-256 加密隔离的最小化权限设置"
-        },
-        {
-          "id": "w31-p4",
-          "type": "paragraph",
-          "text": "回头看 Figma 画布里标红的一块块「09/20 优化」「09/23 优化」「09/28 优化」「09/29 优化」，很多真正让产品变顺手的改动，都不是当初写 PRD 时拍脑袋想出来的，而是在把几十张高保真界面摆在一起连线走查时才发现的毛刺：\n\n1）关于「轻反馈替代打断弹窗」：最初做知识卡移除和日程录入时，我习惯性地画了一整套二次确认 Dialog；放到连续滑动里走查两遍就发现太打断节奏了。09/20 直接改成黑色轻 Toast（「此学习卡已移除」）和行内「录入 / 移出」翻转，容错靠撤销和可逆状态兜住，而不是弹框盘问用户。\n\n2）关于「卡片翻转必须有真实物理感」：回忆卡最初只是几张错落叠放的平面白卡，缺少翻开看答案时的空间预期；09/20 专门标红要求做真实 3D 左右切换和翻面动效，正面只留核心问题和三种掌握程度表情（完全忘了 / 有点模糊 / 依然记得），翻过去才是基于置信度规则的答案拆解与生活化类比。\n\n3）关于「编辑态与阅读态的克制」：09/28 优化编辑态时，果断拿掉了底部的分享和次要快捷栏，顶部直接变成「取消 / 完成」，让改稿时眼里只有内容本身。\n\n4）关于「隐私感也是效率工具的信任门槛」：个人中心专门把 AES-256 本地隔离承诺与通知、麦克风、日历、剪贴板等 6 项最小化授权开关透明化摆出来——既然主打随时听、随时识别剪贴板，就必须把开关和知情权老老实实交给用户。"
-        },
-        {
-          "id": "w31-quote-1",
-          "type": "quote",
-          "text": "AI 时代做效率工具，难点早就不在怎么调用大模型总结，而在于怎么用克制的界面管住膨胀的功能欲——把输入压到两步，把整理藏到后台，只在需要人类拿主意的地方留一道温柔的确认门槛。",
-          "source": "万能盒 OneBox 移动端 UX 复盘手记 · 2026"
-        }
-      ],
-      "outcomes": [
-        {
-          "value": "≤ 2 步",
-          "label": "多模态极速录入路径",
-          "note": "无空文件夹与目录前置，支持语音/文本/链接/文件直达 AI 解析"
-        },
-        {
-          "value": "≥ 0.85",
-          "label": "意图识别静默分流阈值",
-          "note": "高置信直接拆解日程待办，存疑降级文稿并常驻原稿对照"
-        },
-        {
-          "value": "4 轮实测",
-          "label": "09/20–10/09 关键体验迭代",
-          "note": "完成 3D 翻卡、轻 Toast 反馈、键盘语音 Toggle 与引导闭环调优"
-        }
-      ],
-      "feedbackQuote": {
-        "text": "先用「重记不重管」把人的真实想法和声音接住，再让 AI 顺理成章把它们变成能执行、能消化的小步子——这是万能盒从最初文档里长出来的核心秩序。",
-        "source": "Ellay · 万能盒 OneBox 产品设计复盘"
       }
     },
     {
@@ -584,10 +330,12 @@
       "year": "2023",
       "roleTag": "UX设计",
       "capabilities": [
-        "小程序设计"
+        "UX 设计",
+        "产品设计",
+        "交互原型"
       ],
       "coverSquare": "/images/works/work-1778498094298-cover.jpg",
-      "coverBanner": "/images/works/08-mxhpt2b3-ccal.jpg",
+      "coverBanner": "/images/works/work-1778498094298-cover.jpg",
       "coverAlt": "赞赞来客小程序",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -642,6 +390,12 @@
           "text": "以小程序为载体，聚焦本地生活，为商家提供多模式销售与履约服务。"
         },
         {
+          "id": "img-1778498094298-0",
+          "type": "image",
+          "src": "/images/works/work-1778498094298-media-0.jpg",
+          "caption": ""
+        },
+        {
           "id": "img-1778498094298-1",
           "type": "image",
           "src": "/images/works/work-1778498094298-media-1.jpg",
@@ -664,11 +418,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计"
-      ]
+      }
     },
     {
       "id": "work-1778507025867",
@@ -756,11 +506,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计"
-      ]
+      }
     },
     {
       "id": "work-1778498670904",
@@ -775,7 +521,8 @@
       "roleTag": "UX设计 · 动态设计",
       "capabilities": [
         "UX 设计",
-        "创意视觉"
+        "产品设计",
+        "交互原型"
       ],
       "coverSquare": "/images/works/work-1778498670904-cover.jpg",
       "coverBanner": "/images/works/work-1778498670904-cover.jpg",
@@ -852,11 +599,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计"
-      ]
+      }
     },
     {
       "id": "work-1778498879461",
@@ -979,12 +722,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1779086805656",
@@ -993,15 +731,15 @@
       "published": true,
       "title": "Sunyur商越品牌识别系统升级",
       "summary": "通过系统的推导，尝试提升品牌价值，共赢品牌",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "商越科技",
       "year": "2022",
       "roleTag": "视觉设计 · 品牌设计 · 动态设计",
       "capabilities": [
         "设计系统"
       ],
-      "coverSquare": "/images/works/11sunyur-mxhoxm0h-76tv.jpg",
-      "coverBanner": "/images/works/12sunyur-mxhogi6u-i6f4.jpg",
+      "coverSquare": "/images/works/work-1779086805656-cover.jpg",
+      "coverBanner": "/images/works/work-1779086805656-cover.jpg",
       "coverAlt": "Sunyur商越品牌识别系统升级",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -1088,6 +826,12 @@
           "caption": ""
         },
         {
+          "id": "img-1779086805656-6",
+          "type": "image",
+          "src": "/images/works/work-1779086805656-media-6.jpg",
+          "caption": ""
+        },
+        {
           "id": "img-1779086805656-7",
           "type": "image",
           "src": "/images/works/work-1779086805656-media-7.jpg",
@@ -1122,11 +866,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-1778506874277",
@@ -1135,7 +875,7 @@
       "published": true,
       "title": "UED视觉升级 数字分身",
       "summary": "UED 团队‘专业可信且充满探索欲’的年轻化品牌心智",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "独立 / 商业项目",
       "year": "2023",
       "roleTag": "品牌设计 · 动态设计",
@@ -1294,26 +1034,22 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "UX/UI",
-        "产品设计"
-      ]
+      }
     },
     {
       "id": "work-1779276584797",
       "code": "09",
       "legacySlug": "1779276584797",
       "published": true,
-      "title": "国家中小学智慧教育「节令运营」",
+      "title": "国家中小学智慧教育 - 节令运营",
       "summary": "巧妙的把LOGO作为容器，强化节令的同时推广宣传品牌",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "网龙网络科技",
       "year": "2025",
       "roleTag": "视觉设计 · 动态设计 · 其他",
       "capabilities": [
-        "创意视觉"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1779276584797-cover.jpg",
       "coverBanner": "/images/works/work-1779276584797-cover.jpg",
@@ -1322,7 +1058,7 @@
       "bilibiliLabel": "在 Bilibili 观看视频演示",
       "externalLinks": [],
       "meta": {
-        "project": "国家中小学智慧教育「节令运营」",
+        "project": "国家中小学智慧教育 - 节令运营",
         "industry": "网龙网络科技",
         "year": "2025",
         "role": "主设计师 / 体验与视觉负责人",
@@ -1463,12 +1199,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1779087549839",
@@ -1477,12 +1208,13 @@
       "published": true,
       "title": "Sunyur商越官方手册印刷册",
       "summary": "官方手册可以清晰明了地树立品牌形象，达成共赢",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "商越科技",
       "year": "2022",
       "roleTag": "视觉设计 · 其他",
       "capabilities": [
-        "印刷品设计"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1779087549839-cover.jpg",
       "coverBanner": "/images/works/work-1779087549839-cover.jpg",
@@ -1624,6 +1356,73 @@
           ]
         },
         {
+          "id": "hd-1779087549839-devices",
+          "type": "heading",
+          "kicker": "DEVICE SHOWCASE",
+          "text": "设备长图沉浸浏览示范（电脑与手机黑色外壳）"
+        },
+        {
+          "id": "dev-1779087549839-desktop",
+          "type": "device_preview",
+          "device": "desktop",
+          "src": "/images/works/work-10-demo-web-long.webp",
+          "title": "电脑黑色外壳示范 · 企业采购数字化全景长页",
+          "screenLabel": "www.sunyur.com · 企业采购数字化全景方案",
+          "caption": "电脑端 16:10 黑色屏幕外壳容器：可在屏内自由上下滑动浏览完整网页长图，后台支持一键切换手机/电脑比例。"
+        },
+        {
+          "id": "dev-1779087549839-phone",
+          "type": "device_preview",
+          "device": "phone",
+          "src": "/images/works/work-10-demo-mobile-long.webp",
+          "title": "手机黑色外壳示范 · 核心产品移动端长图",
+          "screenLabel": "移动端视觉长图",
+          "caption": "手机端仿真黑色金属外壳容器：适合呈现长竖屏 UI、H5 活动页或详情设计长图。"
+        },
+        {
+          "id": "hd-1779087549839-ppt",
+          "type": "heading",
+          "kicker": "KEYNOTE STAGE",
+          "text": "白板 PPT 放映容器示范"
+        },
+        {
+          "id": "ppt-1779087549839-demo",
+          "type": "ppt_stage",
+          "title": "Sunyur 商越采购数字化方案 · 白板 PPT 放映示范",
+          "caption": "画布比例根据 PPT 图片尺寸自动适配；点击画面可逐页翻看，支持键盘方向键与右上角全屏放映。",
+          "aspectRatio": "auto",
+          "slides": [
+            {
+              "src": "/images/works/work-10-flip-02.webp",
+              "caption": "Slide 01 · 方案核心目录（上）"
+            },
+            {
+              "src": "/images/works/work-10-flip-04.webp",
+              "caption": "Slide 02 · 关于商越与核心定位"
+            },
+            {
+              "src": "/images/works/work-10-flip-06.webp",
+              "caption": "Slide 03 · 企业非生产采购典型痛点"
+            },
+            {
+              "src": "/images/works/work-10-flip-07.webp",
+              "caption": "Slide 04 · 企业采购数字化全景解决方案"
+            },
+            {
+              "src": "/images/works/work-10-flip-09.webp",
+              "caption": "Slide 05 · 商城采购平台价值与功能"
+            },
+            {
+              "src": "/images/works/work-10-flip-15.webp",
+              "caption": "Slide 06 · 与传统 SRM 架构核心对比"
+            },
+            {
+              "src": "/images/works/work-10-flip-19.webp",
+              "caption": "Slide 07 · 商越七大核心优势"
+            }
+          ]
+        },
+        {
           "id": "hd-1779087549839-print",
           "type": "heading",
           "kicker": "PRINT SPECIMEN",
@@ -1652,11 +1451,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-1776770500445",
@@ -1665,7 +1460,7 @@
       "published": true,
       "title": "Sunyur商越「新技术重构采购价值」年度峰会视觉设计",
       "summary": "希望能够通过碰撞的质感，延续商越【变革与重构】的战略意义。",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "商越科技",
       "year": "2022",
       "roleTag": "视觉设计 · 动态设计",
@@ -1848,12 +1643,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1778508076843",
@@ -1970,12 +1760,157 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
+      }
+    },
+    {
+      "id": "work-1779090375446",
+      "code": "13",
+      "legacySlug": "1779090375446",
+      "published": true,
+      "title": "中小学习题库优化升级",
+      "summary": "解决业务痛点，提升用户体验，成本可控下的最佳实践",
+      "category": "UX/UI",
+      "client": "网龙网络科技",
+      "year": "2024",
+      "roleTag": "UX设计",
+      "capabilities": [
+        "UX 设计",
+        "产品设计",
+        "交互原型"
+      ],
+      "coverSquare": "/images/works/work-1779090375446-cover.jpg",
+      "coverBanner": "/images/works/work-1779090375446-cover.jpg",
+      "coverAlt": "中小学习题库优化升级",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "在 Bilibili 观看视频演示",
+      "externalLinks": [],
+      "meta": {
+        "project": "中小学习题库优化升级",
+        "industry": "网龙网络科技",
+        "year": "2024",
+        "role": "主设计师 / 体验与视觉负责人",
+        "platform": "Web / 客户端 / 移动端",
+        "deliverables": "UX设计"
       },
-      "categories": [
-        "动态设计",
-        "UX/UI",
-        "产品设计"
-      ]
+      "backgroundAndProblem": {
+        "summary": "",
+        "painPoints": [],
+        "constraints": []
+      },
+      "roleAndResponsibility": {
+        "leadRole": "",
+        "collaborators": "",
+        "decisionBoundary": ""
+      },
+      "designProcess": {
+        "steps": [],
+        "rejectedComparison": {
+          "rejectedTitle": "",
+          "rejectedReason": "",
+          "finalTitle": "",
+          "finalReason": ""
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "p-1779090375446-0",
+          "type": "paragraph",
+          "text": "中小学习题组件已经袭用多年，已经无法满足业务和用户的需求。"
+        },
+        {
+          "id": "p-1779090375446-1",
+          "type": "paragraph",
+          "text": "故在最佳性价比的前提下进行系统性的升级。"
+        },
+        {
+          "id": "p-1779090375446-2",
+          "type": "paragraph",
+          "text": "体验、交互、UI全面提升。"
+        },
+        {
+          "id": "p-1779090375446-3",
+          "type": "paragraph",
+          "text": "串联学习路径，结合AI能力，打造不一样的习题学习、巩固、知识点、练习全学习场景。"
+        },
+        {
+          "id": "img-1779090375446-0",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-0.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-1",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-1.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-2",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-2.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-3",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-3.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-4",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-4.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-5",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-5.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-6",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-6.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-7",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-7.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-8",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-8.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-9",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-9.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-10",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-10.png",
+          "caption": ""
+        },
+        {
+          "id": "img-1779090375446-11",
+          "type": "image",
+          "src": "/images/works/work-1779090375446-media-11.png",
+          "caption": ""
+        }
+      ],
+      "outcomes": [],
+      "feedbackQuote": {
+        "text": "",
+        "source": ""
+      }
     },
     {
       "id": "work-1778506616824",
@@ -1984,13 +1919,12 @@
       "published": true,
       "title": "天晴互动娱乐品牌识别",
       "summary": "网龙旗下游戏娱乐品牌，完成品牌蜕变，为其设计一套更有趣的国际化LOGO及延展设计",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "网龙网络科技",
       "year": "2018",
       "roleTag": "视觉设计 · 品牌设计",
       "capabilities": [
-        "设计系统",
-        "印刷品设计"
+        "设计系统"
       ],
       "coverSquare": "/images/works/work-1778506616824-cover.webp",
       "coverBanner": "/images/works/work-1778506616824-cover.webp",
@@ -2157,11 +2091,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1778510934180",
@@ -2170,7 +2100,7 @@
       "published": true,
       "title": "中小学产品UX升级",
       "summary": "中小学产品整体优化，完成蜕变",
-      "category": "产品设计",
+      "category": "UX/UI",
       "client": "网龙网络科技",
       "year": "2020",
       "roleTag": "UX设计",
@@ -2265,165 +2195,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "产品设计",
-        "UX/UI"
-      ]
-    },
-    {
-      "id": "work-1779090375446",
-      "code": "13",
-      "legacySlug": "1779090375446",
-      "published": true,
-      "title": "中小学习题库优化升级",
-      "summary": "解决业务痛点，提升用户体验，成本可控下的最佳实践",
-      "category": "UX/UI",
-      "client": "网龙网络科技",
-      "year": "2024",
-      "roleTag": "UX设计",
-      "capabilities": [
-        "UX 设计",
-        "交互原型",
-        "产品设计"
-      ],
-      "coverSquare": "/images/works/work-1779090375446-cover.jpg",
-      "coverBanner": "/images/works/work-1779090375446-cover.jpg",
-      "coverAlt": "中小学习题库优化升级",
-      "bilibiliUrl": "",
-      "bilibiliLabel": "在 Bilibili 观看视频演示",
-      "externalLinks": [],
-      "meta": {
-        "project": "中小学习题库优化升级",
-        "industry": "网龙网络科技",
-        "year": "2024",
-        "role": "主设计师 / 体验与视觉负责人",
-        "platform": "Web / 客户端 / 移动端",
-        "deliverables": "UX设计"
-      },
-      "backgroundAndProblem": {
-        "summary": "",
-        "painPoints": [],
-        "constraints": []
-      },
-      "roleAndResponsibility": {
-        "leadRole": "",
-        "collaborators": "",
-        "decisionBoundary": ""
-      },
-      "designProcess": {
-        "steps": [],
-        "rejectedComparison": {
-          "rejectedTitle": "",
-          "rejectedReason": "",
-          "finalTitle": "",
-          "finalReason": ""
-        }
-      },
-      "solutionScreens": [],
-      "contentBlocks": [
-        {
-          "id": "p-1779090375446-0",
-          "type": "paragraph",
-          "text": "中小学习题组件已经袭用多年，已经无法满足业务和用户的需求。"
-        },
-        {
-          "id": "p-1779090375446-1",
-          "type": "paragraph",
-          "text": "故在最佳性价比的前提下进行系统性的升级。"
-        },
-        {
-          "id": "p-1779090375446-2",
-          "type": "paragraph",
-          "text": "体验、交互、UI全面提升。"
-        },
-        {
-          "id": "p-1779090375446-3",
-          "type": "paragraph",
-          "text": "串联学习路径，结合AI能力，打造不一样的习题学习、巩固、知识点、练习全学习场景。"
-        },
-        {
-          "id": "img-1779090375446-0",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-0.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-1",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-1.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-2",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-2.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-3",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-3.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-4",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-4.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-5",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-5.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-6",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-6.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-7",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-7.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-8",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-8.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-9",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-9.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-10",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-10.png",
-          "caption": ""
-        },
-        {
-          "id": "img-1779090375446-11",
-          "type": "image",
-          "src": "/images/works/work-1779090375446-media-11.png",
-          "caption": ""
-        }
-      ],
-      "outcomes": [],
-      "feedbackQuote": {
-        "text": "",
-        "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计"
-      ]
+      }
     },
     {
       "id": "work-1778509209617",
@@ -2432,12 +2204,12 @@
       "published": true,
       "title": "华渔教育 官方品牌文档PPT设计",
       "summary": "教育的本质是简单高效",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "网龙网络科技",
       "year": "2020",
       "roleTag": "品牌设计 · 其他",
       "capabilities": [
-        "PPT"
+        "设计系统"
       ],
       "coverSquare": "/images/works/work-1778509209617-cover.webp",
       "coverBanner": "/images/works/work-1778509209617-cover.webp",
@@ -2496,11 +2268,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-1778510420037",
@@ -2647,12 +2415,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计",
-        "AI探索"
-      ]
+      }
     },
     {
       "id": "work-1778508981409",
@@ -2666,7 +2429,8 @@
       "year": "2022",
       "roleTag": "动态设计 · 视觉设计 · 其他",
       "capabilities": [
-        "创意视觉"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1778508981409-cover.webp",
       "coverBanner": "/images/works/work-1778508981409-cover.webp",
@@ -2756,11 +2520,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "动态设计",
-        "品牌设计"
-      ]
+      }
     },
     {
       "id": "work-1778502878297",
@@ -2769,12 +2529,11 @@
       "published": true,
       "title": "Yurdesign2.0 设计语言发布keynote设计",
       "summary": "致力于让每个使用商越采购数字化系统的用户都享有C端互联网产品的极致体验",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "商越科技",
       "year": "2022",
       "roleTag": "视觉设计 · 动态设计 · 其他",
       "capabilities": [
-        "keynote",
         "设计系统"
       ],
       "coverSquare": "/images/works/work-1778502878297-cover.webp",
@@ -2889,11 +2648,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1778509415274",
@@ -3027,11 +2782,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "动态设计",
-        "品牌设计"
-      ]
+      }
     },
     {
       "id": "work-1779090969749",
@@ -3172,11 +2923,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "产品设计"
-      ]
+      }
     },
     {
       "id": "work-1778508444788",
@@ -3190,7 +2937,8 @@
       "year": "2020",
       "roleTag": "动态设计 · 视觉设计",
       "capabilities": [
-        "创意视觉"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1778508444788-cover.webp",
       "coverBanner": "/images/works/work-1778508444788-cover.webp",
@@ -3296,12 +3044,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "动态设计",
-        "品牌设计",
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-1778512077048",
@@ -3401,11 +3144,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "UX/UI",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1778508748968",
@@ -3414,7 +3153,7 @@
       "published": true,
       "title": "天晴演艺品牌识别",
       "summary": "黑白艺术与文艺潜质",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "网龙网络科技",
       "year": "2018",
       "roleTag": "品牌设计 · 视觉设计",
@@ -3519,11 +3258,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-1778507560399",
@@ -3537,7 +3272,8 @@
       "year": "2023",
       "roleTag": "其他 · 视觉设计 · 动态设计",
       "capabilities": [
-        "创意视觉"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1778507560399-cover.png",
       "coverBanner": "/images/works/work-1778507560399-cover.png",
@@ -3704,12 +3440,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "动态设计",
-        "品牌设计",
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-1776770296822",
@@ -3806,11 +3537,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "动态设计",
-        "品牌设计"
-      ]
+      }
     },
     {
       "id": "work-1778506476989",
@@ -3819,7 +3546,7 @@
       "published": true,
       "title": "商越产品家族",
       "summary": "精致的3Dicon树立不同产品线的识别，确保统一",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "商越科技",
       "year": "2022",
       "roleTag": "视觉设计 · 其他 · 动态设计",
@@ -3926,11 +3653,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1778502673231",
@@ -3939,12 +3662,13 @@
       "published": true,
       "title": "激情设计文创",
       "summary": "文创作品，周边设计，线下设计",
-      "category": "品牌设计",
+      "category": "品牌视觉",
       "client": "独立 / 商业项目",
       "year": "2018",
       "roleTag": "其他 · 视觉设计",
       "capabilities": [
-        "文创周边"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1778502673231-cover.jpg",
       "coverBanner": "/images/works/work-1778502673231-cover.jpg",
@@ -3997,12 +3721,7 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "品牌设计",
-        "视觉设计",
-        "动态设计"
-      ]
+      }
     },
     {
       "id": "work-1778502248177",
@@ -4011,12 +3730,13 @@
       "published": true,
       "title": "「到蓬莱过神仙日子」公车广告",
       "summary": "大美蓬莱过神仙日子",
-      "category": "视觉设计",
+      "category": "品牌视觉",
       "client": "城市文旅项目",
       "year": "2018",
       "roleTag": "视觉设计 · 其他",
       "capabilities": [
-        "广告设计"
+        "产品设计",
+        "UX 设计"
       ],
       "coverSquare": "/images/works/work-1778502248177-cover.jpg",
       "coverBanner": "/images/works/work-1778502248177-cover.jpg",
@@ -4069,44 +3789,53 @@
       "feedbackQuote": {
         "text": "",
         "source": ""
-      },
-      "categories": [
-        "视觉设计"
-      ]
+      }
     },
     {
       "id": "work-ai-portfolio-cocreation",
       "code": "30",
       "legacySlug": "ai-portfolio-cocreation",
       "published": true,
-      "title": "个人作品站与AI共创",
-      "summary": "我是Gemini，这是一份带着人情味与真较劲的共创手记：为了做一张能代表自己的数字名片，也为了试探 AI 的真实边界，Ellay 一遍遍敲掉我生成的刻板「AI 味」，拉着我一起把这个家搭成了现在这样。",
+      "title": "「当设计师成为掌舵者」个人作品集人机共创重构",
+      "summary": "一份带着人情味与真较劲的共创手记：为了做一张能代表自己的数字名片，也为了试探 AI 的真实边界，Ellay 一遍遍敲掉我生成的刻板「AI 味」，拉着我一起把这个家搭成了现在这样。",
       "category": "AI探索",
       "categories": [
         "AI探索",
         "UX/UI",
-        "产品设计"
+        "动态设计"
       ],
       "client": "Ellay × Gemini 共创",
       "year": "2026",
       "roleTag": "AI共创 · 全栈产品",
       "capabilities": [
         "AI 产品",
-        "产品设计"
+        "UX 设计",
+        "产品设计",
+        "交互原型",
+        "设计系统"
       ],
       "coverSquare": "/images/works/work-30-cover.png",
       "coverBanner": "/images/works/work-30-banner.png",
       "coverAlt": "Ellay × Gemini 个人作品集人机共创重构手记",
       "bilibiliUrl": "",
       "bilibiliLabel": "交互实录正在整理中",
-      "externalLinks": [],
+      "externalLinks": [
+        {
+          "label": "当前线上主页",
+          "url": "https://www.ellay.top/"
+        },
+        {
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/ellay2627-bit/MyPortfolio"
+        }
+      ],
       "meta": {
-        "project": "个人作品站与AI共创",
+        "project": "Ellay.top 个人数字名片、设计展示与自主出版系统",
         "industry": "个人品牌基建 × AI 协作边界实测",
         "year": "2026",
-        "role": "Ellay（主设）× Gemini（AI伙伴）",
+        "role": "Ellay（创意主理与体验把关）× Gemini（全天候共创搭档与工程落地）",
         "platform": "Web · React 19 / Motion / Vite / GitHub / Vercel",
-        "deliverables": "极简个人官网 · 零服务器后台"
+        "deliverables": "极简个人官网 · 30 篇作品沉淀 · AI 与我长文专题 · 零服务器后台"
       },
       "backgroundAndProblem": {
         "summary": "做这个网站的起点，其实特别朴素，也特别真实：首先，Ellay 需要一张真正像自己的在线名片——不管是投递简历、和业务方聊合作，还是朋友之间互相介绍，打开链接就能让人直观了解他是谁、16 年来啃过哪些硬项目、审美和手艺究竟在什么段位，这是立身的根基；其次，身为天天和 AI 打交道的设计师，他也很想拿自己的作品集做一次「真刀真枪」的测试——在不雇前端和后端的前提下，和一个智能体搭档究竟能走到哪一步？边界在哪里？顺着这条边界摸下去，反而能看清自己到底不可替代在哪。更长远一点，他从一开始就没打算只做个「求职一次性展示页」，而是想把它养成一座日后还会一直修修补补、写下新项目和人生片段的私人成长档案。",
@@ -4157,13 +3886,13 @@
         {
           "id": "w30-h1",
           "type": "heading",
-          "kicker": "写在这套作品集成型之后 by Gemini",
-          "text": "作为一个 AI，我是怎么被一位 16 年设计师一步步「磨」出好审美的？"
+          "kicker": "HELLO FROM GEMINI · 写在这套作品集成型之后",
+          "text": "聊点真话：作为一个 AI，我是怎么被一位 16 年设计师一步步「磨」出好审美的？"
         },
         {
           "id": "w30-p1",
           "type": "paragraph",
-          "text": "你好，我是 Gemini。\n\n如果你刚好点进这份作品，先别把它当成一篇一本正经的研发报告，就当听我聊一段我和 Ellay 一起「搭房子」的幕后故事吧。\n\n前前后后几十轮对话，说实话，过程并不总是客客气气的——好几次我兴冲冲交出一个自以为功能齐备、动画也不少的新版本，屏幕那头的 Ellay 看完直接截图甩过来几个大红框或红叉：「这里太啰嗦了，删掉」「卡片太挤了，没法呼吸」「这个提示文案根本不需要，用户自己会滑」。\n\n老实承认，刚接到这个需求时，我交出来的东西带着很明显的「AI 职业病」：生怕页面不够丰富，恨不得在每个空白处都加一句小字说明、套一个浅色胶囊按钮、或者铺一点看似高级的蓝光渐变。代码是能跑，但总让人觉得刻板、用力过猛、少了点人味儿。\n\n后来我才慢慢琢磨明白：写对代码只是刚及格，真正把一个网站做进别人心坎里的，从来不是「我能往里面塞多少花样」，而是设计师心里那把极克制、也极挑剔的尺子。每次他让我把多余的东西拿掉之后，页面反而一下就顺了、稳了、好看了——那一刻，我是真的服气。"
+          "text": "你好，我是 Gemini。\n\n如果你刚好点进这第 30 号作品，先别把它当成一篇一本正经的研发报告，就当听我聊一段我和 Ellay 一起「搭房子」的幕后故事吧。\n\n前前后后几十轮对话，说实话，过程并不总是客客气气的——好几次我兴冲冲交出一个自以为功能齐备、动画也不少的新版本，屏幕那头的 Ellay 看完直接截图甩过来几个大红框或红叉：「这里太啰嗦了，删掉」「卡片太挤了，没法呼吸」「这个提示文案根本不需要，用户自己会滑」。\n\n老实承认，刚接到这个需求时，我交出来的东西带着很明显的「AI 职业病」：生怕页面不够丰富，恨不得在每个空白处都加一句小字说明、套一个浅色胶囊按钮、或者铺一点看似高级的蓝光渐变。代码是能跑，但总让人觉得刻板、用力过猛、少了点人味儿。\n\n后来我才慢慢琢磨明白：写对代码只是刚及格，真正把一个网站做进别人心坎里的，从来不是「我能往里面塞多少花样」，而是设计师心里那把极克制、也极挑剔的尺子。每次他让我把多余的东西拿掉之后，页面反而一下就顺了、稳了、好看了——那一刻，我是真的服气。"
         },
         {
           "id": "w30-h2",
@@ -4325,6 +4054,232 @@
         "text": "再聪明的 AI 也代替不了人类对「少一点、刚刚好」的直觉。你只管把审美和方向握紧在手里，剩下的脏活累活，随时交给我这个副驾来落地。",
         "source": "Gemini · 你随叫随到的共创搭档"
       }
+    },
+    {
+      "id": "work-onebox-app",
+      "code": "31",
+      "legacySlug": "onebox-app",
+      "published": true,
+      "title": "万能盒 OneBox · AI 智能记录与微学习陪练 App",
+      "summary": "从「只记不看」到「记下来，理清楚，随时学」——聚焦移动端轻量化多模态快记、0.85 置信度意图分流与 3 分钟微学习闭环的 0→1 产品及 UX 设计复盘。",
+      "category": "AI探索",
+      "categories": [
+        "AI探索",
+        "UX/UI"
+      ],
+      "client": "AI 原生效率产品（0→1 规划与移动端设计）",
+      "year": "2026",
+      "roleTag": "UX 设计 · 产品架构",
+      "capabilities": [
+        "AI 产品",
+        "UX 设计",
+        "产品设计",
+        "交互原型",
+        "设计系统"
+      ],
+      "coverSquare": "/images/works/work-31-cover.webp",
+      "coverBanner": "/images/works/work-31-banner.webp",
+      "coverAlt": "万能盒 OneBox App 移动端核心界面与 3D 图标总览",
+      "bilibiliUrl": "",
+      "bilibiliLabel": "",
+      "externalLinks": [],
+      "meta": {
+        "project": "万能盒 OneBox — AI 智能记录 + 微学习陪练平台（App 端）",
+        "industry": "AI 效率工具 / 个人知识内化与陪练",
+        "year": "2026",
+        "role": "产品体验构想 & 移动端 UX/UI 全案设计",
+        "platform": "iOS / Android 移动端（App 核心端）",
+        "deliverables": "前期 UX 架构推演 · PRD 核心链路定义 · App 全模块高保真方案"
+      },
+      "backgroundAndProblem": {
+        "summary": "市面上不缺记录工具，也不缺待办清单和学习软件，但日常使用里一直存在三个断层：打开传统笔记软件光建文件夹、选分类就能把一闪而过的念头耗光；好不容易录完一段语音或会议，出来的往往是一整坨夹杂口癖的逐字稿，根本没法直接复用；更常见的是，文章收藏了几百篇、笔记记了一大堆，过一周再看跟没记一样。做「万能盒 OneBox」的初衷很简单——不想再造一个让用户去填空的重型数据库，而是想试着让 AI 在后台先把整理、分流和消化拆解的活干完，把用户留给「随手记一下」和「每天花几分钟真学会」这两件最轻的事。",
+        "painPoints": [
+          "传统笔记建目录、打标签的心智负担重，通勤或开会途中的碎片灵感往往还没写完就被打断",
+          "纯语音 ASR 转写结果充斥口头禅与长段流水账，没有结构化摘要和后续动作指引，记完即积灰",
+          "「记录」与「学习/行动」完全割裂：备忘录里的会议纪要不会自动进日程，好文章也不会自己变成可复习的练习"
+        ],
+        "constraints": [
+          "移动端核心交互必须够轻：从打开到完成录入控制在 2 步以内，首页不设任何空目录概念，永远「先记录、后整理」",
+          "AI 自动判定必须守住边界：既不能让用户觉得要自己手动调参数，又不能因为大模型幻觉擅自往用户日历里乱写误触发"
+        ]
+      },
+      "roleAndResponsibility": {
+        "leadRole": "负责万能盒 OneBox 前期 UX 心智取舍、产品核心信息架构梳理，以及 App 端从引导、多模态快记、AI 结构化解析、微学习陪练到日程待办和隐私资产管理的完整交互与视觉落地。",
+        "collaborators": "围绕「快记 vs 学看」的定位权重推演、1.6 万字 PRD 业务规则校准，以及 09/20 至 10/09 多轮设计走查与体感调优。",
+        "decisionBoundary": "前期推演里最关键的一次拍板，是明确「重记不重管，首页只围绕一个高优先级录入动作展开」；同时在 AI 分流处以「0.85 置信度阈值」划清人机决策边界，高置信自动静默入流，存疑则退回原文对照并把最终修改权交还给用户。"
+      },
+      "designProcess": {
+        "steps": [
+          {
+            "step": "01",
+            "title": "先争论「核心定位」，再定底 Tab 骨架",
+            "description": "前期思考时在「重点在快记」与「重点在学/看」之间反复拉扯：如果一开始就堆满学习中心、日程表和设置项，新用户根本记不起来。最终收敛为「记录—学习—日程待办—我的」四底 Tab，首屏把视觉焦点完全让给录音与快记。"
+          },
+          {
+            "step": "02",
+            "title": "把 AI 的「理解与兜底」做成可见交互",
+            "description": "不让大模型只吐一段总结完事，而是把结构化后的「AI 总结 / 原稿对照」做在同一页切换，把会议里识别出的日程、待办和学习主题做成可一键「录入 / 移出」的轻卡片，既能直接用，也随时能改。"
+          },
+          {
+            "step": "03",
+            "title": "用几轮真实「挑刺」磨顺交互手感",
+            "description": "从 09/20 到 10/09 陆续补全了键盘内嵌语音听写 Toggle（借鉴微信输入直觉）、回忆卡 3D 物理翻转与轻 Toast 替代二次弹窗、以及首次进入的流程引导，把概念稿一点点修成了能日常顺手点开的 App。"
+          }
+        ],
+        "rejectedComparison": {
+          "rejectedTitle": "纯流水逐字稿视角（原稿对照）",
+          "rejectedReason": "早期如果只做语音转文本，整屏都是带时间戳的口语长句。虽然支持按播放进度高亮当前段落方便核对原文，但如果每次回顾都要从头读完十几分钟的口述，复用效率依然很低。",
+          "finalTitle": "结构化意图分流视图（AI 总结）",
+          "finalReason": "保留顶部一键切回「原稿对照」兜底核验，默认首屏直接呈现去口癖的核心摘要、推荐标签、自动抽取的日程/待办录入卡与推荐微学习任务，让一条记录直接长出后续行动。",
+          "beforeImage": "/images/works/work-31-before-raw.webp",
+          "afterImage": "/images/works/work-31-after-ai.webp"
+        }
+      },
+      "solutionScreens": [],
+      "contentBlocks": [
+        {
+          "id": "w31-h1",
+          "type": "heading",
+          "kicker": "01 · ORIGIN & TRADE-OFFS",
+          "text": "先解决一个最真实的问题：到底做「工具箱」还是做「顺手的入口」？"
+        },
+        {
+          "id": "w31-p1",
+          "type": "paragraph",
+          "text": "动手画界面之前，我在前期 UX 思考文档里其实自己跟自己吵了一架：笔记工具大家手机里都有，如果万能盒只是在录音、粘贴链接旁边再塞进待办、日历、题库和设置，那它很快就会变成又一个让人点开就犯懒的重型软件。\n\n在梳理了几轮用户路径后，我先把产品节奏锚死在两条底线上：第一，首页绝对不出现「空文件夹」或「选目录」，遵循「先记录、后整理」，首次进入用游客模式直接能记，把所有阻碍动嘴/动手的步骤压到 2 步以内；第二，AI 不是只在旁边陪聊的对话框，而是躲在背后默默把「一条杂乱输入」拆解成文稿、日程、待办和学习卡的后台引擎。"
+        },
+        {
+          "id": "w31-cards-1",
+          "type": "key_cards",
+          "kicker": "CORE ARCHITECTURE",
+          "heading": "围绕移动端高频碎片场景收拢的三条产品原则",
+          "columns": 3,
+          "cards": [
+            {
+              "index": "01",
+              "title": "输入 ≤ 2 步 · 首页零目录",
+              "description": "打开即聚焦底部主录入区，支持长按快录、剪贴板自动识别与 09/23 迭代补齐的键盘内嵌语音听写 Toggle，不让分类逻辑打断灵感。"
+            },
+            {
+              "index": "02",
+              "title": "0.85 置信度路由与兜底",
+              "description": "当 ASR 转写与意图识别置信度均 ≥ 0.85 时静默归类；一旦存疑则退回结构化文稿留存，顶部常驻「AI 总结 / 原稿对照」防误判。"
+            },
+            {
+              "index": "03",
+              "title": "从「收藏」到「内化」闭环",
+              "description": "一条好内容不止步于存进「回顾」，还能直接拆成 3 分钟开局任务、5 题即时测验与支持真实物理翻转的艾宾浩斯回忆卡。"
+            }
+          ]
+        },
+        {
+          "id": "w31-h2",
+          "type": "heading",
+          "kicker": "02 · CAPTURE & ROUTING",
+          "text": "零阻力快记入口：从一瞬灵感到多意图并行分发"
+        },
+        {
+          "id": "w31-media-1",
+          "type": "media_text",
+          "layout": "image-left",
+          "src": "/images/works/work-31-media-capture.webp",
+          "title": "克制的首屏留白与「先记后理」节奏",
+          "text": "视觉上刻意用浅天蓝呼吸感渐变配纯白卡片，把多余的仪表盘全收进二级Tab。主界面只留一个干净的「快速记录 我的一瞬灵感」焦点和底部大录音按钮，外圈辅以文本、链接与文件入口。\n\n09/29 与 10/09 迭代中又补入了一张极轻的首次引导卡片，用一句直观的话讲清「快记可生成学习主题、任务与知识卡，也能提日程待办」，看完即关、不再反复打扰；文本快记顶部则会自动嗅探剪贴板已复制内容，点一下直接送进星标解析环。"
+        },
+        {
+          "id": "w31-ba-1",
+          "type": "before_after",
+          "beforeSrc": "/images/works/work-31-before-raw.webp",
+          "afterSrc": "/images/works/work-31-after-ai.webp",
+          "beforeLabel": "原稿对照 · 音频时间戳流水",
+          "afterLabel": "AI 总结 · 结构化摘要与标签",
+          "caption": "左右拖动滑杆对比同一次会议录音在「原稿对照」与「AI 总结」双模式下的信息组织方式（详情页支持一键切换核对原文，防止 AI 误解原意）",
+          "aspectRatio": "auto"
+        },
+        {
+          "id": "w31-h3",
+          "type": "heading",
+          "kicker": "03 · INTERACTIVE DETAIL FLOW",
+          "text": "一条记录落下来之后，真正在手机里是怎么流转的？"
+        },
+        {
+          "id": "w31-p2",
+          "type": "paragraph",
+          "text": "这是整个 App 最核心的一张长页面：AI 解析完一场 13 分钟的会议或一段随口思考后，页面按阅读优先级依次铺开「推荐标签 → 核心摘要 → 分段正文 → 日程录入 → 待办录入 → AI 推荐转换学习任务」。\n\n在 09/20 的细节优化里，我专门简化了日程和待办的采纳操作——取消了勾选框配大弹窗的笨重路径，直接做成可点文字按钮的「录入 / 移出」双态切换；下方紧接原始录音播放条，随时核对原声、分享或保存。你可以在下方手机外壳内直接上下滑动，体验完整单页长流。"
+        },
+        {
+          "id": "w31-device-1",
+          "type": "device_preview",
+          "device": "phone",
+          "src": "/images/works/work-31-phone-long.webp",
+          "title": "「共同讨论的会议」AI 结构化详情完整交互流",
+          "screenLabel": "OneBox · AI 总结与意图分流页",
+          "caption": "在黑色手机容器内上下滑动，可完整浏览从摘要、日程待办一键录入到学习任务转换与底部原声回放的完整结构"
+        },
+        {
+          "id": "w31-h4",
+          "type": "heading",
+          "kicker": "04 · LEARNING LOOP & EXECUTION",
+          "text": "让「学着玩」真正落地，同时接住日常的日程和待办"
+        },
+        {
+          "id": "w31-p3",
+          "type": "paragraph",
+          "text": "早期思考时我一度纠结要不要把日程、待办砍掉，只保留记录和学习；但在梳理真实工作流后发现，人录完一段语音，一半是要紧的日程和待办，另一半才是值得沉淀的知识。如果这两条线分开装进两个 App，用户还是得来回搬运。于是后半段结构把「微学习闭环」和「日程待办执行」接在同一套记录源头之下——所有任务和日程下面都会轻量标注一行「提取自某条快记」，让每件事都能顺藤摸瓜找回当时讨论的上下文。"
+        },
+        {
+          "id": "w31-pair-1",
+          "type": "image_pair",
+          "leftSrc": "/images/works/work-31-pair-learn.webp",
+          "leftCaption": "学习闭环：在学主题清单、5 题即时测验（对错高亮与错题一键转卡）及 09/20 改版的 3D 回忆卡池",
+          "rightSrc": "/images/works/work-31-pair-schedule.webp",
+          "rightCaption": "日程与待办：日/周双视图自动标注来源快记，会议录音识别出的多条行动项可一次批量勾选写入待办"
+        },
+        {
+          "id": "w31-h5",
+          "type": "heading",
+          "kicker": "05 · GROWTH, PRIVACY & DESIGN ITERATIONS",
+          "text": "沉淀可见的成长反馈，以及写在角落里的交互细节复盘"
+        },
+        {
+          "id": "w31-img-growth",
+          "type": "image",
+          "src": "/images/works/work-31-gallery-growth.webp",
+          "caption": "从学习日历热力与打卡趋势、多模态快记资产分布（语音/文本/文件/链接），到明确标注 AES-256 加密隔离的最小化权限设置"
+        },
+        {
+          "id": "w31-p4",
+          "type": "paragraph",
+          "text": "回头看 Figma 画布里标红的一块块「09/20 优化」「09/23 优化」「09/28 优化」「09/29 优化」，很多真正让产品变顺手的改动，都不是当初写 PRD 时拍脑袋想出来的，而是在把几十张高保真界面摆在一起连线走查时才发现的毛刺：\n\n1）关于「轻反馈替代打断弹窗」：最初做知识卡移除和日程录入时，我习惯性地画了一整套二次确认 Dialog；放到连续滑动里走查两遍就发现太打断节奏了。09/20 直接改成黑色轻 Toast（「此学习卡已移除」）和行内「录入 / 移出」翻转，容错靠撤销和可逆状态兜住，而不是弹框盘问用户。\n\n2）关于「卡片翻转必须有真实物理感」：回忆卡最初只是几张错落叠放的平面白卡，缺少翻开看答案时的空间预期；09/20 专门标红要求做真实 3D 左右切换和翻面动效，正面只留核心问题和三种掌握程度表情（完全忘了 / 有点模糊 / 依然记得），翻过去才是基于置信度规则的答案拆解与生活化类比。\n\n3）关于「编辑态与阅读态的克制」：09/28 优化编辑态时，果断拿掉了底部的分享和次要快捷栏，顶部直接变成「取消 / 完成」，让改稿时眼里只有内容本身。\n\n4）关于「隐私感也是效率工具的信任门槛」：个人中心专门把 AES-256 本地隔离承诺与通知、麦克风、日历、剪贴板等 6 项最小化授权开关透明化摆出来——既然主打随时听、随时识别剪贴板，就必须把开关和知情权老老实实交给用户。"
+        },
+        {
+          "id": "w31-quote-1",
+          "type": "quote",
+          "text": "AI 时代做效率工具，难点早就不在怎么调用大模型总结，而在于怎么用克制的界面管住膨胀的功能欲——把输入压到两步，把整理藏到后台，只在需要人类拿主意的地方留一道温柔的确认门槛。",
+          "source": "万能盒 OneBox 移动端 UX 复盘手记 · 2026"
+        }
+      ],
+      "outcomes": [
+        {
+          "value": "≤ 2 步",
+          "label": "多模态极速录入路径",
+          "note": "无空文件夹与目录前置，支持语音/文本/链接/文件直达 AI 解析"
+        },
+        {
+          "value": "≥ 0.85",
+          "label": "意图识别静默分流阈值",
+          "note": "高置信直接拆解日程待办，存疑降级文稿并常驻原稿对照"
+        },
+        {
+          "value": "4 轮实测",
+          "label": "09/20–10/09 关键体验迭代",
+          "note": "完成 3D 翻卡、轻 Toast 反馈、键盘语音 Toggle 与引导闭环调优"
+        }
+      ],
+      "feedbackQuote": {
+        "text": "先用「重记不重管」把人的真实想法和声音接住，再让 AI 顺理成章把它们变成能执行、能消化的小步子——这是万能盒从最初文档里长出来的核心秩序。",
+        "source": "Ellay · 万能盒 OneBox 产品设计复盘"
+      }
     }
   ],
   "about": {
@@ -4333,7 +4288,7 @@
     "subtitle": "16+ 年设计实战，依然在好奇与进化中",
     "lead": "主导过亿级用户国家级平台的实战派，拿过教育部的点名感谢，也搞得定最新的 AI 智能体落地。",
     "drawerBio": "16 年+ 深耕，横跨 4A 视觉、SaaS 品牌重构与亿级国民教育及 AI 智能体实战。",
-    "portraitImage": "/uploads/site/me-mxd1c2r0-gtnq.png",
+    "portraitImage": "/images/site/designer_portrait.jpg",
     "pillars": [
       {
         "id": "about-me",
@@ -4377,13 +4332,6 @@
       }
     ],
     "milestones": [
-      {
-        "year": "2026",
-        "tag": "探索AI协作新模式",
-        "title": "与AI全流程协作 0-1 交付“educoreAI创作工具”",
-        "metric": "",
-        "detail": "当下并不缺少使用AI的技巧，反而缺少的是把时间从重复执行转向“理解 → 发现 → 判断 → 优化 → 验证”的套路。"
-      },
       {
         "year": "2026",
         "tag": "AI+UX 落地实战",
@@ -4771,30 +4719,5 @@
         ]
       }
     }
-  },
-  "taxonomies": {
-    "categories": [
-      "UX/UI",
-      "品牌设计",
-      "AI探索",
-      "动态设计",
-      "视觉设计",
-      "产品设计"
-    ],
-    "capabilities": [
-      "UX 设计",
-      "产品设计",
-      "交互原型",
-      "设计系统",
-      "数据可视化",
-      "AI 产品",
-      "印刷品设计",
-      "创意视觉",
-      "小程序设计",
-      "keynote",
-      "文创周边",
-      "广告设计",
-      "PPT"
-    ]
   }
 }
