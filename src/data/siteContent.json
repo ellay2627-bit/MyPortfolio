@@ -768,25 +768,25 @@
       "legacySlug": "1778498670904",
       "published": true,
       "title": "国家智慧教育读书平台",
-      "summary": "告别千篇一律的“G端感”与刻板印象，本方案以新中式极简笔触重塑门户视觉，通过精致的3D纸雕插画和呼吸感设计，证明了G端产品亦能拥有超脱平庸、清新脱俗的人文意蕴。",
+      "summary": "告别千篇一律的“G端感”与刻板印象，与 AI 一起协作通过精致的3D纸雕插画和呼吸感设计，证明了G端产品亦能拥有超脱平庸、清新脱俗的人文意蕴。",
       "category": "UX/UI",
-      "client": "网龙网络科技",
-      "year": "2024",
+      "client": "网龙网络科技 · 教育",
+      "year": "2025",
       "roleTag": "UX设计 · 动态设计",
       "capabilities": [
         "UX 设计",
         "创意视觉"
       ],
       "coverSquare": "/images/works/work-1778498670904-cover.jpg",
-      "coverBanner": "/images/works/work-1778498670904-cover.jpg",
+      "coverBanner": "/images/works/16-mxhs59wj-xo3i.jpg",
       "coverAlt": "国家智慧教育读书平台",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
       "externalLinks": [],
       "meta": {
         "project": "国家智慧教育读书平台",
-        "industry": "网龙网络科技",
-        "year": "2024",
+        "industry": "网龙网络科技 · 教育",
+        "year": "2025",
         "role": "主设计师 / 体验与视觉负责人",
         "platform": "Web / 客户端 / 移动端",
         "deliverables": "UX设计 · 动态设计"
@@ -815,7 +815,7 @@
         {
           "id": "p-1778498670904-0",
           "type": "paragraph",
-          "text": "打造国家智慧教育读书平台2.0版，增加平台功能和场景建设，以数字化支撑青少年学生读书行动"
+          "text": "与AI协作，打造国家智慧教育读书平台2.0版，增加平台功能和场景建设，以数字化支撑青少年学生读书行动"
         },
         {
           "id": "p-1778498670904-1",
@@ -826,13 +826,7 @@
           "id": "v-1778498670904-0",
           "type": "video",
           "url": "https://www.bilibili.com/video/BV1SHR9BuER6?t=2.3",
-          "title": "项目视频演示",
-          "caption": ""
-        },
-        {
-          "id": "img-1778498670904-1",
-          "type": "image",
-          "src": "/images/works/work-1778498670904-media-1.jpg",
+          "title": "AI与我共创的项目视频demo",
           "caption": ""
         },
         {
@@ -845,7 +839,7 @@
           "id": "img-1778498670904-3",
           "type": "image",
           "src": "/images/works/work-1778498670904-media-3.jpg",
-          "caption": ""
+          "caption": "尝试AI完成图片生成建模与渲染"
         }
       ],
       "outcomes": [],
@@ -855,7 +849,8 @@
       },
       "categories": [
         "UX/UI",
-        "产品设计"
+        "产品设计",
+        "动态设计"
       ]
     },
     {
@@ -4577,26 +4572,26 @@
         "index": "01",
         "tag": "人对方案的判断更关键",
         "shapeLabel": "AI SYMBOL · 判断与选择",
-        "sentence": "AI 降低了做图的门槛，却提高了判断的门槛。它能给出更多可能，但哪一种值得实现，依然靠人来决定。"
+        "sentence": "AI 降低了设计的门槛，却提高了判断的门槛。它能给出更多可能，但哪一种值得实现，依然靠人的创意与经验来决定。"
       },
       {
         "id": "workflow",
         "index": "02",
-        "tag": "AI 已融入日常工作",
+        "tag": "AI 融入日常工作生活",
         "shapeLabel": "DUAL SPARKLE · 日常工作流",
-        "sentence": "从一句话需求写文档，到 B 端直接出原型、C 端回 Figma 打磨体验，省下的时间，正好还给用户研究与思考。"
+        "sentence": "从丰富经验与判读力开始，与AI一起「理解 → 发现 → 判断 → 优化 → 验证」0-1创作，省下的时间，享受生活与自我成长。"
       },
       {
         "id": "future",
         "index": "03",
-        "tag": "变化快，但也看得更清楚",
+        "tag": "阵痛后的美好",
         "shapeLabel": "INTELLIGENT EARTH · 长期思考",
-        "sentence": "工具越变越快，有时也会无所适从。但越往后走越清楚：最懂得判断和选择的设计师，才更有竞争力。"
+        "sentence": "工具越变越快，也会无所适从。但越往后走越清楚：最懂得创意与灵感的人类，才更有竞争力。与AI相处，共襄盛举！"
       }
     ],
     "detailPage": {
       "indexLabel": "AI & ME · 分享手记",
-      "title": "AI 与我：AI 负责提供更多可能，设计师负责判断和选择",
+      "title": "AI 与我「我对AI的理解与运用」",
       "lead": "用 AI 做设计有一段时间了，想把最真实的感受写下来。它确实让很多事变快了，但也让我更清楚：会用工具不难，真正难的，是知道什么方案好、为什么好，以及接下来该怎么改。",
       "meta": [
         {
@@ -4762,12 +4757,15 @@
         }
       ],
       "featuredCases": {
-        "title": "典型案例：AI 在商业实战中的落地探索",
-        "subtitle": "精选作品集中深度融合 AI 工作流、大模型交互与全链路设计的代表性项目，点击即可深入查阅完整复盘。",
+        "title": "典型案例：AI 在实战中的落地探索",
+        "subtitle": "部分作品编辑与描述 由AI完成",
         "workCodes": [
           "01",
           "02",
-          "03"
+          "5",
+          "4",
+          "30",
+          "05"
         ]
       }
     }
