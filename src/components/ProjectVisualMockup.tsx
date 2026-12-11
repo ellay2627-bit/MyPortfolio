@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Layers } from 'lucide-react';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
+import { SmartImage } from './SmartImage';
 
 interface ProjectVisualMockupProps {
   slug: string;
@@ -118,11 +119,12 @@ export function ProjectVisualMockup({
   return (
     <div className="relative w-full h-full bg-[#EDEDED] overflow-hidden select-none">
       {resolvedCover && !imgFailed ? (
-        <img
+        <SmartImage
           src={resolvedCover}
           alt={coverAlt || titleLabel || slug}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
+          wrapperClassName="w-full h-full"
           className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             grayscaleOnRest ? 'grayscale-[35%] group-hover:grayscale-0 group-hover:scale-[1.04]' : ''
           }`}

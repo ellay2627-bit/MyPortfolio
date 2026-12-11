@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Download, Minimize2, ZoomIn, ZoomOut, X } from 'lucide-react';
+import { SkeletonShimmer } from './SmartImage';
 
 interface ImageViewerModalProps {
   src: string | null;
@@ -14,6 +15,7 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
   const [dragging, setDragging] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
 
   useEffect(() => {
     setScale(1);
@@ -142,16 +144,32 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
           onMouseLeave={() => setDragging(false)}
           onClick={(e) => e.stopPropagation()}
         >
+          {loadedSrc !== src && (
+            <SkeletonShimmer
+              tone="dark"
+              className="w-[min(78vw,780px)] aspect-[16/10] rounded-xl pointer-events-none"
+            />
+          )}
           <motion.img
+            ref={(node) => {
+              if (node && src && node.complete && node.naturalWidth > 0 && loadedSrc !== src) {
+                setLoadedSrc(src);
+              }
+            }}
             src={src}
             alt={alt || '大图查看'}
             referrerPolicy="no-referrer"
+            onLoad={() => setLoadedSrc(src)}
+            onError={() => setLoadedSrc(src)}
             style={{
               scale,
               x: position.x,
               y: position.y,
+              opacity: loadedSrc === src ? 1 : 0,
             }}
-            className="max-w-[92vw] max-h-[88vh] object-contain rounded-lg shadow-2xl transition-transform duration-75 pointer-events-none"
+            className={`${
+              loadedSrc === src ? 'relative' : 'absolute'
+            } max-w-[92vw] max-h-[88vh] object-contain rounded-lg shadow-2xl transition-[transform,opacity] duration-200 pointer-events-none`}
             draggable={false}
           />
         </div>

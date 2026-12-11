@@ -10,7 +10,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '#about', label: '了解我' },
-  { href: '#work', label: '作品' },
+  { href: '#work', label: '代表作品' },
   { href: '#philosophy', label: 'AI与我' },
   { href: '#honors', label: '荣誉' },
 ];
@@ -118,14 +118,14 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Right Actions ("作品" Opens Works List, "联系" Scrolls to Contact) */}
+        {/* Zone 3: Right Actions ("我的作品" Opens Works List, "联系" Scrolls to Contact) */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenArchive}
             className="hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium text-[#111111] bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] hover:border-[#111111] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            作品
+            我的作品
           </button>
 
           <button
@@ -181,7 +181,7 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
                   }}
                   className="w-full py-3 px-4 text-sm font-medium text-[#111111] bg-white border border-[#D4D4D4] hover:border-[#111111] rounded-full transition-colors"
                 >
-                  作品
+                  我的作品
                 </button>
                 <button
                   type="button"

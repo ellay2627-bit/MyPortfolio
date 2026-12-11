@@ -1,14 +1,83 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import cascadeLayers from '@csstools/postcss-cascade-layers';
 import fs from 'fs';
+import {transform as transformCssWithLightning} from 'lightningcss';
 import path from 'path';
+import postcss, {type Plugin as PostcssPlugin} from 'postcss';
 import {defineConfig} from 'vite';
+
+const LEGACY_BROWSER_TARGETS = {
+  chrome: 80 << 16,
+  edge: 88 << 16,
+  firefox: 78 << 16,
+  safari: 14 << 16,
+};
+
+const svhFallbackPlugin = (): PostcssPlugin => ({
+  postcssPlugin: 'svh-to-vh-fallback',
+  Declaration(decl) {
+    if (!decl.value || !/\d\s*svh\b/i.test(decl.value)) return;
+    const prev = decl.prev();
+    const fallbackValue = decl.value.replace(/(\d+(?:\.\d+)?)\s*svh\b/gi, '$1vh');
+    if (prev && prev.type === 'decl' && prev.prop === decl.prop && prev.value === fallbackValue) {
+      return;
+    }
+    decl.cloneBefore({value: fallbackValue});
+  },
+});
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Downlevels Tailwind v4 @layer / oklab / oklch / svh CSS for older Windows Chrome (< 99 / < 111)
+      {
+        name: 'legacy-css-compat',
+        apply: 'build',
+        enforce: 'post',
+        async generateBundle(_options, bundle) {
+          for (const [fileName, chunk] of Object.entries(bundle)) {
+            if (chunk.type !== 'asset' || !fileName.endsWith('.css')) continue;
+            const rawCss =
+              typeof chunk.source === 'string'
+                ? chunk.source
+                : Buffer.from(chunk.source).toString('utf8');
+
+            const decoder = new TextDecoder();
+            const encoder = new TextEncoder();
+
+            const firstPass = decoder.decode(
+              transformCssWithLightning({
+                filename: fileName,
+                code: encoder.encode(rawCss),
+                minify: false,
+                targets: LEGACY_BROWSER_TARGETS,
+              }).code
+            );
+
+            const postRes = await postcss([cascadeLayers()]).process(firstPass, {
+              from: undefined,
+            });
+
+            const finalMinified = decoder.decode(
+              transformCssWithLightning({
+                filename: fileName,
+                code: encoder.encode(postRes.css),
+                minify: true,
+                targets: LEGACY_BROWSER_TARGETS,
+              }).code
+            );
+
+            const withSvhFallback = await postcss([svhFallbackPlugin()]).process(finalMinified, {
+              from: undefined,
+            });
+
+            chunk.source = withSvhFallback.css;
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -130,6 +199,10 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      target: ['chrome80', 'edge88', 'firefox78', 'safari14'],
+      cssTarget: ['chrome80', 'edge88', 'firefox78', 'safari14'],
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

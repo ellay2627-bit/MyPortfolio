@@ -4,6 +4,7 @@ import { RichContentBlock } from '../types/cms';
 import { parseVideoSource } from '../utils/media';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
 import { EditorialReveal } from './EditorialReveal';
+import { SkeletonShimmer, SmartImage } from './SmartImage';
 import {
   DevicePreviewBlockView,
   FlipbookBlockView,
@@ -306,21 +307,27 @@ export function InteractiveBeforeAfterSlider({
       {/* Base Layer: After Image (Right Side) */}
       <div className="absolute inset-0 bg-[#EDEDED]">
         {showAfterImg ? (
-          <img
-            ref={afterImgRef}
-            src={afterSrc}
-            alt={afterLabel || '改版后效果'}
-            referrerPolicy="no-referrer"
-            draggable={false}
-            onLoad={(e) => {
-              const { naturalWidth, naturalHeight } = e.currentTarget;
-              if (naturalWidth > 0 && naturalHeight > 0) {
-                setAfterNatural({ w: naturalWidth, h: naturalHeight });
-              }
-            }}
-            onError={() => setAfterFailed(true)}
-            className={imgFitClass}
-          />
+          <>
+            {!afterNatural && (
+              <SkeletonShimmer className="absolute inset-0 z-0 pointer-events-none" />
+            )}
+            <img
+              ref={afterImgRef}
+              src={afterSrc}
+              alt={afterLabel || '改版后效果'}
+              referrerPolicy="no-referrer"
+              draggable={false}
+              onLoad={(e) => {
+                const { naturalWidth, naturalHeight } = e.currentTarget;
+                if (naturalWidth > 0 && naturalHeight > 0) {
+                  setAfterNatural({ w: naturalWidth, h: naturalHeight });
+                }
+              }}
+              onError={() => setAfterFailed(true)}
+              style={{ opacity: afterNatural ? 1 : 0 }}
+              className={`${imgFitClass} transition-opacity duration-300`}
+            />
+          </>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#F4F4F4] text-[#737373]">
             <ImageOff className="w-5 h-5 text-[#A3A3A3]" />
@@ -337,21 +344,27 @@ export function InteractiveBeforeAfterSlider({
         style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
       >
         {showBeforeImg ? (
-          <img
-            ref={beforeImgRef}
-            src={beforeSrc}
-            alt={beforeLabel || '改版前效果'}
-            referrerPolicy="no-referrer"
-            draggable={false}
-            onLoad={(e) => {
-              const { naturalWidth, naturalHeight } = e.currentTarget;
-              if (naturalWidth > 0 && naturalHeight > 0) {
-                setBeforeNatural({ w: naturalWidth, h: naturalHeight });
-              }
-            }}
-            onError={() => setBeforeFailed(true)}
-            className={imgFitClass}
-          />
+          <>
+            {!beforeNatural && (
+              <SkeletonShimmer className="absolute inset-0 z-0 pointer-events-none" />
+            )}
+            <img
+              ref={beforeImgRef}
+              src={beforeSrc}
+              alt={beforeLabel || '改版前效果'}
+              referrerPolicy="no-referrer"
+              draggable={false}
+              onLoad={(e) => {
+                const { naturalWidth, naturalHeight } = e.currentTarget;
+                if (naturalWidth > 0 && naturalHeight > 0) {
+                  setBeforeNatural({ w: naturalWidth, h: naturalHeight });
+                }
+              }}
+              onError={() => setBeforeFailed(true)}
+              style={{ opacity: beforeNatural ? 1 : 0 }}
+              className={`${imgFitClass} transition-opacity duration-300`}
+            />
+          </>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#E7E7E7] text-[#595959]">
             <ImageOff className="w-5 h-5 text-[#858585]" />
@@ -520,10 +533,12 @@ export function RichContentBlocksView({
               >
                 {imgSrc ? (
                   <>
-                    <img
+                    <SmartImage
                       src={imgSrc}
                       alt={block.caption || '作品图文展示'}
                       referrerPolicy="no-referrer"
+                      wrapperClassName="w-full"
+                      placeholderClassName="min-h-[220px] sm:min-h-[300px]"
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.015]"
                     />
                     <div className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
@@ -564,10 +579,11 @@ export function RichContentBlocksView({
                 >
                   {left && (
                     <>
-                      <img
+                      <SmartImage
                         src={left}
                         alt={block.leftCaption || '左侧配图'}
                         referrerPolicy="no-referrer"
+                        wrapperClassName="w-full h-full"
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                       <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
@@ -596,10 +612,11 @@ export function RichContentBlocksView({
                 >
                   {right && (
                     <>
-                      <img
+                      <SmartImage
                         src={right}
                         alt={block.rightCaption || '右侧配图'}
                         referrerPolicy="no-referrer"
+                        wrapperClassName="w-full h-full"
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                       <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
@@ -659,10 +676,11 @@ export function RichContentBlocksView({
               >
                 {imgSrc && (
                   <>
-                    <img
+                    <SmartImage
                       src={imgSrc}
                       alt={block.title || '图文混排图片'}
                       referrerPolicy="no-referrer"
+                      wrapperClassName="w-full h-full"
                       className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                     <div className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">

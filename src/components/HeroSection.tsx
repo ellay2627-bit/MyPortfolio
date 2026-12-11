@@ -21,6 +21,7 @@ import {
 import { EditorialReveal } from './EditorialReveal';
 import { ParallaxChapter, scrollToChapter } from './ParallaxChapter';
 import { ParallaxTiltCard } from './ParallaxTiltCard';
+import { SmartImage } from './SmartImage';
 
 interface HeroSectionProps {
   onSelectCase: (code: string) => void;
@@ -1101,10 +1102,11 @@ function FeaturedWorkTile({
               : 'shadow-[0_14px_30px_-14px_rgba(0,0,0,0.16)]'
           }`}
         >
-          <img
+          <SmartImage
             src={imgUrl}
             alt={work.coverAlt || work.title}
             referrerPolicy="no-referrer"
+            wrapperClassName="w-full h-full"
             className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         </ParallaxTiltCard>

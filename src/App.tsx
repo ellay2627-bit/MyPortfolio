@@ -27,6 +27,7 @@ import {
   getSelectedWorks,
   useSiteContent,
 } from './data/siteStore';
+import { startPortfolioBackgroundPreload } from './utils/imagePreloader';
 
 type CaseSource = 'home' | 'archive' | 'ai-story';
 
@@ -74,6 +75,11 @@ export default function App() {
   const isTransitioningRef = useRef(false);
   const prefersReduced = useReducedMotion();
   const isAdminRoute = route.type === 'admin';
+
+  useEffect(() => {
+    if (!heroReady || isAdminRoute) return;
+    return startPortfolioBackgroundPreload(content);
+  }, [heroReady, isAdminRoute, content]);
 
   useEffect(() => {
     if (route.type === 'admin') {

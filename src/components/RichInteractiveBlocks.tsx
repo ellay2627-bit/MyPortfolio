@@ -15,6 +15,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
+import { SkeletonShimmer, SmartImage } from './SmartImage';
 
 // ============================================================================
 // 1. REALISTIC 3D FLIPBOOK BLOCK (INLINE + FULL-BOOK FULLSCREEN)
@@ -532,12 +533,13 @@ export function FlipbookBlockView({
                 }}
               >
                 {frontPage ? (
-                  <img
+                  <SmartImage
                     src={frontPage.resolvedSrc}
                     alt={frontPage.label || `第 ${sheetIdx * 2 + 1} 页`}
                     referrerPolicy="no-referrer"
                     decoding="sync"
                     draggable={false}
+                    wrapperClassName="w-full h-full"
                     className="w-full h-full object-contain object-center pointer-events-none"
                   />
                 ) : (
@@ -581,12 +583,13 @@ export function FlipbookBlockView({
                 }}
               >
                 {backPage ? (
-                  <img
+                  <SmartImage
                     src={backPage.resolvedSrc}
                     alt={backPage.label || `第 ${sheetIdx * 2 + 2} 页`}
                     referrerPolicy="no-referrer"
                     decoding="sync"
                     draggable={false}
+                    wrapperClassName="w-full h-full"
                     className="w-full h-full object-contain object-center pointer-events-none"
                   />
                 ) : (
@@ -1059,12 +1062,14 @@ export function DevicePreviewBlockView({
                     isDraggingScroll ? 'cursor-grabbing' : 'cursor-grab'
                   }`}
                 >
-                  <img
+                  <SmartImage
                     src={resolvedSrc}
                     alt={title || '移动端长图展示'}
                     referrerPolicy="no-referrer"
                     draggable={false}
                     onLoad={updateScrollMetrics}
+                    wrapperClassName="w-full"
+                    placeholderClassName="min-h-full"
                     className="w-full h-auto block select-none pointer-events-none"
                   />
                 </div>
@@ -1128,12 +1133,14 @@ export function DevicePreviewBlockView({
                     isDraggingScroll ? 'cursor-grabbing' : 'cursor-grab'
                   }`}
                 >
-                  <img
+                  <SmartImage
                     src={resolvedSrc}
                     alt={title || '桌面端网页长图展示'}
                     referrerPolicy="no-referrer"
                     draggable={false}
                     onLoad={updateScrollMetrics}
+                    wrapperClassName="w-full"
+                    placeholderClassName="min-h-full"
                     className="w-full h-auto block select-none pointer-events-none"
                   />
                 </div>
@@ -1212,6 +1219,7 @@ export function PptStageBlockView({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [naturalRatio, setNaturalRatio] = useState<number>(16 / 9);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [loadedSlides, setLoadedSlides] = useState<Record<string, true>>({});
 
   const safeIdx = Math.min(currentIdx, Math.max(0, resolvedSlides.length - 1));
   const currentSlide = resolvedSlides[safeIdx];
@@ -1222,12 +1230,16 @@ export function PptStageBlockView({
       const img = new Image();
       img.referrerPolicy = 'no-referrer';
       img.src = s.resolvedSrc;
-      if (idx === 0) {
-        img.onload = () => {
-          if (img.naturalHeight > 0) {
-            setNaturalRatio(img.naturalWidth / img.naturalHeight);
-          }
-        };
+      const markLoaded = () => {
+        setLoadedSlides((prev) => (prev[s.resolvedSrc] ? prev : { ...prev, [s.resolvedSrc]: true }));
+        if (idx === 0 && img.naturalHeight > 0) {
+          setNaturalRatio(img.naturalWidth / img.naturalHeight);
+        }
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        img.onload = markLoaded;
       }
     });
   }, [resolvedSlides]);
@@ -1320,6 +1332,11 @@ export function PptStageBlockView({
           style={{ aspectRatio: activeAspectStyle }}
           className="group relative w-full max-h-[72vh] mx-auto rounded-xl overflow-hidden bg-[#FAFAFA] border border-[#EAEAEA] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
         >
+          {/* Subtle Skeleton Placeholder when active slide is still fetching */}
+          {currentSlide && !loadedSlides[currentSlide.resolvedSrc] && (
+            <SkeletonShimmer className="absolute inset-0 z-0 pointer-events-none" />
+          )}
+
           {/* Cross-Fade Slide Projector */}
           <AnimatePresence mode="sync" initial={false}>
             {currentSlide && (
@@ -1334,11 +1351,14 @@ export function PptStageBlockView({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 onLoad={(e) => {
+                  setLoadedSlides((prev) =>
+                    prev[currentSlide.resolvedSrc] ? prev : { ...prev, [currentSlide.resolvedSrc]: true }
+                  );
                   if (e.currentTarget.naturalHeight > 0) {
                     setNaturalRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight);
                   }
                 }}
-                className="absolute inset-0 m-auto w-full h-full object-contain select-none pointer-events-none"
+                className="absolute inset-0 m-auto z-[1] w-full h-full object-contain select-none pointer-events-none"
               />
             )}
           </AnimatePresence>
@@ -1429,9 +1449,10 @@ export function PptStageBlockView({
                         : 'border-[#E5E5E5] opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img
+                    <SmartImage
                       src={slide.resolvedSrc}
                       alt=""
+                      wrapperClassName="w-full h-full"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -1493,6 +1514,12 @@ export function PptStageBlockView({
               onClick={handleBoardClick}
               className="relative flex-1 min-h-0 w-full flex items-center justify-center my-4 cursor-pointer select-none overflow-hidden"
             >
+              {!loadedSlides[currentSlide.resolvedSrc] && (
+                <SkeletonShimmer
+                  tone="dark"
+                  className="w-full max-w-4xl aspect-[16/9] rounded-xl pointer-events-none"
+                />
+              )}
               <AnimatePresence mode="sync" initial={false}>
                 <motion.img
                   key={`fs-${safeIdx}-${currentSlide.resolvedSrc}`}
@@ -1504,6 +1531,13 @@ export function PptStageBlockView({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  onLoad={() =>
+                    setLoadedSlides((prev) =>
+                      prev[currentSlide.resolvedSrc]
+                        ? prev
+                        : { ...prev, [currentSlide.resolvedSrc]: true }
+                    )
+                  }
                   className="absolute inset-0 m-auto max-w-full max-h-full object-contain rounded-lg pointer-events-none"
                 />
               </AnimatePresence>

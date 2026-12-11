@@ -11,6 +11,7 @@ import { WorkEntry } from '../types/cms';
 import { EditorialReveal } from './EditorialReveal';
 import { RichContentBlocksView } from './RichContentBlocksView';
 import { ImageViewerModal } from './ImageViewerModal';
+import { SmartImage } from './SmartImage';
 
 interface AiWithMePageProps {
   onBack: () => void;
@@ -315,10 +316,11 @@ export function AiWithMePage({
                       className="group flex flex-col h-full w-full text-left bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#111111] overflow-hidden transition-all duration-300 hover:shadow-[0_16px_36px_-12px_rgba(0,0,0,0.12)] cursor-pointer"
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDEDED]">
-                        <img
+                        <SmartImage
                           src={coverUrl}
                           alt={work.title}
                           referrerPolicy="no-referrer"
+                          wrapperClassName="w-full h-full"
                           className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                         />
                         <div

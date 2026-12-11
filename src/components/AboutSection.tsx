@@ -12,6 +12,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { resolveAssetSrc, usePendingAssetsMap, useSiteContent } from '../data/siteStore';
 import { EditorialReveal } from './EditorialReveal';
 import { ChapterPhaseContext, ParallaxChapter } from './ParallaxChapter';
+import { SmartImage } from './SmartImage';
 
 interface AboutSectionProps {
   onOpenExperienceDrawer: () => void;
@@ -310,10 +311,11 @@ export function AboutSection({ onOpenExperienceDrawer }: AboutSectionProps) {
                     transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:hidden w-48 aspect-[3/4] rounded-2xl overflow-hidden bg-[#EDEDED] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.22)]"
                   >
-                    <img
+                    <SmartImage
                       src={portraitSrc}
                       alt="Ellay 李一轩个人形象照"
                       referrerPolicy="no-referrer"
+                      wrapperClassName="w-full h-full"
                       className="w-full h-full object-cover grayscale"
                     />
                   </motion.div>
@@ -593,10 +595,11 @@ export function AboutSection({ onOpenExperienceDrawer }: AboutSectionProps) {
                 }}
                 className="hidden lg:block fixed top-0 left-0 z-50 w-[236px] aspect-[3/4] rounded-2xl overflow-hidden bg-[#EDEDED] shadow-[0_32px_68px_-16px_rgba(0,0,0,0.32)] pointer-events-none"
               >
-                <img
+                <SmartImage
                   src={portraitSrc}
                   alt="Ellay 李一轩个人形象照"
                   referrerPolicy="no-referrer"
+                  wrapperClassName="w-full h-full"
                   className="w-full h-full object-cover grayscale"
                 />
               </motion.div>

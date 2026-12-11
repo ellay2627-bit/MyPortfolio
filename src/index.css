@@ -59,5 +59,61 @@
   html {
     scroll-behavior: auto !important;
   }
+
+  .ellay-skeleton-shimmer::after,
+  .ellay-skeleton-shimmer-dark::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
 }
 
+@keyframes ellay-skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ellay-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #eaeaea;
+}
+
+.ellay-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 82%
+  );
+  animation: ellay-skeleton-sweep 1.65s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ellay-skeleton-shimmer-dark {
+  position: relative;
+  overflow: hidden;
+  background-color: #18181b;
+}
+
+.ellay-skeleton-shimmer-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 82%
+  );
+  animation: ellay-skeleton-sweep 1.65s ease-in-out infinite;
+  pointer-events: none;
+}
