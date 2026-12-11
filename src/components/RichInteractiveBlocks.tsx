@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
 import { SkeletonShimmer, SmartImage } from './SmartImage';
+import { getBlurPlaceholder } from '../utils/lqip';
 
 // ============================================================================
 // 1. REALISTIC 3D FLIPBOOK BLOCK (INLINE + FULL-BOOK FULLSCREEN)
@@ -111,24 +112,28 @@ export function FlipbookBlockView({
     pageWidth: number;
   } | null>(null);
 
-  // Preload and decode all flipbook pages once on mount so fast turns never wait on image decoding
+  // Preload active spread + adjacent pages instead of flooding slow broadband with all pages at once
   useEffect(() => {
     let cancelled = false;
-    resolvedPages.forEach((p, idx) => {
+    const startIdx = Math.max(0, (turnedSheets - 1) * 2);
+    const endIdx = Math.min(resolvedPages.length - 1, (turnedSheets + 2) * 2 + 1);
+    for (let idx = startIdx; idx <= endIdx; idx += 1) {
+      const p = resolvedPages[idx];
+      if (!p) continue;
       const img = new Image();
       img.referrerPolicy = 'no-referrer';
-      img.src = p.resolvedSrc;
       img.onload = () => {
         if (!cancelled && idx === 0 && img.naturalHeight > 0) {
           setDetectedRatio(img.naturalWidth / img.naturalHeight);
         }
         img.decode?.().catch(() => {});
       };
-    });
+      img.src = p.resolvedSrc;
+    }
     return () => {
       cancelled = true;
     };
-  }, [resolvedPages]);
+  }, [resolvedPages, turnedSheets]);
 
   // Measure outer stage width & viewport height cleanly for optimal responsive book sizing
   useEffect(() => {
@@ -1069,7 +1074,7 @@ export function DevicePreviewBlockView({
                     draggable={false}
                     onLoad={updateScrollMetrics}
                     wrapperClassName="w-full"
-                    placeholderClassName="min-h-full"
+                    placeholderClassName="min-h-full h-full"
                     className="w-full h-auto block select-none pointer-events-none"
                   />
                 </div>
@@ -1140,7 +1145,7 @@ export function DevicePreviewBlockView({
                     draggable={false}
                     onLoad={updateScrollMetrics}
                     wrapperClassName="w-full"
-                    placeholderClassName="min-h-full"
+                    placeholderClassName="min-h-full h-full"
                     className="w-full h-auto block select-none pointer-events-none"
                   />
                 </div>
@@ -1224,25 +1229,33 @@ export function PptStageBlockView({
   const safeIdx = Math.min(currentIdx, Math.max(0, resolvedSlides.length - 1));
   const currentSlide = resolvedSlides[safeIdx];
 
-  // Preload slides cleanly so cross-fade transition is instant with zero blank frame
+  // Preload active + adjacent slides cleanly without flooding slow connections with all slides at once
   useEffect(() => {
-    resolvedSlides.forEach((s, idx) => {
+    let cancelled = false;
+    const start = Math.max(0, safeIdx - 1);
+    const end = Math.min(resolvedSlides.length - 1, safeIdx + 2);
+    for (let idx = start; idx <= end; idx += 1) {
+      const s = resolvedSlides[idx];
+      if (!s) continue;
       const img = new Image();
       img.referrerPolicy = 'no-referrer';
-      img.src = s.resolvedSrc;
       const markLoaded = () => {
+        if (cancelled) return;
         setLoadedSlides((prev) => (prev[s.resolvedSrc] ? prev : { ...prev, [s.resolvedSrc]: true }));
         if (idx === 0 && img.naturalHeight > 0) {
           setNaturalRatio(img.naturalWidth / img.naturalHeight);
         }
       };
+      img.onload = markLoaded;
+      img.src = s.resolvedSrc;
       if (img.complete && img.naturalWidth > 0) {
         markLoaded();
-      } else {
-        img.onload = markLoaded;
       }
-    });
-  }, [resolvedSlides]);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [resolvedSlides, safeIdx]);
 
   const goPrev = useCallback(() => {
     setCurrentIdx((i) => Math.max(0, i - 1));
@@ -1332,9 +1345,22 @@ export function PptStageBlockView({
           style={{ aspectRatio: activeAspectStyle }}
           className="group relative w-full max-h-[72vh] mx-auto rounded-xl overflow-hidden bg-[#FAFAFA] border border-[#EAEAEA] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
         >
-          {/* Subtle Skeleton Placeholder when active slide is still fetching */}
+          {/* Subtle Blur-Up LQIP + Skeleton Shimmer when active slide is still fetching */}
           {currentSlide && !loadedSlides[currentSlide.resolvedSrc] && (
-            <SkeletonShimmer className="absolute inset-0 z-0 pointer-events-none" />
+            <>
+              {getBlurPlaceholder(currentSlide.resolvedSrc) && (
+                <img
+                  src={getBlurPlaceholder(currentSlide.resolvedSrc)}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 z-0 w-full h-full object-contain blur-[16px] scale-[1.06] pointer-events-none"
+                />
+              )}
+              <SkeletonShimmer
+                overlay={Boolean(getBlurPlaceholder(currentSlide.resolvedSrc))}
+                className="absolute inset-0 z-[1] pointer-events-none"
+              />
+            </>
           )}
 
           {/* Cross-Fade Slide Projector */}
@@ -1515,10 +1541,21 @@ export function PptStageBlockView({
               className="relative flex-1 min-h-0 w-full flex items-center justify-center my-4 cursor-pointer select-none overflow-hidden"
             >
               {!loadedSlides[currentSlide.resolvedSrc] && (
-                <SkeletonShimmer
-                  tone="dark"
-                  className="w-full max-w-4xl aspect-[16/9] rounded-xl pointer-events-none"
-                />
+                <div className="relative w-full max-w-4xl aspect-[16/9] rounded-xl overflow-hidden pointer-events-none">
+                  {getBlurPlaceholder(currentSlide.resolvedSrc) && (
+                    <img
+                      src={getBlurPlaceholder(currentSlide.resolvedSrc)}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-contain blur-[16px] scale-[1.06]"
+                    />
+                  )}
+                  <SkeletonShimmer
+                    tone="dark"
+                    overlay={Boolean(getBlurPlaceholder(currentSlide.resolvedSrc))}
+                    className="absolute inset-0 rounded-xl pointer-events-none"
+                  />
+                </div>
               )}
               <AnimatePresence mode="sync" initial={false}>
                 <motion.img

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Download, Minimize2, ZoomIn, ZoomOut, X } from 'lucide-react';
 import { SkeletonShimmer } from './SmartImage';
+import { getBlurPlaceholder } from '../utils/lqip';
 
 interface ImageViewerModalProps {
   src: string | null;
@@ -36,6 +37,7 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
   }, [src, onClose]);
 
   if (!src || typeof document === 'undefined') return null;
+  const blurSrc = getBlurPlaceholder(src);
 
   const handleDownload = async () => {
     try {
@@ -145,10 +147,21 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
           onClick={(e) => e.stopPropagation()}
         >
           {loadedSrc !== src && (
-            <SkeletonShimmer
-              tone="dark"
-              className="w-[min(78vw,780px)] aspect-[16/10] rounded-xl pointer-events-none"
-            />
+            <div className="relative w-[min(78vw,780px)] aspect-[16/10] rounded-xl overflow-hidden pointer-events-none">
+              {blurSrc && (
+                <img
+                  src={blurSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-contain blur-[16px] scale-[1.06]"
+                />
+              )}
+              <SkeletonShimmer
+                tone="dark"
+                overlay={Boolean(blurSrc)}
+                className="absolute inset-0 rounded-xl pointer-events-none"
+              />
+            </div>
           )}
           <motion.img
             ref={(node) => {

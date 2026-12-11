@@ -5,8 +5,20 @@ const preloadedSet = new Set<string>();
 const activeQueue: string[] = [];
 let activeCount = 0;
 let pumpScheduled = false;
+let preloadPaused = false;
 
-const MAX_CONCURRENCY = 2;
+function getMaxConcurrency(): number {
+  if (typeof navigator === 'undefined') return 1;
+  const conn = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string; downlink?: number };
+    }
+  ).connection;
+  if (conn?.effectiveType === '3g' || (typeof conn?.downlink === 'number' && conn.downlink < 2.5)) {
+    return 1;
+  }
+  return 2;
+}
 
 function shouldSkipPreload(): boolean {
   if (typeof navigator === 'undefined') return true;
@@ -34,27 +46,49 @@ function scheduleIdle(cb: () => void, timeout = 1200) {
 
 function pumpQueue() {
   pumpScheduled = false;
-  if (typeof window === 'undefined' || shouldSkipPreload()) return;
+  if (typeof window === 'undefined' || preloadPaused || shouldSkipPreload()) return;
 
-  while (activeCount < MAX_CONCURRENCY && activeQueue.length > 0) {
+  const maxConcurrency = getMaxConcurrency();
+  while (!preloadPaused && activeCount < maxConcurrency && activeQueue.length > 0) {
     const url = activeQueue.shift();
     if (!url) continue;
 
     activeCount += 1;
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
+    let finished = false;
+    let timeoutId = 0;
 
     const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (timeoutId) window.clearTimeout(timeoutId);
+      img.onload = null;
+      img.onerror = null;
       activeCount = Math.max(0, activeCount - 1);
-      if (activeQueue.length > 0 && !pumpScheduled) {
+      if (!preloadPaused && activeQueue.length > 0 && !pumpScheduled) {
         pumpScheduled = true;
         scheduleIdle(pumpQueue, 800);
       }
     };
 
+    // Release stalled network slots after 15s so slow/dropped broadband connections don't lock concurrency
+    timeoutId = window.setTimeout(finish, 15000);
     img.onload = finish;
     img.onerror = finish;
     img.src = url;
+  }
+}
+
+/**
+ * Pauses or resumes background preloading.
+ * Pausing when entering a Case Study ensures 100% of available network bandwidth goes to visible media.
+ */
+export function setBackgroundPreloadPaused(paused: boolean): void {
+  preloadPaused = paused;
+  if (!paused && activeQueue.length > 0 && !pumpScheduled) {
+    pumpScheduled = true;
+    scheduleIdle(pumpQueue, 900);
   }
 }
 
@@ -83,19 +117,22 @@ export function preloadImageUrls(urls: Array<string | undefined | null>, priorit
     activeQueue.push(...added);
   }
 
-  if (!pumpScheduled) {
+  if (!preloadPaused && !pumpScheduled) {
     pumpScheduled = true;
     scheduleIdle(pumpQueue, priority ? 300 : 1200);
   }
 }
 
 /**
- * Collects key portfolio assets in viewing-priority order and warms them silently while the user browses.
+ * Collects homepage/archive cover thumbnails in viewing-priority order and warms them gently on idle.
+ * Intentionally avoids preloading heavy multi-MB case study interior GIFs/PNGs in the background so
+ * slow broadband connections are never saturated before a visitor clicks into a specific work.
  */
 export function startPortfolioBackgroundPreload(content: SiteContent): () => void {
   if (typeof window === 'undefined' || shouldSkipPreload()) return () => {};
 
   const timer = window.setTimeout(() => {
+    if (preloadPaused) return;
     const published = getPublishedWorks(content);
     const selected = getSelectedWorks(content);
     const heroIds = new Set(content.heroConfig?.orbitalWorkIds || []);
@@ -103,7 +140,6 @@ export function startPortfolioBackgroundPreload(content: SiteContent): () => voi
 
     const tier1: string[] = [];
     const tier2: string[] = [];
-    const tier3: string[] = [];
 
     if (content.about?.portraitImage) {
       tier1.push(resolveAssetSrc(content.about.portraitImage, {}));
@@ -116,44 +152,10 @@ export function startPortfolioBackgroundPreload(content: SiteContent): () => voi
 
     for (const w of published) {
       if (w.coverSquare) tier2.push(resolveAssetSrc(w.coverSquare, {}));
-      if (w.coverBanner) tier2.push(resolveAssetSrc(w.coverBanner, {}));
     }
 
-    // Warm first 2 visual blocks of top/selected works so opening a work detail shows media fast
-    const topWorks = [...selected, ...published.slice(0, 8)];
-    for (const w of topWorks) {
-      let count = 0;
-      for (const blk of w.contentBlocks || []) {
-        if (count >= 2) break;
-        if (blk.type === 'image' && blk.src) {
-          tier3.push(resolveAssetSrc(blk.src, {}));
-          count++;
-        } else if (blk.type === 'image_pair') {
-          if (blk.leftSrc) tier3.push(resolveAssetSrc(blk.leftSrc, {}));
-          if (blk.rightSrc) tier3.push(resolveAssetSrc(blk.rightSrc, {}));
-          count++;
-        } else if (blk.type === 'before_after') {
-          if (blk.beforeSrc) tier3.push(resolveAssetSrc(blk.beforeSrc, {}));
-          if (blk.afterSrc) tier3.push(resolveAssetSrc(blk.afterSrc, {}));
-          count++;
-        } else if (blk.type === 'media_text' && blk.src) {
-          tier3.push(resolveAssetSrc(blk.src, {}));
-          count++;
-        } else if (blk.type === 'flipbook' && blk.pages?.length) {
-          blk.pages.slice(0, 2).forEach((p) => p.src && tier3.push(resolveAssetSrc(p.src, {})));
-          count++;
-        } else if (blk.type === 'device_preview' && blk.src) {
-          tier3.push(resolveAssetSrc(blk.src, {}));
-          count++;
-        } else if (blk.type === 'ppt_stage' && blk.slides?.length) {
-          blk.slides.slice(0, 2).forEach((s) => s.src && tier3.push(resolveAssetSrc(s.src, {})));
-          count++;
-        }
-      }
-    }
-
-    preloadImageUrls([...tier1, ...tier2, ...tier3]);
-  }, 1100);
+    preloadImageUrls([...tier1, ...tier2]);
+  }, 1400);
 
   return () => window.clearTimeout(timer);
 }

@@ -27,9 +27,104 @@ const svhFallbackPlugin = (): PostcssPlugin => ({
   },
 });
 
+function collectReferencedImagePaths(rootDir: string): string[] {
+  const candidates = new Set<string>();
+
+  // 1. Collect image paths referenced in siteContent.json
+  const jsonPath = path.resolve(rootDir, 'src/data/siteContent.json');
+  if (fs.existsSync(jsonPath)) {
+    try {
+      const raw = fs.readFileSync(jsonPath, 'utf8');
+      const matches = raw.match(/\/(?:images|uploads)\/[^"\\]+\.(?:png|jpe?g|webp|gif)/gi);
+      if (matches) {
+        for (const m of matches) {
+          candidates.add(m.replace(/\\/g, '/'));
+        }
+      }
+    } catch {
+      // ignore JSON read errors
+    }
+  }
+
+  // 2. Also include any uploaded assets in public/uploads and brand icons in public/images/icons
+  for (const dirRel of ['public/uploads', 'public/images/icons']) {
+    const absDir = path.resolve(rootDir, dirRel);
+    if (!fs.existsSync(absDir)) continue;
+    const walk = (cur: string) => {
+      for (const entry of fs.readdirSync(cur, {withFileTypes: true})) {
+        const full = path.join(cur, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (/\.(?:png|jpe?g|webp|gif)$/i.test(entry.name)) {
+          const relFromPublic = `/${path
+            .relative(path.resolve(rootDir, 'public'), full)
+            .replace(/\\/g, '/')}`;
+          candidates.add(relFromPublic);
+        }
+      }
+    };
+    walk(absDir);
+  }
+
+  return Array.from(candidates);
+}
+
+function lqipBlurManifestPlugin(rootDir: string) {
+  const virtualId = 'virtual:lqip-manifest';
+  const resolvedVirtualId = `\0${virtualId}`;
+  let cachedCode: string | null = null;
+
+  return {
+    name: 'lqip-blur-manifest',
+    resolveId(id: string) {
+      if (id === virtualId) return resolvedVirtualId;
+      return undefined;
+    },
+    async load(id: string) {
+      if (id !== resolvedVirtualId) return undefined;
+      if (cachedCode) return cachedCode;
+
+      const manifest: Record<string, string> = {};
+      try {
+        const sharpMod = await import('sharp');
+        const sharp = sharpMod.default;
+        const relPaths = collectReferencedImagePaths(rootDir);
+
+        const CHUNK_SIZE = 16;
+        for (let i = 0; i < relPaths.length; i += CHUNK_SIZE) {
+          const chunk = relPaths.slice(i, i + CHUNK_SIZE);
+          await Promise.all(
+            chunk.map(async (relPath) => {
+              const cleanRel = relPath.replace(/^\/+/, '');
+              const absFile = path.resolve(rootDir, 'public', cleanRel);
+              if (!fs.existsSync(absFile)) return;
+              try {
+                const buf = await sharp(absFile, {pages: 1, limitInputPixels: false})
+                  .rotate()
+                  .resize(16, 16, {fit: 'inside', withoutEnlargement: true})
+                  .webp({quality: 28, effort: 2})
+                  .toBuffer();
+                manifest[relPath] = `data:image/webp;base64,${buf.toString('base64')}`;
+              } catch {
+                // Skip unreadable or unsupported images safely
+              }
+            })
+          );
+        }
+      } catch {
+        // Fallback gracefully to empty manifest if sharp is unavailable
+      }
+
+      cachedCode = `export default ${JSON.stringify(manifest)};`;
+      return cachedCode;
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
+      lqipBlurManifestPlugin(__dirname),
       react(),
       tailwindcss(),
       // Downlevels Tailwind v4 @layer / oklab / oklch / svh CSS for older Windows Chrome (< 99 / < 111)

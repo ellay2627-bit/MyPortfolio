@@ -61,7 +61,9 @@
   }
 
   .ellay-skeleton-shimmer::after,
-  .ellay-skeleton-shimmer-dark::after {
+  .ellay-skeleton-shimmer-dark::after,
+  .ellay-skeleton-shimmer-overlay::after,
+  .ellay-skeleton-shimmer-overlay-dark::after {
     animation: none !important;
     opacity: 0 !important;
   }
@@ -77,9 +79,8 @@
 }
 
 .ellay-skeleton-shimmer {
-  position: relative;
   overflow: hidden;
-  background-color: #eaeaea;
+  background-color: #e6e6e6;
 }
 
 .ellay-skeleton-shimmer::after {
@@ -89,16 +90,15 @@
   transform: translateX(-100%);
   background: linear-gradient(
     105deg,
-    transparent 18%,
-    rgba(255, 255, 255, 0.58) 50%,
-    transparent 82%
+    transparent 16%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 84%
   );
-  animation: ellay-skeleton-sweep 1.65s ease-in-out infinite;
+  animation: ellay-skeleton-sweep 1.6s ease-in-out infinite;
   pointer-events: none;
 }
 
 .ellay-skeleton-shimmer-dark {
-  position: relative;
   overflow: hidden;
   background-color: #18181b;
 }
@@ -110,10 +110,50 @@
   transform: translateX(-100%);
   background: linear-gradient(
     105deg,
-    transparent 18%,
-    rgba(255, 255, 255, 0.1) 50%,
-    transparent 82%
+    transparent 16%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 84%
   );
-  animation: ellay-skeleton-sweep 1.65s ease-in-out infinite;
+  animation: ellay-skeleton-sweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ellay-skeleton-shimmer-overlay {
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.ellay-skeleton-shimmer-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 16%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 84%
+  );
+  animation: ellay-skeleton-sweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ellay-skeleton-shimmer-overlay-dark {
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.ellay-skeleton-shimmer-overlay-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 16%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 84%
+  );
+  animation: ellay-skeleton-sweep 1.6s ease-in-out infinite;
   pointer-events: none;
 }

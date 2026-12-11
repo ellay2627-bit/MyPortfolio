@@ -5,6 +5,7 @@ import { parseVideoSource } from '../utils/media';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
 import { EditorialReveal } from './EditorialReveal';
 import { SkeletonShimmer, SmartImage } from './SmartImage';
+import { getBlurPlaceholder } from '../utils/lqip';
 import {
   DevicePreviewBlockView,
   FlipbookBlockView,
@@ -309,7 +310,20 @@ export function InteractiveBeforeAfterSlider({
         {showAfterImg ? (
           <>
             {!afterNatural && (
-              <SkeletonShimmer className="absolute inset-0 z-0 pointer-events-none" />
+              <>
+                {getBlurPlaceholder(afterSrc) && (
+                  <img
+                    src={getBlurPlaceholder(afterSrc)}
+                    alt=""
+                    aria-hidden="true"
+                    className={`${imgFitClass} absolute inset-0 z-0 blur-[16px] scale-[1.06]`}
+                  />
+                )}
+                <SkeletonShimmer
+                  overlay={Boolean(getBlurPlaceholder(afterSrc))}
+                  className="absolute inset-0 z-[1] pointer-events-none"
+                />
+              </>
             )}
             <img
               ref={afterImgRef}
@@ -346,7 +360,20 @@ export function InteractiveBeforeAfterSlider({
         {showBeforeImg ? (
           <>
             {!beforeNatural && (
-              <SkeletonShimmer className="absolute inset-0 z-0 pointer-events-none" />
+              <>
+                {getBlurPlaceholder(beforeSrc) && (
+                  <img
+                    src={getBlurPlaceholder(beforeSrc)}
+                    alt=""
+                    aria-hidden="true"
+                    className={`${imgFitClass} absolute inset-0 z-0 blur-[16px] scale-[1.06]`}
+                  />
+                )}
+                <SkeletonShimmer
+                  overlay={Boolean(getBlurPlaceholder(beforeSrc))}
+                  className="absolute inset-0 z-[1] pointer-events-none"
+                />
+              </>
             )}
             <img
               ref={beforeImgRef}
@@ -537,6 +564,7 @@ export function RichContentBlocksView({
                       src={imgSrc}
                       alt={block.caption || '作品图文展示'}
                       referrerPolicy="no-referrer"
+                      loading={idx < 2 ? 'eager' : 'lazy'}
                       wrapperClassName="w-full"
                       placeholderClassName="min-h-[220px] sm:min-h-[300px]"
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.015]"
@@ -583,6 +611,7 @@ export function RichContentBlocksView({
                         src={left}
                         alt={block.leftCaption || '左侧配图'}
                         referrerPolicy="no-referrer"
+                        loading={idx < 2 ? 'eager' : 'lazy'}
                         wrapperClassName="w-full h-full"
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
@@ -616,6 +645,7 @@ export function RichContentBlocksView({
                         src={right}
                         alt={block.rightCaption || '右侧配图'}
                         referrerPolicy="no-referrer"
+                        loading={idx < 2 ? 'eager' : 'lazy'}
                         wrapperClassName="w-full h-full"
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
@@ -680,6 +710,7 @@ export function RichContentBlocksView({
                       src={imgSrc}
                       alt={block.title || '图文混排图片'}
                       referrerPolicy="no-referrer"
+                      loading={idx < 2 ? 'eager' : 'lazy'}
                       wrapperClassName="w-full h-full"
                       className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                     />

@@ -22,7 +22,6 @@ export function ProjectVisualMockup({
   titleLabel,
   grayscaleOnRest = false,
 }: ProjectVisualMockupProps) {
-  const [imgFailed, setImgFailed] = useState(false);
   const pendingAssets = usePendingAssetsMap();
   const resolvedCover = resolveAssetSrc(coverImage, pendingAssets);
 
@@ -118,12 +117,13 @@ export function ProjectVisualMockup({
 
   return (
     <div className="relative w-full h-full bg-[#EDEDED] overflow-hidden select-none">
-      {resolvedCover && !imgFailed ? (
+      {resolvedCover ? (
         <SmartImage
           src={resolvedCover}
           alt={coverAlt || titleLabel || slug}
           referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
+          loading={mode === 'hero' ? 'eager' : 'lazy'}
+          fetchPriority={mode === 'hero' ? 'high' : undefined}
           wrapperClassName="w-full h-full"
           className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             grayscaleOnRest ? 'grayscale-[35%] group-hover:grayscale-0 group-hover:scale-[1.04]' : ''
