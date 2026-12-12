@@ -2,10 +2,48 @@ import { SiteContent } from '../types/cms';
 import { getPublishedWorks, getSelectedWorks, resolveAssetSrc } from '../data/siteStore';
 
 const preloadedSet = new Set<string>();
+const loadedImageSet = new Set<string>();
+const loadedListeners = new Map<string, Set<() => void>>();
 const activeQueue: string[] = [];
 let activeCount = 0;
 let pumpScheduled = false;
 let preloadPaused = false;
+
+export function markImageLoaded(src?: string | null): void {
+  if (!src) return;
+  const clean = src.trim();
+  if (!clean) return;
+  if (!loadedImageSet.has(clean)) {
+    loadedImageSet.add(clean);
+  }
+  const subs = loadedListeners.get(clean);
+  if (subs) {
+    subs.forEach((fn) => fn());
+  }
+}
+
+export function isImageMarkedLoaded(src?: string | null): boolean {
+  if (!src) return false;
+  return loadedImageSet.has(src.trim());
+}
+
+export function subscribeImageLoaded(src: string, listener: () => void): () => void {
+  const clean = src.trim();
+  let set = loadedListeners.get(clean);
+  if (!set) {
+    set = new Set();
+    loadedListeners.set(clean, set);
+  }
+  set.add(listener);
+  return () => {
+    const current = loadedListeners.get(clean);
+    if (!current) return;
+    current.delete(listener);
+    if (current.size === 0) {
+      loadedListeners.delete(clean);
+    }
+  };
+}
 
 function getMaxConcurrency(): number {
   if (typeof navigator === 'undefined') return 1;
@@ -74,7 +112,10 @@ function pumpQueue() {
 
     // Release stalled network slots after 15s so slow/dropped broadband connections don't lock concurrency
     timeoutId = window.setTimeout(finish, 15000);
-    img.onload = finish;
+    img.onload = () => {
+      markImageLoaded(url);
+      finish();
+    };
     img.onerror = finish;
     img.src = url;
   }

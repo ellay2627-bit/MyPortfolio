@@ -33,6 +33,8 @@ function isCacheableImageRequest(request, url) {
   return request.destination === 'image' || (isMediaPath && isImageExt);
 }
 
+const inFlightRequests = new Map();
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   let url;
@@ -44,6 +46,8 @@ self.addEventListener('fetch', (event) => {
 
   if (!isCacheableImageRequest(request, url)) return;
 
+  const cacheKey = url.href;
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);
@@ -51,11 +55,23 @@ self.addEventListener('fetch', (event) => {
         return cached;
       }
 
-      const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') {
-        cache.put(request, response.clone()).catch(() => {});
+      let pending = inFlightRequests.get(cacheKey);
+      if (!pending) {
+        pending = fetch(request)
+          .then(async (response) => {
+            if (response && response.ok && response.type === 'basic') {
+              await cache.put(request, response.clone()).catch(() => {});
+            }
+            return response;
+          })
+          .finally(() => {
+            inFlightRequests.delete(cacheKey);
+          });
+        inFlightRequests.set(cacheKey, pending);
       }
-      return response;
+
+      const sharedResponse = await pending;
+      return sharedResponse.clone();
     })
   );
 });

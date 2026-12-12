@@ -93,3 +93,107 @@ export function fileToDataUrl(file: File): Promise<string> {
     reader.readAsDataURL(file);
   });
 }
+
+/**
+ * Automatically converts static PNG/JPG/BMP uploads to compressed WebP in the browser
+ * when doing so produces a smaller file, preserving animated GIFs, SVGs, and tall long-scroll widths.
+ */
+export async function optimizeStaticImageToWebp(file: File): Promise<File> {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return file;
+  const mime = (file.type || '').toLowerCase();
+  const ext = file.name.split('.').pop()?.toLowerCase() || '';
+
+  // Keep animated GIFs, vector SVGs, and already-small WebPs untouched
+  if (
+    mime === 'image/gif' ||
+    mime === 'image/svg+xml' ||
+    ext === 'gif' ||
+    ext === 'svg' ||
+    ((mime === 'image/webp' || ext === 'webp') && file.size < 1.2 * 1024 * 1024)
+  ) {
+    return file;
+  }
+
+  const isRaster =
+    mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'bmp', 'webp'].includes(ext);
+  if (!isRaster) return file;
+
+  try {
+    let sourceWidth = 0;
+    let sourceHeight = 0;
+    let drawSource: CanvasImageSource | null = null;
+    let cleanupBitmap: (() => void) | null = null;
+
+    if (typeof createImageBitmap === 'function') {
+      const bitmap = await createImageBitmap(file);
+      sourceWidth = bitmap.width;
+      sourceHeight = bitmap.height;
+      drawSource = bitmap;
+      cleanupBitmap = () => bitmap.close();
+    } else {
+      const objUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('decode failed'));
+          el.src = objUrl;
+        });
+        sourceWidth = img.naturalWidth;
+        sourceHeight = img.naturalHeight;
+        drawSource = img;
+      } finally {
+        URL.revokeObjectURL(objUrl);
+      }
+    }
+
+    if (!drawSource || sourceWidth <= 0 || sourceHeight <= 0) {
+      cleanupBitmap?.();
+      return file;
+    }
+
+    // Respect ultra-tall mobile long-scroll images: only downscale extreme width (>2600px) or >20MP total pixels
+    const MAX_WIDTH = 2600;
+    const MAX_PIXELS = 20_000_000;
+    let scale = 1;
+    if (sourceWidth > MAX_WIDTH) {
+      scale = Math.min(scale, MAX_WIDTH / sourceWidth);
+    }
+    if (sourceWidth * sourceHeight * scale * scale > MAX_PIXELS) {
+      scale = Math.min(scale, Math.sqrt(MAX_PIXELS / (sourceWidth * sourceHeight)));
+    }
+
+    const targetW = Math.max(1, Math.round(sourceWidth * scale));
+    const targetH = Math.max(1, Math.round(sourceHeight * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      cleanupBitmap?.();
+      return file;
+    }
+
+    ctx.drawImage(drawSource, 0, 0, targetW, targetH);
+    cleanupBitmap?.();
+
+    const webpBlob = await new Promise<Blob | null>((resolve) => {
+      canvas.toBlob((blob) => resolve(blob), 'image/webp', 0.84);
+    });
+
+    // Keep whichever file is genuinely smaller (skip if browser lacks WebP encode or result swelled)
+    if (!webpBlob || webpBlob.size <= 0 || webpBlob.size >= file.size * 0.96) {
+      return file;
+    }
+
+    const dotIdx = file.name.lastIndexOf('.');
+    const baseName = dotIdx > 0 ? file.name.slice(0, dotIdx) : file.name;
+    return new File([webpBlob], `${baseName}.webp`, {
+      type: 'image/webp',
+      lastModified: file.lastModified,
+    });
+  } catch {
+    return file;
+  }
+}

@@ -1,4 +1,9 @@
-import { arrayBufferToBase64, fileToDataUrl, sanitizeUploadFilename } from './media';
+import {
+  arrayBufferToBase64,
+  fileToDataUrl,
+  optimizeStaticImageToWebp,
+  sanitizeUploadFilename,
+} from './media';
 
 export interface PendingUploadAsset {
   /** Public URL saved in JSON, e.g. "/images/works/hero-abc.png" */
@@ -106,14 +111,15 @@ export async function stageImageUpload(
   folder: 'works' | 'ai' | 'site' = 'works',
   uploadDir = 'public/images'
 ): Promise<PendingUploadAsset> {
-  const safeName = sanitizeUploadFilename(file.name);
+  const optimizedFile = await optimizeStaticImageToWebp(file);
+  const safeName = sanitizeUploadFilename(optimizedFile.name);
   const cleanDir = uploadDir.replace(/^\/+|\/+$/g, '');
   const repoPath = `${cleanDir}/${folder}/${safeName}`;
   const publicPath = `/${cleanDir.replace(/^public\//, '')}/${folder}/${safeName}`;
 
   const [buffer, previewDataUrl] = await Promise.all([
-    file.arrayBuffer(),
-    fileToDataUrl(file),
+    optimizedFile.arrayBuffer(),
+    fileToDataUrl(optimizedFile),
   ]);
 
   const base64Content = arrayBufferToBase64(buffer);
@@ -123,8 +129,8 @@ export async function stageImageUpload(
     publicPath,
     repoPath,
     filename: safeName,
-    mimeType: file.type || 'image/png',
-    sizeBytes: file.size,
+    mimeType: optimizedFile.type || 'image/webp',
+    sizeBytes: optimizedFile.size,
     base64Content,
     previewDataUrl,
     createdAt: Date.now(),

@@ -139,10 +139,10 @@ export function AdminImageField({
               ) : (
                 <Upload className="w-3.5 h-3.5" />
               )}
-              <span>{uploading ? '处理中...' : '选择原图存入仓库'}</span>
+              <span>{uploading ? '压缩并保存中...' : '选择图片存入仓库'}</span>
             </button>
             <span className="text-[11px] text-[#858585]">
-              将生成同域名静态路径（可在「静态图片库」统一管理或删除）
+              PNG/JPG 上传将自动转 WebP 瘦身（GIF/SVG 保留原格式）
             </span>
           </div>
 

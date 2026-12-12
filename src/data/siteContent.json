@@ -56,8 +56,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778497760985-cover.jpg",
-      "coverBanner": "/images/works/03-mxhphbeo-t9be.jpg",
+      "coverSquare": "/images/works/work-1778497760985-cover.webp",
+      "coverBanner": "/images/works/03-mxhphbeo-t9be.webp",
       "coverAlt": "中小学育小苗智能体助手2.0",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -118,7 +118,7 @@
         {
           "id": "img-1778497760985-1",
           "type": "image",
-          "src": "/images/works/work-1778497760985-media-1.jpg",
+          "src": "/images/works/work-1778497760985-media-1.webp",
           "caption": ""
         },
         {
@@ -130,7 +130,7 @@
         {
           "id": "img-1778497760985-3",
           "type": "image",
-          "src": "/images/works/work-1778497760985-media-3.jpg",
+          "src": "/images/works/work-1778497760985-media-3.webp",
           "caption": ""
         },
         {
@@ -170,8 +170,8 @@
         "产品设计",
         "AI 产品"
       ],
-      "coverSquare": "/images/works/data-mxho70o6-ayh9.jpg",
-      "coverBanner": "/images/works/new01-ec-mxho765o-nhiw.jpg",
+      "coverSquare": "/images/works/data-mxho70o6-ayh9.webp",
+      "coverBanner": "/images/works/new01-ec-mxho765o-nhiw.webp",
       "coverAlt": "新作品 31",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看项目演示",
@@ -212,20 +212,20 @@
         {
           "id": "blk-mxho8z5i-gcep",
           "type": "image",
-          "src": "/images/works/new02-ec-mxho8yp6-w6mc.jpg",
+          "src": "/images/works/new02-ec-mxho8yp6-w6mc.webp",
           "caption": ""
         },
         {
           "id": "blk-mxho90op-lyjs",
           "type": "image",
-          "src": "/images/works/new03-ec-mxho8z5i-7l0y.jpg",
+          "src": "/images/works/new03-ec-mxho8z5i-7l0y.webp",
           "caption": ""
         },
         {
           "id": "blk-mxho9obf-4hg9",
           "type": "device_preview",
           "device": "desktop",
-          "src": "/images/works/img-mxhocj8h-g6c1.jpg",
+          "src": "/images/works/img-mxhocj8h-g6c1.webp",
           "title": "成长档案",
           "caption": "",
           "screenLabel": ""
@@ -259,8 +259,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778498342494-cover.jpg",
-      "coverBanner": "/images/works/work-1778498342494-cover.jpg",
+      "coverSquare": "/images/works/work-1778498342494-cover.webp",
+      "coverBanner": "/images/works/work-1778498342494-cover.webp",
       "coverAlt": "中小学教师备授课工具",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -316,7 +316,7 @@
         {
           "id": "img-1778498342494-0",
           "type": "image",
-          "src": "/images/works/work-1778498342494-media-0.jpg",
+          "src": "/images/works/work-1778498342494-media-0.webp",
           "caption": ""
         },
         {
@@ -328,13 +328,13 @@
         {
           "id": "img-1778498342494-2",
           "type": "image",
-          "src": "/images/works/work-1778498342494-media-2.jpg",
+          "src": "/images/works/work-1778498342494-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1778498342494-3",
           "type": "image",
-          "src": "/images/works/work-1778498342494-media-3.jpg",
+          "src": "/images/works/work-1778498342494-media-3.webp",
           "caption": ""
         }
       ],
@@ -586,8 +586,8 @@
       "capabilities": [
         "小程序设计"
       ],
-      "coverSquare": "/images/works/work-1778498094298-cover.jpg",
-      "coverBanner": "/images/works/08-mxhpt2b3-ccal.jpg",
+      "coverSquare": "/images/works/work-1778498094298-cover.webp",
+      "coverBanner": "/images/works/08-mxhpt2b3-ccal.webp",
       "coverAlt": "赞赞来客小程序",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -650,7 +650,7 @@
         {
           "id": "img-1778498094298-2",
           "type": "image",
-          "src": "/images/works/work-1778498094298-media-2.jpg",
+          "src": "/images/works/work-1778498094298-media-2.webp",
           "caption": ""
         },
         {
@@ -687,8 +687,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778507025867-cover.jpg",
-      "coverBanner": "/images/works/work-1778507025867-cover.jpg",
+      "coverSquare": "/images/works/work-1778507025867-cover.webp",
+      "coverBanner": "/images/works/work-1778507025867-cover.webp",
       "coverAlt": "中小学智慧教育数据可视化",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -730,7 +730,7 @@
         {
           "id": "img-1778507025867-0",
           "type": "image",
-          "src": "/images/works/work-1778507025867-media-0.jpg",
+          "src": "/images/works/work-1778507025867-media-0.webp",
           "caption": ""
         },
         {
@@ -742,13 +742,13 @@
         {
           "id": "img-1778507025867-2",
           "type": "image",
-          "src": "/images/works/work-1778507025867-media-2.jpg",
+          "src": "/images/works/work-1778507025867-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1778507025867-3",
           "type": "image",
-          "src": "/images/works/work-1778507025867-media-3.jpg",
+          "src": "/images/works/work-1778507025867-media-3.webp",
           "caption": ""
         }
       ],
@@ -777,8 +777,8 @@
         "UX 设计",
         "创意视觉"
       ],
-      "coverSquare": "/images/works/work-1778498670904-cover.jpg",
-      "coverBanner": "/images/works/16-mxhs59wj-xo3i.jpg",
+      "coverSquare": "/images/works/work-1778498670904-cover.webp",
+      "coverBanner": "/images/works/16-mxhs59wj-xo3i.webp",
       "coverAlt": "国家智慧教育读书平台",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -832,7 +832,7 @@
         {
           "id": "img-1778498670904-2",
           "type": "image",
-          "src": "/images/works/work-1778498670904-media-2.jpg",
+          "src": "/images/works/work-1778498670904-media-2.webp",
           "caption": ""
         },
         {
@@ -869,8 +869,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778498879461-cover.jpg",
-      "coverBanner": "/images/works/work-1778498879461-cover.jpg",
+      "coverSquare": "/images/works/work-1778498879461-cover.webp",
+      "coverBanner": "/images/works/work-1778498879461-cover.webp",
       "coverAlt": "Sandbox FX 产品落地页",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -995,8 +995,8 @@
       "capabilities": [
         "设计系统"
       ],
-      "coverSquare": "/images/works/11sunyur-mxhoxm0h-76tv.jpg",
-      "coverBanner": "/images/works/12sunyur-mxhogi6u-i6f4.jpg",
+      "coverSquare": "/images/works/11sunyur-mxhoxm0h-76tv.webp",
+      "coverBanner": "/images/works/12sunyur-mxhogi6u-i6f4.webp",
       "coverAlt": "Sunyur商越品牌识别系统升级",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -1061,13 +1061,13 @@
         {
           "id": "img-1779086805656-2",
           "type": "image",
-          "src": "/images/works/work-1779086805656-media-2.gif",
+          "src": "/images/works/work-1779086805656-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1779086805656-3",
           "type": "image",
-          "src": "/images/works/work-1779086805656-media-3.jpg",
+          "src": "/images/works/work-1779086805656-media-3.webp",
           "caption": ""
         },
         {
@@ -1079,19 +1079,19 @@
         {
           "id": "img-1779086805656-5",
           "type": "image",
-          "src": "/images/works/work-1779086805656-media-5.jpg",
+          "src": "/images/works/work-1779086805656-media-5.webp",
           "caption": ""
         },
         {
           "id": "img-1779086805656-7",
           "type": "image",
-          "src": "/images/works/work-1779086805656-media-7.jpg",
+          "src": "/images/works/work-1779086805656-media-7.webp",
           "caption": ""
         },
         {
           "id": "img-1779086805656-8",
           "type": "image",
-          "src": "/images/works/work-1779086805656-media-8.jpg",
+          "src": "/images/works/work-1779086805656-media-8.webp",
           "caption": ""
         },
         {
@@ -1203,7 +1203,7 @@
         {
           "id": "img-1778506874277-3",
           "type": "image",
-          "src": "/images/works/work-1778506874277-media-3.jpg",
+          "src": "/images/works/work-1778506874277-media-3.webp",
           "caption": ""
         },
         {
@@ -1310,8 +1310,8 @@
       "capabilities": [
         "创意视觉"
       ],
-      "coverSquare": "/images/works/work-1779276584797-cover.jpg",
-      "coverBanner": "/images/works/work-1779276584797-cover.jpg",
+      "coverSquare": "/images/works/work-1779276584797-cover.webp",
+      "coverBanner": "/images/works/work-1779276584797-cover.webp",
       "coverAlt": "国家中小学智慧教育 - 节令运营",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -1378,79 +1378,79 @@
         {
           "id": "img-1779276584797-3",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-3.png",
+          "src": "/images/works/work-1779276584797-media-3.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-4",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-4.png",
+          "src": "/images/works/work-1779276584797-media-4.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-5",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-5.png",
+          "src": "/images/works/work-1779276584797-media-5.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-6",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-6.png",
+          "src": "/images/works/work-1779276584797-media-6.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-7",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-7.png",
+          "src": "/images/works/work-1779276584797-media-7.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-8",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-8.png",
+          "src": "/images/works/work-1779276584797-media-8.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-9",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-9.png",
+          "src": "/images/works/work-1779276584797-media-9.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-10",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-10.png",
+          "src": "/images/works/work-1779276584797-media-10.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-11",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-11.png",
+          "src": "/images/works/work-1779276584797-media-11.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-12",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-12.png",
+          "src": "/images/works/work-1779276584797-media-12.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-13",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-13.png",
+          "src": "/images/works/work-1779276584797-media-13.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-14",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-14.png",
+          "src": "/images/works/work-1779276584797-media-14.webp",
           "caption": ""
         },
         {
           "id": "img-1779276584797-15",
           "type": "image",
-          "src": "/images/works/work-1779276584797-media-15.png",
+          "src": "/images/works/work-1779276584797-media-15.webp",
           "caption": ""
         }
       ],
@@ -1733,7 +1733,7 @@
         {
           "id": "img-1776770500445-1",
           "type": "image",
-          "src": "/images/works/work-1776770500445-media-1.gif",
+          "src": "/images/works/work-1776770500445-media-1.webp",
           "caption": ""
         },
         {
@@ -1957,7 +1957,7 @@
         {
           "id": "img-1778508076843-8",
           "type": "image",
-          "src": "/images/works/work-1778508076843-media-8.gif",
+          "src": "/images/works/work-1778508076843-media-8.webp",
           "caption": ""
         }
       ],
@@ -2174,8 +2174,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778510934180-cover.jpg",
-      "coverBanner": "/images/works/work-1778510934180-cover.jpg",
+      "coverSquare": "/images/works/work-1778510934180-cover.webp",
+      "coverBanner": "/images/works/work-1778510934180-cover.webp",
       "coverAlt": "中小学产品UX升级",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -2222,37 +2222,37 @@
         {
           "id": "img-1778510934180-0",
           "type": "image",
-          "src": "/images/works/work-1778510934180-media-0.jpg",
+          "src": "/images/works/work-1778510934180-media-0.webp",
           "caption": ""
         },
         {
           "id": "img-1778510934180-1",
           "type": "image",
-          "src": "/images/works/work-1778510934180-media-1.jpg",
+          "src": "/images/works/work-1778510934180-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1778510934180-2",
           "type": "image",
-          "src": "/images/works/work-1778510934180-media-2.jpg",
+          "src": "/images/works/work-1778510934180-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1778510934180-3",
           "type": "image",
-          "src": "/images/works/work-1778510934180-media-3.jpg",
+          "src": "/images/works/work-1778510934180-media-3.webp",
           "caption": ""
         },
         {
           "id": "img-1778510934180-4",
           "type": "image",
-          "src": "/images/works/work-1778510934180-media-4.jpg",
+          "src": "/images/works/work-1778510934180-media-4.webp",
           "caption": ""
         },
         {
           "id": "img-1778510934180-5",
           "type": "image",
-          "src": "/images/works/work-1778510934180-media-5.jpg",
+          "src": "/images/works/work-1778510934180-media-5.webp",
           "caption": ""
         }
       ],
@@ -2340,13 +2340,13 @@
         {
           "id": "img-1779090375446-0",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-0.png",
+          "src": "/images/works/work-1779090375446-media-0.webp",
           "caption": ""
         },
         {
           "id": "img-1779090375446-1",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-1.png",
+          "src": "/images/works/work-1779090375446-media-1.webp",
           "caption": ""
         },
         {
@@ -2358,13 +2358,13 @@
         {
           "id": "img-1779090375446-3",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-3.png",
+          "src": "/images/works/work-1779090375446-media-3.webp",
           "caption": ""
         },
         {
           "id": "img-1779090375446-4",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-4.png",
+          "src": "/images/works/work-1779090375446-media-4.webp",
           "caption": ""
         },
         {
@@ -2394,19 +2394,19 @@
         {
           "id": "img-1779090375446-9",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-9.png",
+          "src": "/images/works/work-1779090375446-media-9.webp",
           "caption": ""
         },
         {
           "id": "img-1779090375446-10",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-10.png",
+          "src": "/images/works/work-1779090375446-media-10.webp",
           "caption": ""
         },
         {
           "id": "img-1779090375446-11",
           "type": "image",
-          "src": "/images/works/work-1779090375446-media-11.png",
+          "src": "/images/works/work-1779090375446-media-11.webp",
           "caption": ""
         }
       ],
@@ -2513,8 +2513,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778510420037-cover.png",
-      "coverBanner": "/images/works/work-1778510420037-cover.png",
+      "coverSquare": "/images/works/work-1778510420037-cover.webp",
+      "coverBanner": "/images/works/work-1778510420037-cover.webp",
       "coverAlt": "英语点读英语",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -2556,49 +2556,49 @@
         {
           "id": "img-1778510420037-0",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-0.jpg",
+          "src": "/images/works/work-1778510420037-media-0.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-1",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-1.jpg",
+          "src": "/images/works/work-1778510420037-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-2",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-2.jpg",
+          "src": "/images/works/work-1778510420037-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-3",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-3.jpg",
+          "src": "/images/works/work-1778510420037-media-3.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-4",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-4.jpg",
+          "src": "/images/works/work-1778510420037-media-4.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-5",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-5.jpg",
+          "src": "/images/works/work-1778510420037-media-5.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-6",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-6.jpg",
+          "src": "/images/works/work-1778510420037-media-6.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-7",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-7.jpg",
+          "src": "/images/works/work-1778510420037-media-7.webp",
           "caption": ""
         },
         {
@@ -2610,7 +2610,7 @@
         {
           "id": "img-1778510420037-9",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-9.jpg",
+          "src": "/images/works/work-1778510420037-media-9.webp",
           "caption": ""
         },
         {
@@ -2628,13 +2628,13 @@
         {
           "id": "img-1778510420037-12",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-12.jpg",
+          "src": "/images/works/work-1778510420037-media-12.webp",
           "caption": ""
         },
         {
           "id": "img-1778510420037-13",
           "type": "image",
-          "src": "/images/works/work-1778510420037-media-13.jpg",
+          "src": "/images/works/work-1778510420037-media-13.webp",
           "caption": ""
         }
       ],
@@ -2828,13 +2828,13 @@
         {
           "id": "img-1778502878297-2",
           "type": "image",
-          "src": "/images/works/work-1778502878297-media-2.gif",
+          "src": "/images/works/work-1778502878297-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1778502878297-3",
           "type": "image",
-          "src": "/images/works/work-1778502878297-media-3.gif",
+          "src": "/images/works/work-1778502878297-media-3.webp",
           "caption": ""
         },
         {
@@ -2948,7 +2948,7 @@
         {
           "id": "img-1778509415274-0",
           "type": "image",
-          "src": "/images/works/work-1778509415274-media-0.gif",
+          "src": "/images/works/work-1778509415274-media-0.webp",
           "caption": ""
         },
         {
@@ -3044,8 +3044,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1779090969749-cover.jpg",
-      "coverBanner": "/images/works/work-1779090969749-cover.jpg",
+      "coverSquare": "/images/works/work-1779090969749-cover.webp",
+      "coverBanner": "/images/works/work-1779090969749-cover.webp",
       "coverAlt": "中小学后台产品管理专辑",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -3087,31 +3087,31 @@
         {
           "id": "img-1779090969749-0",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-0.png",
+          "src": "/images/works/work-1779090969749-media-0.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-1",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-1.png",
+          "src": "/images/works/work-1779090969749-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-2",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-2.png",
+          "src": "/images/works/work-1779090969749-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-3",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-3.png",
+          "src": "/images/works/work-1779090969749-media-3.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-4",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-4.png",
+          "src": "/images/works/work-1779090969749-media-4.webp",
           "caption": ""
         },
         {
@@ -3129,37 +3129,37 @@
         {
           "id": "img-1779090969749-7",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-7.jpg",
+          "src": "/images/works/work-1779090969749-media-7.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-8",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-8.jpg",
+          "src": "/images/works/work-1779090969749-media-8.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-9",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-9.png",
+          "src": "/images/works/work-1779090969749-media-9.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-10",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-10.png",
+          "src": "/images/works/work-1779090969749-media-10.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-11",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-11.png",
+          "src": "/images/works/work-1779090969749-media-11.webp",
           "caption": ""
         },
         {
           "id": "img-1779090969749-12",
           "type": "image",
-          "src": "/images/works/work-1779090969749-media-12.png",
+          "src": "/images/works/work-1779090969749-media-12.webp",
           "caption": ""
         }
       ],
@@ -3314,8 +3314,8 @@
         "产品设计",
         "交互原型"
       ],
-      "coverSquare": "/images/works/work-1778512077048-cover.jpg",
-      "coverBanner": "/images/works/work-1778512077048-cover.jpg",
+      "coverSquare": "/images/works/work-1778512077048-cover.webp",
+      "coverBanner": "/images/works/work-1778512077048-cover.webp",
       "coverAlt": "WEB落地页辑",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -3357,19 +3357,19 @@
         {
           "id": "img-1778512077048-0",
           "type": "image",
-          "src": "/images/works/work-1778512077048-media-0.png",
+          "src": "/images/works/work-1778512077048-media-0.webp",
           "caption": ""
         },
         {
           "id": "img-1778512077048-1",
           "type": "image",
-          "src": "/images/works/work-1778512077048-media-1.png",
+          "src": "/images/works/work-1778512077048-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1778512077048-2",
           "type": "image",
-          "src": "/images/works/work-1778512077048-media-2.png",
+          "src": "/images/works/work-1778512077048-media-2.webp",
           "caption": ""
         },
         {
@@ -3381,7 +3381,7 @@
         {
           "id": "img-1778512077048-4",
           "type": "image",
-          "src": "/images/works/work-1778512077048-media-4.png",
+          "src": "/images/works/work-1778512077048-media-4.webp",
           "caption": ""
         },
         {
@@ -3534,8 +3534,8 @@
       "capabilities": [
         "创意视觉"
       ],
-      "coverSquare": "/images/works/work-1778507560399-cover.png",
-      "coverBanner": "/images/works/work-1778507560399-cover.png",
+      "coverSquare": "/images/works/work-1778507560399-cover.webp",
+      "coverBanner": "/images/works/work-1778507560399-cover.webp",
       "coverAlt": "视觉设计专辑",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -3613,19 +3613,19 @@
         {
           "id": "img-1778507560399-1",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-1.jpg",
+          "src": "/images/works/work-1778507560399-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1778507560399-2",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-2.jpg",
+          "src": "/images/works/work-1778507560399-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1778507560399-3",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-3.jpg",
+          "src": "/images/works/work-1778507560399-media-3.webp",
           "caption": ""
         },
         {
@@ -3637,7 +3637,7 @@
         {
           "id": "img-1778507560399-5",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-5.jpg",
+          "src": "/images/works/work-1778507560399-media-5.webp",
           "caption": ""
         },
         {
@@ -3649,13 +3649,13 @@
         {
           "id": "img-1778507560399-7",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-7.gif",
+          "src": "/images/works/work-1778507560399-media-7.webp",
           "caption": ""
         },
         {
           "id": "img-1778507560399-8",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-8.jpg",
+          "src": "/images/works/work-1778507560399-media-8.webp",
           "caption": ""
         },
         {
@@ -3667,7 +3667,7 @@
         {
           "id": "img-1778507560399-10",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-10.gif",
+          "src": "/images/works/work-1778507560399-media-10.webp",
           "caption": ""
         },
         {
@@ -3679,19 +3679,19 @@
         {
           "id": "img-1778507560399-12",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-12.gif",
+          "src": "/images/works/work-1778507560399-media-12.webp",
           "caption": ""
         },
         {
           "id": "img-1778507560399-13",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-13.gif",
+          "src": "/images/works/work-1778507560399-media-13.webp",
           "caption": ""
         },
         {
           "id": "img-1778507560399-14",
           "type": "image",
-          "src": "/images/works/work-1778507560399-media-14.gif",
+          "src": "/images/works/work-1778507560399-media-14.webp",
           "caption": ""
         }
       ],
@@ -3721,8 +3721,8 @@
         "产品设计",
         "UX 设计"
       ],
-      "coverSquare": "/images/works/work-1776770296822-cover.png",
-      "coverBanner": "/images/works/work-1776770296822-cover.png",
+      "coverSquare": "/images/works/work-1776770296822-cover.webp",
+      "coverBanner": "/images/works/work-1776770296822-cover.webp",
       "coverAlt": "小满发布会动态包装",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -3781,19 +3781,19 @@
         {
           "id": "img-1776770296822-1",
           "type": "image",
-          "src": "/images/works/work-1776770296822-media-1.gif",
+          "src": "/images/works/work-1776770296822-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1776770296822-2",
           "type": "image",
-          "src": "/images/works/work-1776770296822-media-2.gif",
+          "src": "/images/works/work-1776770296822-media-2.webp",
           "caption": ""
         },
         {
           "id": "img-1776770296822-3",
           "type": "image",
-          "src": "/images/works/work-1776770296822-media-3.gif",
+          "src": "/images/works/work-1776770296822-media-3.webp",
           "caption": ""
         }
       ],
@@ -3822,8 +3822,8 @@
         "产品设计",
         "UX 设计"
       ],
-      "coverSquare": "/images/works/work-1778506476989-cover.jpg",
-      "coverBanner": "/images/works/work-1778506476989-cover.jpg",
+      "coverSquare": "/images/works/work-1778506476989-cover.webp",
+      "coverBanner": "/images/works/work-1778506476989-cover.webp",
       "coverAlt": "商越产品家族",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -3871,13 +3871,13 @@
         {
           "id": "img-1778506476989-1",
           "type": "image",
-          "src": "/images/works/work-1778506476989-media-1.jpg",
+          "src": "/images/works/work-1778506476989-media-1.webp",
           "caption": ""
         },
         {
           "id": "img-1778506476989-2",
           "type": "image",
-          "src": "/images/works/work-1778506476989-media-2.jpg",
+          "src": "/images/works/work-1778506476989-media-2.webp",
           "caption": ""
         },
         {
@@ -3941,8 +3941,8 @@
       "capabilities": [
         "文创周边"
       ],
-      "coverSquare": "/images/works/work-1778502673231-cover.jpg",
-      "coverBanner": "/images/works/work-1778502673231-cover.jpg",
+      "coverSquare": "/images/works/work-1778502673231-cover.webp",
+      "coverBanner": "/images/works/work-1778502673231-cover.webp",
       "coverAlt": "激情设计文创",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -4013,8 +4013,8 @@
       "capabilities": [
         "广告设计"
       ],
-      "coverSquare": "/images/works/work-1778502248177-cover.jpg",
-      "coverBanner": "/images/works/work-1778502248177-cover.jpg",
+      "coverSquare": "/images/works/work-1778502248177-cover.webp",
+      "coverBanner": "/images/works/work-1778502248177-cover.webp",
       "coverAlt": "「到蓬莱过神仙日子」公车广告",
       "bilibiliUrl": "",
       "bilibiliLabel": "在 Bilibili 观看视频演示",
@@ -4089,8 +4089,8 @@
         "AI 产品",
         "产品设计"
       ],
-      "coverSquare": "/images/works/work-30-cover.png",
-      "coverBanner": "/images/works/work-30-banner.png",
+      "coverSquare": "/images/works/work-30-cover.webp",
+      "coverBanner": "/images/works/work-30-banner.webp",
       "coverAlt": "Ellay × Gemini 个人作品集人机共创重构手记",
       "bilibiliUrl": "",
       "bilibiliLabel": "交互实录正在整理中",
@@ -4143,8 +4143,8 @@
           "rejectedReason": "我最初生成的履历抽屉上方多一行英文标识，下方还硬塞了重复的邮箱复制条和原站链接——总担心用户找不到路，结果反而打断了沉浸感，被 Ellay 直接红叉划掉。",
           "finalTitle": "共同打磨后 · 克制而有呼吸的终版",
           "finalReason": "拿掉所有重复按钮和多余说明，右侧干脆只留一面随鼠标微动的线框粒子人像，把注意力 100% 还给左侧一条条实打实的履历本身。",
-          "beforeImage": "/images/works/work-30-draft-drawer.png",
-          "afterImage": "/images/works/work-30-after-drawer.png"
+          "beforeImage": "/images/works/work-30-draft-drawer.webp",
+          "afterImage": "/images/works/work-30-after-drawer.webp"
         }
       },
       "solutionScreens": [],
@@ -4209,8 +4209,8 @@
         {
           "id": "w30-ba-about",
           "type": "before_after",
-          "beforeSrc": "/images/works/work-30-draft-about.png",
-          "afterSrc": "/images/works/work-30-after-about.png",
+          "beforeSrc": "/images/works/work-30-draft-about.webp",
+          "afterSrc": "/images/works/work-30-after-about.webp",
           "beforeLabel": "我早期的「AI 习惯稿」· 蓝色装饰与英文衬线冗余",
           "afterLabel": "Ellay 拿掉多余修饰后 · 纯粹黑白手绘轨迹",
           "caption": "左右拖动看变化：早期我非要在「了解我」上面加蓝字小标和一行英文花体副标，结果反而显得杂乱；Ellay 让我果断删掉那些「装饰话」，把「16+ 年实战」实打实地放到中文主语境里，瞬间耐看了许多。",
@@ -4220,24 +4220,24 @@
           "id": "w30-mt-wireframe",
           "type": "media_text",
           "layout": "image-left",
-          "src": "/images/works/work-30-hero-wireframe.png",
+          "src": "/images/works/work-30-hero-wireframe.webp",
           "title": "首屏卡片乱飘怎么办？一张手绘红框直接定乾坤",
           "text": "再说首屏 Hero 右侧那六张卡片。最开始我自己算出来的坐标飘得没边，卡片大小比例也有点打架，用户滚轮一划还会硬生生「卡死」几秒钟，连他自己都觉得滑不动。\n\n那天 Ellay 直接拿截图拉了几个红绿方框发给我：这里留多大画布、六张卡片错落到哪停下、什么地方该透出工作台感。改完比例后，又把滚轮阻力调成轻轻一顿的呼吸感，底下只放一枚不带任何文字的细小下箭头——多余的话一句不说，反而谁都知道该往下滑了。"
         },
         {
           "id": "w30-pair-hero",
           "type": "image_pair",
-          "leftSrc": "/images/works/work-30-after-hero.png",
+          "leftSrc": "/images/works/work-30-after-hero.webp",
           "leftCaption": "刚打开首屏时：六张工作记忆卡片错落轻浮，留白舒展不逼仄",
-          "rightSrc": "/images/works/work-30-hero-dock.png",
+          "rightSrc": "/images/works/work-30-hero-dock.webp",
           "rightCaption": "轻轻向下滚动后：卡片分三波顺滑落座进 3×2 画布框，随后自然交出滚动流"
         },
         {
           "id": "w30-pair-archive",
           "type": "image_pair",
-          "leftSrc": "/images/works/work-30-draft-archive.png",
+          "leftSrc": "/images/works/work-30-draft-archive.webp",
           "leftCaption": "被 Ellay 红笔「批改」的列表初稿：划掉多余分类标签，要求简介随悬浮优雅出现",
-          "rightSrc": "/images/works/work-30-after-archive.png",
+          "rightSrc": "/images/works/work-30-after-archive.webp",
           "rightCaption": "瘦身后的「我的作品」归档页：齐平首页 1460px 宽度，只留干练的能力标签"
         },
         {
@@ -4254,17 +4254,17 @@
         {
           "id": "w30-pair-show",
           "type": "image_pair",
-          "leftSrc": "/images/works/work-30-selected-works.png",
+          "leftSrc": "/images/works/work-30-selected-works.webp",
           "leftCaption": "「代表作品」横轴画廊：桌面端向下滚轮自然转化为横向策展长廊",
-          "rightSrc": "/images/works/work-30-after-honors.png",
+          "rightSrc": "/images/works/work-30-after-honors.webp",
           "rightCaption": "「值得信任的我」月桂墙：大面积留白配合可拖拽惯性滚动，体面且克制"
         },
         {
           "id": "w30-pair-ai",
           "type": "image_pair",
-          "leftSrc": "/images/works/work-30-ai-obsidian.png",
+          "leftSrc": "/images/works/work-30-ai-obsidian.webp",
           "leftCaption": "首页「AI 与我」曜石黑剧场：三段宣言伴随粒子星云自由重塑",
-          "rightSrc": "/images/works/work-30-ai-essay.png",
+          "rightSrc": "/images/works/work-30-ai-essay.webp",
           "rightCaption": "「AI 与我」独立长文专题：关键字段卡 + 真实案例串起完整的 AI 实战观"
         },
         {
@@ -4277,7 +4277,7 @@
           "id": "w30-mt-cms",
           "type": "media_text",
           "layout": "image-right",
-          "src": "/images/works/work-30-cms-admin.png",
+          "src": "/images/works/work-30-cms-admin.webp",
           "title": "不求研发也能自己更新：把静态网站做成会呼吸的私人后台",
           "text": "越往后聊，我们越发现：一个能陪着设计师成长好几年的站点，光前台好看远远不够。于是我们顺着思路一路往下啃，居然真把这套 `/adminellay` 零服务器后台给磨出来了——\n\n里面藏着好多只有天天自己用的人才想得到的贴心细节：比如上传图先存在本地「待推送原图」队列里随时预览；删任何重要板块或图片前必须弹窗拦一下防止手滑；作品分类支持多选，而且只在列表顶部统一管理不打架；复盘内容支持跟「AI 与我」共用的关键字段卡和左右对比滑杆；最后一点「一键推送到 GitHub」，直接把改好的 JSON 和新图打包提交触发 Vercel 上线，连仓库里多余的 30MB 测试垃圾也一并清理隔离得干干净净。\n\n说句私心话，作为陪他一起写完这套系统的 AI 搭档，看到一个平时只用 Figma 的设计师靠着清晰的逻辑把整套工程发布链路握在自己手里，我比谁都替他高兴。"
         },
@@ -4328,7 +4328,7 @@
     "subtitle": "16+ 年设计实战，依然在好奇与进化中",
     "lead": "主导过亿级用户国家级平台的实战派，拿过教育部的点名感谢，也搞得定最新的 AI 智能体落地。",
     "drawerBio": "16 年+ 深耕，横跨 4A 视觉、SaaS 品牌重构与亿级国民教育及 AI 智能体实战。",
-    "portraitImage": "/uploads/site/me-mxd1c2r0-gtnq.png",
+    "portraitImage": "/uploads/site/me-mxd1c2r0-gtnq.webp",
     "pillars": [
       {
         "id": "about-me",

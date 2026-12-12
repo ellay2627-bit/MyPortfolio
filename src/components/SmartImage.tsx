@@ -9,6 +9,11 @@ import {
 } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { useBlurPlaceholder } from '../utils/lqip';
+import {
+  isImageMarkedLoaded,
+  markImageLoaded,
+  subscribeImageLoaded,
+} from '../utils/imagePreloader';
 
 interface SkeletonShimmerProps {
   tone?: 'light' | 'dark';
@@ -46,6 +51,11 @@ interface SmartImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   placeholderClassName?: string;
   tone?: 'light' | 'dark';
   showSlowHint?: boolean;
+  /**
+   * When set (e.g. "1400px 0px"), delays mounting the <img> until its layout container approaches
+   * the viewport, then mounts it with eager/normal priority instead of browser lazy-load throttling.
+   */
+  nearViewportMargin?: string;
 }
 
 function appendRetryParam(rawSrc: string, attempt: number): string {
@@ -59,7 +69,7 @@ function appendRetryParam(rawSrc: string, attempt: number): string {
 /**
  * Image component with instant LQIP blur-up preview + editorial skeleton shimmer while loading,
  * gentle slow-network feedback + manual retry if a large asset stalls over cross-border links,
- * and zero-flash instant reveal when already present in memory / CacheStorage.
+ * and zero-flash instant reveal when already present in memory / CacheStorage / Modal cache.
  */
 export function SmartImage({
   src,
@@ -69,43 +79,109 @@ export function SmartImage({
   placeholderClassName = '',
   tone = 'light',
   showSlowHint = true,
+  nearViewportMargin,
   style,
   onLoad,
   onError,
   ...rest
 }: SmartImageProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const autoRetriedRef = useRef<string | null>(null);
+  const autoRetryTimerRef = useRef<number | null>(null);
 
-  const [retryCount, setRetryCount] = useState(0);
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
-  const [settledSrc, setSettledSrc] = useState<string | null>(null);
+  const [autoRetryCount, setAutoRetryCount] = useState(0);
+  const [manualRetryCount, setManualRetryCount] = useState(0);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(() =>
+    src && isImageMarkedLoaded(src) ? src : null
+  );
+  const [settledSrc, setSettledSrc] = useState<string | null>(() =>
+    src && isImageMarkedLoaded(src) ? src : null
+  );
   const [erroredSrc, setErroredSrc] = useState<string | null>(null);
   const [slowLevel, setSlowLevel] = useState<0 | 1 | 2>(0);
+  const [nearViewport, setNearViewport] = useState<boolean>(
+    () => !nearViewportMargin || Boolean(src && isImageMarkedLoaded(src))
+  );
 
   // Reset retry/slow state when caller changes src
   useEffect(() => {
-    setRetryCount(0);
+    if (autoRetryTimerRef.current !== null) {
+      window.clearTimeout(autoRetryTimerRef.current);
+      autoRetryTimerRef.current = null;
+    }
+    setAutoRetryCount(0);
+    setManualRetryCount(0);
     setSlowLevel(0);
     setErroredSrc(null);
-  }, [src]);
+    setNearViewport(!nearViewportMargin || Boolean(src && isImageMarkedLoaded(src)));
+    if (src && isImageMarkedLoaded(src)) {
+      setLoadedSrc(src);
+      setSettledSrc(src);
+    }
+  }, [src, nearViewportMargin]);
 
-  const activeSrc = src ? appendRetryParam(src, retryCount) : undefined;
+  // Observe outer sized container so offscreen blocks mount cleanly before reaching viewport
+  useEffect(() => {
+    if (!nearViewportMargin || nearViewport) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: nearViewportMargin }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [nearViewportMargin, nearViewport]);
+
+  const activeSrc = src ? appendRetryParam(src, manualRetryCount) : undefined;
   const blurSrc = useBlurPlaceholder(src);
-  const isLoaded = Boolean(activeSrc && loadedSrc === activeSrc);
+  const shouldRenderImg = Boolean(activeSrc && nearViewport);
+  const isLoaded = Boolean(
+    activeSrc && (loadedSrc === activeSrc || isImageMarkedLoaded(activeSrc))
+  );
   const isSettled = Boolean(activeSrc && settledSrc === activeSrc);
   const isErrored = Boolean(activeSrc && erroredSrc === activeSrc);
 
+  // Subscribe to global loaded registry so Lightbox / preloader completion reveals card immediately
+  useEffect(() => {
+    if (!activeSrc) return;
+    if (isImageMarkedLoaded(activeSrc)) {
+      setLoadedSrc(activeSrc);
+      setSettledSrc(activeSrc);
+      setErroredSrc(null);
+      setSlowLevel(0);
+      setNearViewport(true);
+      return;
+    }
+    return subscribeImageLoaded(activeSrc, () => {
+      setLoadedSrc(activeSrc);
+      setSettledSrc(activeSrc);
+      setErroredSrc(null);
+      setSlowLevel(0);
+      setNearViewport(true);
+    });
+  }, [activeSrc]);
+
   // Wait for the 300ms HD fade-in before unmounting the blur+shimmer backdrop
   useEffect(() => {
-    if (!activeSrc || !isLoaded) return;
+    if (!activeSrc || !isLoaded || isSettled) return;
     const timer = window.setTimeout(() => setSettledSrc(activeSrc), 340);
     return () => window.clearTimeout(timer);
-  }, [activeSrc, isLoaded]);
+  }, [activeSrc, isLoaded, isSettled]);
 
-  // Show subtle reassuring status only when an image actually takes noticeably long (>4.5s / >14s)
+  // Show subtle reassuring status only when an actually-fetching image takes >4.5s / >14s
   useEffect(() => {
-    if (!activeSrc || isLoaded || isErrored || !showSlowHint) {
+    if (!shouldRenderImg || !activeSrc || isLoaded || isErrored || !showSlowHint) {
       setSlowLevel(0);
       return;
     }
@@ -118,12 +194,28 @@ export function SmartImage({
       window.clearTimeout(tSlow);
       window.clearTimeout(tStalled);
     };
-  }, [activeSrc, isLoaded, isErrored, showSlowHint]);
+  }, [shouldRenderImg, activeSrc, isLoaded, isErrored, showSlowHint]);
+
+  // Fallback poll: detect if browser completed a cached/shared image without triggering onLoad
+  useEffect(() => {
+    if (!shouldRenderImg || !activeSrc || isLoaded || isErrored) return;
+    const interval = window.setInterval(() => {
+      const node = imgRef.current;
+      if (node && node.complete && node.naturalWidth > 0) {
+        markImageLoaded(activeSrc);
+        setLoadedSrc(activeSrc);
+        setSettledSrc(activeSrc);
+        setSlowLevel(0);
+      }
+    }, 350);
+    return () => window.clearInterval(interval);
+  }, [shouldRenderImg, activeSrc, isLoaded, isErrored]);
 
   const checkImmediateComplete = useCallback(
     (node: HTMLImageElement | null) => {
       if (!node || !activeSrc) return;
       if (node.complete && node.naturalWidth > 0) {
+        markImageLoaded(activeSrc);
         setLoadedSrc(activeSrc);
         setSettledSrc(activeSrc);
       }
@@ -133,7 +225,7 @@ export function SmartImage({
 
   useLayoutEffect(() => {
     checkImmediateComplete(imgRef.current);
-  }, [checkImmediateComplete]);
+  }, [checkImmediateComplete, shouldRenderImg, autoRetryCount, manualRetryCount]);
 
   const setRef = useCallback(
     (node: HTMLImageElement | null) => {
@@ -149,16 +241,20 @@ export function SmartImage({
     setErroredSrc(null);
     setSettledSrc(null);
     setSlowLevel(0);
-    setRetryCount((c) => c + 1);
+    setNearViewport(true);
+    setManualRetryCount((c) => c + 1);
   };
 
   const showPlaceholderBackdrop = Boolean(activeSrc && !isSettled && !isErrored);
   const isFullHeight = wrapperClassName.includes('h-full');
   const isDark = tone === 'dark';
   const blurFitClass = className.includes('object-contain') ? 'object-contain' : 'object-cover';
+  const { loading: callerLoading, decoding: callerDecoding, ...imgRest } = rest;
+  const effectiveLoading = nearViewportMargin ? 'eager' : callerLoading;
 
   return (
     <div
+      ref={containerRef}
       className={`relative overflow-hidden ${wrapperClassName} ${
         (activeSrc && !isLoaded && !isErrored) || isErrored ? placeholderClassName : ''
       }`}
@@ -257,34 +353,45 @@ export function SmartImage({
         }`}
         style={{ opacity: isLoaded ? 1 : 0 }}
       >
-        <img
-          key={retryCount}
-          ref={setRef}
-          src={activeSrc}
-          alt={alt}
-          decoding={rest.decoding ?? 'async'}
-          onLoad={(e) => {
-            if (activeSrc) setLoadedSrc(activeSrc);
-            setSlowLevel(0);
-            onLoad?.(e);
-          }}
-          onError={(e) => {
-            // Auto-retry once on transient cross-border TLS/HTTP drop before surfacing retry card
-            if (src && retryCount === 0 && autoRetriedRef.current !== src) {
-              autoRetriedRef.current = src;
-              window.setTimeout(() => {
-                setRetryCount(1);
-              }, 1100);
-              return;
-            }
-            if (activeSrc) setErroredSrc(activeSrc);
-            setSlowLevel(0);
-            onError?.(e);
-          }}
-          style={style}
-          className={className}
-          {...rest}
-        />
+        {shouldRenderImg && (
+          <img
+            key={`${autoRetryCount}-${manualRetryCount}`}
+            ref={setRef}
+            src={activeSrc}
+            alt={alt}
+            loading={effectiveLoading}
+            decoding={callerDecoding ?? 'auto'}
+            onLoad={(e) => {
+              if (activeSrc) {
+                markImageLoaded(activeSrc);
+                setLoadedSrc(activeSrc);
+              }
+              setSlowLevel(0);
+              onLoad?.(e);
+            }}
+            onError={(e) => {
+              // Auto-retry once using the SAME clean URL (keeps cache & Lightbox in sync)
+              if (
+                src &&
+                autoRetryCount === 0 &&
+                manualRetryCount === 0 &&
+                autoRetriedRef.current !== src
+              ) {
+                autoRetriedRef.current = src;
+                autoRetryTimerRef.current = window.setTimeout(() => {
+                  setAutoRetryCount(1);
+                }, 800);
+                return;
+              }
+              if (activeSrc) setErroredSrc(activeSrc);
+              setSlowLevel(0);
+              onError?.(e);
+            }}
+            style={style}
+            className={className}
+            {...imgRest}
+          />
+        )}
       </span>
     </div>
   );

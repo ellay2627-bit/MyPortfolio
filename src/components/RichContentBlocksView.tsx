@@ -5,7 +5,8 @@ import { parseVideoSource } from '../utils/media';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
 import { EditorialReveal } from './EditorialReveal';
 import { SkeletonShimmer, SmartImage } from './SmartImage';
-import { getBlurPlaceholder } from '../utils/lqip';
+import { useBlurPlaceholder } from '../utils/lqip';
+import { markImageLoaded } from '../utils/imagePreloader';
 import {
   DevicePreviewBlockView,
   FlipbookBlockView,
@@ -118,6 +119,8 @@ export function InteractiveBeforeAfterSlider({
   const [afterFailed, setAfterFailed] = useState(false);
   const [beforeFailed, setBeforeFailed] = useState(false);
 
+  const afterBlurSrc = useBlurPlaceholder(afterSrc);
+  const beforeBlurSrc = useBlurPlaceholder(beforeSrc);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const afterImgRef = useRef<HTMLImageElement | null>(null);
@@ -311,16 +314,16 @@ export function InteractiveBeforeAfterSlider({
           <>
             {!afterNatural && (
               <>
-                {getBlurPlaceholder(afterSrc) && (
+                {afterBlurSrc && (
                   <img
-                    src={getBlurPlaceholder(afterSrc)}
+                    src={afterBlurSrc}
                     alt=""
                     aria-hidden="true"
                     className={`${imgFitClass} absolute inset-0 z-0 blur-[16px] scale-[1.06]`}
                   />
                 )}
                 <SkeletonShimmer
-                  overlay={Boolean(getBlurPlaceholder(afterSrc))}
+                  overlay={Boolean(afterBlurSrc)}
                   className="absolute inset-0 z-[1] pointer-events-none"
                 />
               </>
@@ -332,6 +335,7 @@ export function InteractiveBeforeAfterSlider({
               referrerPolicy="no-referrer"
               draggable={false}
               onLoad={(e) => {
+                markImageLoaded(afterSrc);
                 const { naturalWidth, naturalHeight } = e.currentTarget;
                 if (naturalWidth > 0 && naturalHeight > 0) {
                   setAfterNatural({ w: naturalWidth, h: naturalHeight });
@@ -361,16 +365,16 @@ export function InteractiveBeforeAfterSlider({
           <>
             {!beforeNatural && (
               <>
-                {getBlurPlaceholder(beforeSrc) && (
+                {beforeBlurSrc && (
                   <img
-                    src={getBlurPlaceholder(beforeSrc)}
+                    src={beforeBlurSrc}
                     alt=""
                     aria-hidden="true"
                     className={`${imgFitClass} absolute inset-0 z-0 blur-[16px] scale-[1.06]`}
                   />
                 )}
                 <SkeletonShimmer
-                  overlay={Boolean(getBlurPlaceholder(beforeSrc))}
+                  overlay={Boolean(beforeBlurSrc)}
                   className="absolute inset-0 z-[1] pointer-events-none"
                 />
               </>
@@ -382,6 +386,7 @@ export function InteractiveBeforeAfterSlider({
               referrerPolicy="no-referrer"
               draggable={false}
               onLoad={(e) => {
+                markImageLoaded(beforeSrc);
                 const { naturalWidth, naturalHeight } = e.currentTarget;
                 if (naturalWidth > 0 && naturalHeight > 0) {
                   setBeforeNatural({ w: naturalWidth, h: naturalHeight });
@@ -564,7 +569,8 @@ export function RichContentBlocksView({
                       src={imgSrc}
                       alt={block.caption || '作品图文展示'}
                       referrerPolicy="no-referrer"
-                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      loading={idx < 4 ? 'eager' : undefined}
+                      nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
                       wrapperClassName="w-full"
                       placeholderClassName="min-h-[220px] sm:min-h-[300px]"
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.015]"
@@ -611,7 +617,8 @@ export function RichContentBlocksView({
                         src={left}
                         alt={block.leftCaption || '左侧配图'}
                         referrerPolicy="no-referrer"
-                        loading={idx < 2 ? 'eager' : 'lazy'}
+                        loading={idx < 4 ? 'eager' : undefined}
+                        nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
                         wrapperClassName="w-full h-full"
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
@@ -645,7 +652,8 @@ export function RichContentBlocksView({
                         src={right}
                         alt={block.rightCaption || '右侧配图'}
                         referrerPolicy="no-referrer"
-                        loading={idx < 2 ? 'eager' : 'lazy'}
+                        loading={idx < 4 ? 'eager' : undefined}
+                        nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
                         wrapperClassName="w-full h-full"
                         className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
@@ -710,7 +718,8 @@ export function RichContentBlocksView({
                       src={imgSrc}
                       alt={block.title || '图文混排图片'}
                       referrerPolicy="no-referrer"
-                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      loading={idx < 4 ? 'eager' : undefined}
+                      nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
                       wrapperClassName="w-full h-full"
                       className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                     />

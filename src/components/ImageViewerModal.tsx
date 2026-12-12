@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Download, Minimize2, ZoomIn, ZoomOut, X } from 'lucide-react';
 import { SkeletonShimmer } from './SmartImage';
-import { getBlurPlaceholder } from '../utils/lqip';
+import { useBlurPlaceholder } from '../utils/lqip';
+import { markImageLoaded } from '../utils/imagePreloader';
 
 interface ImageViewerModalProps {
   src: string | null;
@@ -36,8 +37,9 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
     return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [src, onClose]);
 
+  const blurSrc = useBlurPlaceholder(src);
+
   if (!src || typeof document === 'undefined') return null;
-  const blurSrc = getBlurPlaceholder(src);
 
   const handleDownload = async () => {
     try {
@@ -166,13 +168,17 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
           <motion.img
             ref={(node) => {
               if (node && src && node.complete && node.naturalWidth > 0 && loadedSrc !== src) {
+                markImageLoaded(src);
                 setLoadedSrc(src);
               }
             }}
             src={src}
             alt={alt || '大图查看'}
             referrerPolicy="no-referrer"
-            onLoad={() => setLoadedSrc(src)}
+            onLoad={() => {
+              markImageLoaded(src);
+              setLoadedSrc(src);
+            }}
             onError={() => setLoadedSrc(src)}
             style={{
               scale,
