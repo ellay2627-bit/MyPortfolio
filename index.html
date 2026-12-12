@@ -25,7 +25,63 @@
     />
   </head>
   <body class="bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111]/12 selection:text-[#111111]">
-    <div id="root"></div>
+    <div id="root">
+      <div
+        id="ellay-boot-splash"
+        style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;background:#111111;color:#FAFAFA;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;user-select:none;"
+      >
+        <style>
+          @keyframes ellayBootSweep{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}
+          #ellay-boot-bar{width:46%;height:100%;background:#ffffff;opacity:.82;animation:ellayBootSweep 1.35s ease-in-out infinite}
+        </style>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+          <span>Ellay</span>
+          <span>PORTFOLIO ARCHIVE · 2026</span>
+        </div>
+        <div style="max-width:560px;">
+          <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:rgba(255,255,255,.78);">
+            Clarity before ornament.
+          </p>
+          <p style="margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.55);">
+            先把业务讲清楚，再把界面做轻。
+          </p>
+          <div id="ellay-boot-retry" style="display:none;margin-top:20px;">
+            <button
+              type="button"
+              onclick="window.location.reload()"
+              style="padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#FAFAFA;font-size:12px;cursor:pointer;"
+            >
+              当前网络加载较慢 · 点击刷新页面
+            </button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;">
+            <span style="font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.5);text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+              Loading Experience
+            </span>
+          </div>
+          <div style="height:1px;width:100%;background:rgba(255,255,255,.16);overflow:hidden;">
+            <div id="ellay-boot-bar"></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function(){
+          var el = document.getElementById('ellay-boot-splash');
+          if (el && window.location.pathname.indexOf('/adminellay') === 0) {
+            el.style.display = 'none';
+            return;
+          }
+          window.setTimeout(function () {
+            var retry = document.getElementById('ellay-boot-retry');
+            if (retry && document.getElementById('ellay-boot-splash')) {
+              retry.style.display = 'block';
+            }
+          }, 15000);
+        })();
+      </script>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

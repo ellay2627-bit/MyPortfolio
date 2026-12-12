@@ -21,7 +21,8 @@ export function Preloader({ onRevealStart }: PreloaderProps = {}) {
       return;
     }
 
-    const duration = 950;
+    const elapsedSinceNav = typeof performance !== 'undefined' ? performance.now() : 0;
+    const duration = elapsedSinceNav > 1400 ? 480 : 900;
     const start = performance.now();
     let rafId = 0;
 
@@ -36,7 +37,7 @@ export function Preloader({ onRevealStart }: PreloaderProps = {}) {
         setTimeout(() => {
           setDone(true);
           window.setTimeout(() => onRevealStartRef.current?.(), 160);
-        }, 120);
+        }, 100);
       }
     };
 

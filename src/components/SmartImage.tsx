@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { getBlurPlaceholder } from '../utils/lqip';
+import { useBlurPlaceholder } from '../utils/lqip';
 
 interface SkeletonShimmerProps {
   tone?: 'light' | 'dark';
@@ -91,7 +91,7 @@ export function SmartImage({
   }, [src]);
 
   const activeSrc = src ? appendRetryParam(src, retryCount) : undefined;
-  const blurSrc = getBlurPlaceholder(src);
+  const blurSrc = useBlurPlaceholder(src);
   const isLoaded = Boolean(activeSrc && loadedSrc === activeSrc);
   const isSettled = Boolean(activeSrc && settledSrc === activeSrc);
   const isErrored = Boolean(activeSrc && erroredSrc === activeSrc);

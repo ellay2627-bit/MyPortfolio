@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Lenis from 'lenis';
 import { Preloader } from './components/Preloader';
@@ -9,17 +9,34 @@ import { ChapterNavDots, ParallaxStackProvider } from './components/ParallaxChap
 import { ScrollProgressRail } from './components/ScrollProgressRail';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { AboutDrawerModal } from './components/AboutDrawerModal';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { DiagonalInterlude } from './components/DiagonalInterlude';
 import { HonorsNotesSection } from './components/HonorsNotesSection';
 import { ContactSection } from './components/ContactSection';
-import { CaseStudyPage } from './components/CaseStudyPage';
-import { AiWithMePage } from './components/AiWithMePage';
-import { ArchivePage } from './components/ArchivePage';
-import { AdminPage } from './components/admin/AdminPage';
 import { ADMIN_CONFIG } from './config/adminConfig';
 import { ArchiveCategory } from './types/cms';
+
+const loadCaseStudyPage = () => import('./components/CaseStudyPage');
+const loadArchivePage = () => import('./components/ArchivePage');
+const loadAiWithMePage = () => import('./components/AiWithMePage');
+const loadAboutDrawerModal = () => import('./components/AboutDrawerModal');
+const loadAdminPage = () => import('./components/admin/AdminPage');
+
+const CaseStudyPage = lazy(() =>
+  loadCaseStudyPage().then((m) => ({ default: m.CaseStudyPage }))
+);
+const ArchivePage = lazy(() =>
+  loadArchivePage().then((m) => ({ default: m.ArchivePage }))
+);
+const AiWithMePage = lazy(() =>
+  loadAiWithMePage().then((m) => ({ default: m.AiWithMePage }))
+);
+const AboutDrawerModal = lazy(() =>
+  loadAboutDrawerModal().then((m) => ({ default: m.AboutDrawerModal }))
+);
+const AdminPage = lazy(() =>
+  loadAdminPage().then((m) => ({ default: m.AdminPage }))
+);
 import {
   findWorkByParam,
   getActiveSiteContent,
@@ -258,6 +275,7 @@ export default function App() {
 
   const handleSelectCase = useCallback(
     (codeOrSlug: string, explicitSource?: CaseSource) => {
+      void loadCaseStudyPage();
       const source: CaseSource =
         explicitSource ??
         (route.type === 'archive'
@@ -281,11 +299,13 @@ export default function App() {
   );
 
   const handleOpenArchive = useCallback(() => {
+    void loadArchivePage();
     archiveScrollY.current = 0;
     navigateWithShutter({ type: 'archive' }, '/archive', 'MY WORKS');
   }, [navigateWithShutter]);
 
   const handleOpenAiStory = useCallback(() => {
+    void loadAiWithMePage();
     aiStoryScrollY.current = 0;
     navigateWithShutter({ type: 'ai-story' }, '/ai-with-me', 'AI & ME · PHILOSOPHY');
   }, [navigateWithShutter]);
@@ -322,7 +342,17 @@ export default function App() {
   }, [navigateWithShutter, route]);
 
   if (route.type === 'admin') {
-    return <AdminPage onExitToSite={handleExitAdminToSite} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#FAFAFA] text-[#595959] flex items-center justify-center font-mono text-xs">
+            正在载入内容管理台…
+          </div>
+        }
+      >
+        <AdminPage onExitToSite={handleExitAdminToSite} />
+      </Suspense>
+    );
   }
 
   const publishedWorks = getPublishedWorks(content);
@@ -347,56 +377,58 @@ export default function App() {
         }
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       >
-        {route.type === 'case' && activeCase && (
-          <CaseStudyPage
-            key={`case-${activeCase.id}`}
-            work={activeCase}
-            workList={
-              route.source === 'archive'
-                ? publishedWorks
-                : route.source === 'ai-story'
-                ? aiFeaturedWorks.length > 0
-                  ? aiFeaturedWorks
-                  : publishedWorks
-                : selectedWorks
-            }
-            backLabel={
-              route.source === 'archive'
-                ? '返回我的作品'
-                : route.source === 'ai-story'
-                ? '返回 AI 与我'
-                : '返回首页'
-            }
-            onBack={handleBackFromCase}
-            onSelectCase={(code) => handleSelectCase(code, route.source)}
-          />
-        )}
+        <Suspense fallback={<div className="min-h-screen bg-[#FAFAFA]" />}>
+          {route.type === 'case' && activeCase && (
+            <CaseStudyPage
+              key={`case-${activeCase.id}`}
+              work={activeCase}
+              workList={
+                route.source === 'archive'
+                  ? publishedWorks
+                  : route.source === 'ai-story'
+                  ? aiFeaturedWorks.length > 0
+                    ? aiFeaturedWorks
+                    : publishedWorks
+                  : selectedWorks
+              }
+              backLabel={
+                route.source === 'archive'
+                  ? '返回我的作品'
+                  : route.source === 'ai-story'
+                  ? '返回 AI 与我'
+                  : '返回首页'
+              }
+              onBack={handleBackFromCase}
+              onSelectCase={(code) => handleSelectCase(code, route.source)}
+            />
+          )}
 
-        {route.type === 'archive' && (
-          <ArchivePage
-            key="archive-view"
-            onBack={handleBackHome}
-            onSelectCase={(code) => handleSelectCase(code, 'archive')}
-            initialScrollY={archiveScrollY.current}
-            onSaveScrollY={(y) => {
-              archiveScrollY.current = y;
-            }}
-            filter={archiveFilter}
-            onFilterChange={setArchiveFilter}
-          />
-        )}
+          {route.type === 'archive' && (
+            <ArchivePage
+              key="archive-view"
+              onBack={handleBackHome}
+              onSelectCase={(code) => handleSelectCase(code, 'archive')}
+              initialScrollY={archiveScrollY.current}
+              onSaveScrollY={(y) => {
+                archiveScrollY.current = y;
+              }}
+              filter={archiveFilter}
+              onFilterChange={setArchiveFilter}
+            />
+          )}
 
-        {route.type === 'ai-story' && (
-          <AiWithMePage
-            key="ai-story-view"
-            onBack={handleBackHome}
-            onSelectCase={(code) => handleSelectCase(code, 'ai-story')}
-            initialScrollY={aiStoryScrollY.current}
-            onSaveScrollY={(y) => {
-              aiStoryScrollY.current = y;
-            }}
-          />
-        )}
+          {route.type === 'ai-story' && (
+            <AiWithMePage
+              key="ai-story-view"
+              onBack={handleBackHome}
+              onSelectCase={(code) => handleSelectCase(code, 'ai-story')}
+              initialScrollY={aiStoryScrollY.current}
+              onSaveScrollY={(y) => {
+                aiStoryScrollY.current = y;
+              }}
+            />
+          )}
+        </Suspense>
 
         <motion.div
           key="home-view"
@@ -418,7 +450,12 @@ export default function App() {
                 readyToEnter={heroReady || Boolean(prefersReduced)}
                 onSelectCase={(code) => handleSelectCase(code, 'home')}
               />
-              <AboutSection onOpenExperienceDrawer={() => setAboutDrawerOpen(true)} />
+              <AboutSection
+                onOpenExperienceDrawer={() => {
+                  void loadAboutDrawerModal();
+                  setAboutDrawerOpen(true);
+                }}
+              />
               <SelectedWorkSection
                 onSelectCase={(code) => handleSelectCase(code, 'home')}
                 onOpenArchive={handleOpenArchive}
@@ -431,10 +468,14 @@ export default function App() {
         </motion.div>
       </motion.div>
 
-      <AboutDrawerModal
-        open={aboutDrawerOpen}
-        onClose={() => setAboutDrawerOpen(false)}
-      />
+      {aboutDrawerOpen && (
+        <Suspense fallback={null}>
+          <AboutDrawerModal
+            open={aboutDrawerOpen}
+            onClose={() => setAboutDrawerOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
