@@ -191,8 +191,8 @@ export function CaseStudyPage({
           : { opacity: 0, clipPath: 'polygon(0 0%, 100% 6%, 100% 100%, 0% 100%)', y: 16 }
       }
       transition={{
-        duration: prefersReduced ? 0.25 : 0.72,
-        delay: prefersReduced ? 0 : 0.14,
+        duration: prefersReduced ? 0.2 : 0.44,
+        delay: 0,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="min-h-screen bg-[#FAFAFA] text-[#111111]"

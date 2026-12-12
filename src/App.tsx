@@ -105,6 +105,36 @@ export default function App() {
     return startPortfolioBackgroundPreload(content);
   }, [heroReady, isAdminRoute, content]);
 
+  // Silently warm visitor subpage JS chunks (excluding 310KB AdminPage) right after Hero is visible
+  // so clicking into any Case Study renders titles and copy instantaneously without waiting for JS.
+  useEffect(() => {
+    if (!heroReady || isAdminRoute) return;
+    const prefetchSubpages = () => {
+      void loadCaseStudyPage();
+      void loadAboutDrawerModal();
+      void loadArchivePage();
+      void loadAiWithMePage();
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (fn: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId = 0;
+    const timer = window.setTimeout(() => {
+      if (typeof w.requestIdleCallback === 'function') {
+        idleId = w.requestIdleCallback(prefetchSubpages, { timeout: 1500 });
+      } else {
+        prefetchSubpages();
+      }
+    }, 600);
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId && typeof w.cancelIdleCallback === 'function') {
+        w.cancelIdleCallback(idleId);
+      }
+    };
+  }, [heroReady, isAdminRoute]);
+
   useEffect(() => {
     if (route.type === 'admin') {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -377,7 +407,13 @@ export default function App() {
         }
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       >
-        <Suspense fallback={<div className="min-h-screen bg-[#FAFAFA]" />}>
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center font-mono text-xs text-[#737373]">
+              正在打开页面…
+            </div>
+          }
+        >
           {route.type === 'case' && activeCase && (
             <CaseStudyPage
               key={`case-${activeCase.id}`}
