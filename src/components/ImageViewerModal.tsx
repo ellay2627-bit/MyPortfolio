@@ -42,19 +42,27 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
   if (!src || typeof document === 'undefined') return null;
 
   const handleDownload = async () => {
+    const extMatch = src.split('?')[0].match(/\.(webp|png|jpe?g|gif|svg)$/i);
+    const ext = extMatch ? extMatch[1].toLowerCase() : 'webp';
     try {
       const res = await fetch(src);
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = alt ? `${alt.slice(0, 30)}.jpg` : 'ellay-portfolio-image.jpg';
+      a.download = alt ? `${alt.slice(0, 30)}.${ext}` : `ellay-portfolio-image.${ext}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch {
-      window.open(src, '_blank');
+      const a = document.createElement('a');
+      a.href = src;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
   };
 
@@ -68,8 +76,6 @@ export function ImageViewerModal({ src, alt, onClose }: ImageViewerModalProps) {
         data-cursor-prominent="true"
         data-fullscreen-overlay="true"
         data-image-viewer="true"
-        data-lenis-prevent=""
-        data-lenis-prevent-wheel=""
         className="fixed inset-0 z-[220] bg-black/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 select-none"
         onClick={onClose}
       >

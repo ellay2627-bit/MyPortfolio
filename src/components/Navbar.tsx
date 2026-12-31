@@ -15,9 +15,47 @@ const NAV_LINKS = [
   { href: '#honors', label: '荣誉' },
 ];
 
+/**
+ * Staggered Character Flip-Up Hover (inspired by davidecarusio.it)
+ * Each character sits in an overflow-hidden slot and flips smoothly upward on hover.
+ */
+export function FlipHoverText({ text }: { text: string }) {
+  const prefersReduced = useReducedMotion();
+  const chars = Array.from(text);
+
+  if (prefersReduced) {
+    return <span>{text}</span>;
+  }
+
+  return (
+    <span className="inline-flex items-center">
+      {chars.map((ch, idx) => (
+        <span
+          key={`${text}-${idx}`}
+          className="relative inline-block overflow-hidden h-[1.25em] leading-[1.25em]"
+        >
+          <span
+            style={{ transitionDelay: `${idx * 22}ms` }}
+            className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+          >
+            {ch === ' ' ? '\u00A0' : ch}
+          </span>
+          <span
+            aria-hidden="true"
+            style={{ transitionDelay: `${idx * 22}ms` }}
+            className="block absolute left-0 top-full w-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+          >
+            {ch === ' ' ? '\u00A0' : ch}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [stageTheme, setStageTheme] = useState<'light' | 'dark' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReduced = useReducedMotion();
 
@@ -27,24 +65,49 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
   const smoothLogoY = useSpring(logoY, { stiffness: 320, damping: 24 });
 
   useEffect(() => {
+    const onStageTheme = (e: Event) => {
+      const detail = (e as CustomEvent<'light' | 'dark' | null>).detail;
+      setStageTheme(detail);
+    };
+    window.addEventListener('portfolio:stage-theme', onStageTheme);
+    return () => window.removeEventListener('portfolio:stage-theme', onStageTheme);
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-      if (window.scrollY < 200) {
+      if (window.scrollY < 160) {
         setActiveSection('');
         return;
       }
-      const offsets = NAV_LINKS.map((link) => {
+      const probeY = Math.min(280, Math.max(140, Math.round(window.innerHeight * 0.28)));
+      let current = '';
+      for (const link of NAV_LINKS) {
         const el = document.querySelector(link.href);
-        if (!el) return { id: link.href, dist: Infinity };
-        return { id: link.href, dist: Math.abs(el.getBoundingClientRect().top - 140) };
-      });
-      const nearest = offsets.reduce((a, b) => (b.dist < a.dist ? b : a));
-      setActiveSection(nearest.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probeY) {
+          current = link.href;
+        }
+      }
+      const contactEl = document.querySelector('#contact');
+      if (contactEl && contactEl.getBoundingClientRect().top <= probeY) {
+        current = '';
+      }
+      setActiveSection(current);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
+
+  const isOverDark =
+    stageTheme !== null
+      ? stageTheme === 'dark'
+      : activeSection === '#about' || activeSection === '#philosophy';
 
   const handleLinkClick = (href: string) => {
     setMobileOpen(false);
@@ -57,83 +120,83 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
-        scrolled
-          ? 'bg-[#FAFAFA]/88 backdrop-blur-md border-b border-[#E5E5E5]'
-          : 'bg-[#FAFAFA]/65 backdrop-blur-sm border-b border-transparent'
+      data-cursor-theme={isOverDark ? 'dark' : 'light'}
+      className={`fixed top-0 left-0 right-0 z-40 pointer-events-none ${
+        mobileOpen ? 'bg-[#111111] text-white' : 'bg-transparent text-white mix-blend-difference'
       }`}
     >
-      <div className="max-w-[1460px] mx-auto px-5 sm:px-10 xl:px-20 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-Element Magnetic Wordmark */}
-        <motion.a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick('#top');
-          }}
-          onMouseMove={(e) => {
-            if (prefersReduced) return;
-            const rect = e.currentTarget.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.25;
-            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.25;
-            logoX.set(dx);
-            logoY.set(dy);
-          }}
-          onMouseLeave={() => {
-            logoX.set(0);
-            logoY.set(0);
-          }}
-          style={prefersReduced ? undefined : { x: smoothLogoX, y: smoothLogoY }}
-          className="text-base sm:text-lg font-semibold tracking-tight text-[#111111] whitespace-nowrap shrink-0 hover:text-[#595959] transition-colors"
-        >
-          Ellay
-        </motion.a>
+      <div className="w-full max-w-[2560px] mx-auto px-5 sm:px-10 lg:px-16 xl:px-[88px] h-16 flex items-center justify-between gap-8">
+        {/* Left Group: Wordmark + Navigation Links Together */}
+        <div className="flex items-center gap-8 lg:gap-12">
+          <motion.a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLinkClick('#top');
+            }}
+            onMouseMove={(e) => {
+              if (prefersReduced) return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+              const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+              logoX.set(dx);
+              logoY.set(dy);
+            }}
+            onMouseLeave={() => {
+              logoX.set(0);
+              logoY.set(0);
+            }}
+            style={prefersReduced ? undefined : { x: smoothLogoX, y: smoothLogoY }}
+            className="group pointer-events-auto text-base sm:text-lg font-semibold tracking-tight whitespace-nowrap shrink-0 text-white"
+          >
+            <FlipHoverText text="Ellay" />
+          </motion.a>
 
-        {/* Zone 2: Center Anchor Menu (Without Contact) */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#595959]">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.href);
-                }}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                  isActive ? 'text-[#111111]' : 'hover:text-[#111111]'
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="top-nav-underline"
-                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#111111]"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+          <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium pointer-events-auto">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.href);
+                  }}
+                  className={`group relative py-1 whitespace-nowrap shrink-0 transition-opacity duration-200 ${
+                    isActive ? 'text-white opacity-100' : 'text-white/80 hover:text-white hover:opacity-100'
+                  }`}
+                >
+                  <FlipHoverText text={link.label} />
+                  {isActive && (
+                    <motion.span
+                      layoutId="top-nav-underline"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-white"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
 
-        {/* Zone 3: Right Actions ("我的作品" Opens Works List, "联系" Scrolls to Contact) */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Right Actions (Inverted Per-Pixel via Header mix-blend-difference) */}
+        <div className="flex items-center gap-2.5 shrink-0 pointer-events-auto">
           <button
             type="button"
             onClick={onOpenArchive}
-            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium text-[#111111] bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] hover:border-[#111111] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+            className="group hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium rounded-full border border-white/55 hover:border-white text-white bg-transparent transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            我的作品
+            <FlipHoverText text="我的作品" />
           </button>
 
           <button
             type="button"
             onClick={() => handleLinkClick('#contact')}
-            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium text-white bg-[#111111] hover:bg-[#333333] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+            className="group hidden md:inline-flex items-center justify-center px-5 py-2 text-xs font-medium rounded-full bg-white text-[#111111] hover:bg-white/90 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            联系
+            <FlipHoverText text="联系" />
           </button>
 
           <button
@@ -141,7 +204,7 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
             onClick={() => setMobileOpen((p) => !p)}
             aria-label={mobileOpen ? '关闭菜单' : '打开菜单'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#111111] hover:bg-[#F2F2F2] transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-white hover:opacity-75 transition-opacity"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -156,7 +219,7 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-b border-[#E5E5E5] bg-[#FAFAFA] px-5 pb-5 pt-2"
+            className="md:hidden pointer-events-auto border-t border-white/10 bg-[#111111] text-white px-5 pb-5 pt-2"
           >
             <nav className="flex flex-col">
               {NAV_LINKS.map((link) => (
@@ -167,7 +230,7 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
                     e.preventDefault();
                     handleLinkClick(link.href);
                   }}
-                  className="py-3 text-base font-medium text-[#111111] border-b border-[#E5E5E5]/70 last:border-none"
+                  className="py-3 text-base font-medium border-b border-white/10 last:border-none text-white"
                 >
                   {link.label}
                 </a>
@@ -179,14 +242,14 @@ export function Navbar({ onOpenArchive, onNavigateHomeSection }: NavbarProps) {
                     setMobileOpen(false);
                     onOpenArchive();
                   }}
-                  className="w-full py-3 px-4 text-sm font-medium text-[#111111] bg-white border border-[#D4D4D4] hover:border-[#111111] rounded-full transition-colors"
+                  className="w-full py-3 px-4 text-sm font-medium rounded-full border border-white/30 hover:border-white text-white transition-colors"
                 >
                   我的作品
                 </button>
                 <button
                   type="button"
                   onClick={() => handleLinkClick('#contact')}
-                  className="w-full py-3 px-4 text-sm font-medium text-white bg-[#111111] hover:bg-[#333333] rounded-full transition-colors"
+                  className="w-full py-3 px-4 text-sm font-medium rounded-full bg-white text-[#111111] hover:bg-[#E5E5E5] transition-colors"
                 >
                   联系
                 </button>

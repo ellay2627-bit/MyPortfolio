@@ -18,6 +18,8 @@ export interface PendingUploadAsset {
   createdAt: number;
   /** True when the file was also written directly to workspace disk in Vite dev mode */
   savedToWorkspace?: boolean;
+  /** True only when explicitly batch-uploaded to the standalone Media Library */
+  preserveUnreferenced?: boolean;
 }
 
 const DB_NAME = 'ellay_cms_assets_db';
@@ -109,7 +111,8 @@ export async function getAllPendingAssets(): Promise<PendingUploadAsset[]> {
 export async function stageImageUpload(
   file: File,
   folder: 'works' | 'ai' | 'site' = 'works',
-  uploadDir = 'public/images'
+  uploadDir = 'public/images',
+  preserveUnreferenced = false
 ): Promise<PendingUploadAsset> {
   const optimizedFile = await optimizeStaticImageToWebp(file);
   const safeName = sanitizeUploadFilename(optimizedFile.name);
@@ -135,6 +138,7 @@ export async function stageImageUpload(
     previewDataUrl,
     createdAt: Date.now(),
     savedToWorkspace,
+    ...(preserveUnreferenced ? { preserveUnreferenced: true } : {}),
   };
 
   memoryFallback.set(asset.publicPath, asset);

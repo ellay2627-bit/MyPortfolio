@@ -112,6 +112,9 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
 
+  const [publishedBaseline, setPublishedBaseline] = useState<SiteContent>(() =>
+    cloneSiteContent(STATIC_SITE_CONTENT)
+  );
   const [draft, setDraft] = useState<SiteContent>(() => {
     return loadDraftContent() || cloneSiteContent(STATIC_SITE_CONTENT);
   });
@@ -157,8 +160,8 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
   const capabilityOptions = useMemo(() => getCapabilityOptions(draft), [draft]);
 
   const orphanedRepoPaths = useMemo(
-    () => findOrphanedStaticRepoPaths(STATIC_SITE_CONTENT, draft),
-    [draft]
+    () => findOrphanedStaticRepoPaths(publishedBaseline, draft),
+    [publishedBaseline, draft]
   );
 
   const showToast = (msg: string) => {
@@ -228,12 +231,11 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
     });
   };
 
+  const baselineJson = useMemo(() => JSON.stringify(publishedBaseline), [publishedBaseline]);
+
   const hasUnsavedChanges = useMemo(() => {
-    return (
-      JSON.stringify(draft) !== JSON.stringify(STATIC_SITE_CONTENT) ||
-      pendingAssetsList.length > 0
-    );
-  }, [draft, pendingAssetsList.length]);
+    return pendingAssetsList.length > 0 || JSON.stringify(draft) !== baselineJson;
+  }, [draft, baselineJson, pendingAssetsList.length]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -263,7 +265,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
     if (!ok) return;
     discardDraftContent();
     await clearAllPendingAssets();
-    const fresh = cloneSiteContent(STATIC_SITE_CONTENT);
+    const fresh = cloneSiteContent(publishedBaseline);
     setDraft(fresh);
     setPreviewEnabled(false);
     setEditingWorkId(null);
@@ -308,7 +310,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
       id: `w-${Date.now().toString(36)}`,
       code: nextCode,
       published: true,
-      title: `新作品案例 ${nextCode}`,
+      title: '新作品案例',
       summary: '一句话概括该项目解决的核心问题与可衡量的设计价值',
       category: defaultCat,
       categories: [defaultCat],
@@ -318,11 +320,11 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
       capabilities: capabilityOptions.slice(0, 2),
       coverSquare: '',
       coverBanner: '',
-      coverAlt: `新作品 ${nextCode}`,
+      coverAlt: '新作品',
       bilibiliUrl: '',
       bilibiliLabel: '在 Bilibili 观看项目演示',
       meta: {
-        project: `新作品案例 ${nextCode}`,
+        project: '新作品案例',
         industry: '数字产品 / AI',
         year: String(new Date().getFullYear()),
         role: '主设计师 / 全链路体验架构',
@@ -365,15 +367,17 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
       works: [newWork, ...prev.works],
     }));
     setEditingWorkId(newWork.id);
-    showToast(`已新建作品 #${nextCode}`);
+    showToast('已新建作品');
   };
 
-  const moveWork = (idx: number, dir: -1 | 1) => {
-    const target = idx + dir;
-    if (target < 0 || target >= draft.works.length) return;
+  const swapWorksById = (fromId: string, targetId: string) => {
+    if (!fromId || !targetId || fromId === targetId) return;
     updateDraft((prev) => {
+      const fromIdx = prev.works.findIndex((w) => w.id === fromId);
+      const targetIdx = prev.works.findIndex((w) => w.id === targetId);
+      if (fromIdx === -1 || targetIdx === -1) return prev;
       const next = [...prev.works];
-      [next[idx], next[target]] = [next[target], next[idx]];
+      [next[fromIdx], next[targetIdx]] = [next[targetIdx], next[fromIdx]];
       return { ...prev, works: next };
     });
   };
@@ -404,7 +408,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
       next.splice(curInsert, 0, moved);
       return { ...prev, works: next };
     });
-    showToast(`已将 #${movedWork.code} 调整至新位置`);
+    showToast(`已将「${movedWork.title}」调整至新位置`);
   };
 
   const handleToggleWorkCategory = (workId: string, cat: string) => {
@@ -430,26 +434,23 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
     }));
   };
 
-  const deleteWork = async (id: string, title: string, code: string) => {
+  const deleteWork = async (id: string, title: string) => {
     const ok = await confirm({
-      title: `确认永久删除作品 #${code}「${title}」？`,
+      title: `确认永久删除作品「${title}」？`,
       description:
-        '删除后该作品的所有案例正文、配置与首页引用（代表作品 / Hero 精选）将被移除；如需彻底删除仓库图片可随后在「静态图片库」中清理。',
+        '删除后该作品的所有案例正文、配置与首页引用（代表作品）将被移除；如需彻底删除仓库图片可随后在「静态图片库」中清理。',
       confirmLabel: '确认删除作品',
     });
     if (!ok) return;
     updateDraft((prev) => ({
       ...prev,
       works: prev.works.filter((w) => w.id !== id),
-      heroConfig: {
-        orbitalWorkIds: prev.heroConfig.orbitalWorkIds.filter((wid) => wid !== id),
-      },
       selectedWorkConfig: {
         workIds: prev.selectedWorkConfig.workIds.filter((wid) => wid !== id),
       },
     }));
     if (editingWorkId === id) setEditingWorkId(null);
-    showToast(`已删除作品 #${code}`);
+    showToast(`已删除作品「${title}」`);
   };
 
   const addCategoryToTaxonomy = (rawName: string) => {
@@ -605,31 +606,10 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
   };
 
   const toggleWorkInList = (
-    listKey: 'heroConfig' | 'selectedWorkConfig',
+    _listKey: 'selectedWorkConfig',
     workId: string
   ) => {
-    if (listKey === 'heroConfig') {
-      const ids = draft.heroConfig.orbitalWorkIds;
-      if (!ids.includes(workId) && ids.length >= 3) {
-        showToast('首屏 Hero 精选固定最多 3 席，请先移出 1 个作品后再添加');
-        return;
-      }
-    }
     updateDraft((prev) => {
-      if (listKey === 'heroConfig') {
-        const ids = prev.heroConfig.orbitalWorkIds;
-        if (!ids.includes(workId) && ids.length >= 3) {
-          return prev;
-        }
-        return {
-          ...prev,
-          heroConfig: {
-            orbitalWorkIds: ids.includes(workId)
-              ? ids.filter((x) => x !== workId)
-              : [...ids, workId].slice(0, 3),
-          },
-        };
-      }
       const ids = prev.selectedWorkConfig.workIds;
       return {
         ...prev,
@@ -643,21 +623,16 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
   };
 
   const moveConfigWorkId = (
-    listKey: 'heroConfig' | 'selectedWorkConfig',
+    _listKey: 'selectedWorkConfig',
     idx: number,
     dir: -1 | 1
   ) => {
     updateDraft((prev) => {
-      const list =
-        listKey === 'heroConfig'
-          ? [...prev.heroConfig.orbitalWorkIds]
-          : [...prev.selectedWorkConfig.workIds];
+      const list = [...prev.selectedWorkConfig.workIds];
       const target = idx + dir;
       if (target < 0 || target >= list.length) return prev;
       [list[idx], list[target]] = [list[target], list[idx]];
-      return listKey === 'heroConfig'
-        ? { ...prev, heroConfig: { orbitalWorkIds: list } }
-        : { ...prev, selectedWorkConfig: { workIds: list } };
+      return { ...prev, selectedWorkConfig: { workIds: list } };
     });
   };
 
@@ -685,16 +660,18 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
     setPublishSuccess(null);
     setPublishProgress('准备提交...');
 
+    const contentSnapshot = cloneSiteContent(draft);
     try {
       const result = await publishSiteToGitHub({
         config: ghSettings,
-        content: draft,
+        content: contentSnapshot,
         pendingAssets: pendingAssetsList,
         deleteRepoPaths: cleanOrphanedOnPublish ? orphanedRepoPaths : [],
         commitMessage,
         onProgress: setPublishProgress,
       });
       await clearAllPendingAssets();
+      setPublishedBaseline(contentSnapshot);
       setPublishSuccess(result);
       setCommitMessage('');
       showToast('推送成功！Vercel 正在自动更新部署');
@@ -940,12 +917,9 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
               categories={categories}
               capabilityOptions={capabilityOptions}
               isSelectedWork={draft.selectedWorkConfig.workIds.includes(editingWork.id)}
-              isHeroOrbital={draft.heroConfig.orbitalWorkIds.includes(editingWork.id)}
-              heroCount={draft.heroConfig.orbitalWorkIds.length}
               onToggleSelectedWork={() =>
                 toggleWorkInList('selectedWorkConfig', editingWork.id)
               }
-              onToggleHeroOrbital={() => toggleWorkInList('heroConfig', editingWork.id)}
               onAddCapability={addCapabilityToTaxonomy}
               onChange={(updated) =>
                 updateDraft((prev) => ({
@@ -954,6 +928,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                 }))
               }
               onClose={() => setEditingWorkId(null)}
+              uploadDir={ghSettings.uploadDir}
             />
           ) : (
             <div className="space-y-4">
@@ -965,7 +940,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                       type="text"
                       value={workSearch}
                       onChange={(e) => setWorkSearch(e.target.value)}
-                      placeholder="搜索作品标题、编号或分类..."
+                      placeholder="搜索作品标题或分类..."
                       className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-xs focus:outline-none focus:border-[#111111]"
                     />
                   </div>
@@ -1242,16 +1217,14 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                       if (!q) return true;
                       return (
                         work.title.toLowerCase().includes(q) ||
-                        work.code.toLowerCase().includes(q) ||
                         workCats.some((c) => c.toLowerCase().includes(q)) ||
                         work.roleTag.toLowerCase().includes(q)
                       );
                     });
 
-                  return filteredWorks.map(({ work, realIdx: idx }, visibleIdx) => {
+                  return filteredWorks.map(({ work }, visibleIdx) => {
                     const thumb = resolveAssetSrc(work.coverSquare || work.coverBanner, pendingMap);
                     const isFeatured = draft.selectedWorkConfig.workIds.includes(work.id);
-                    const isHero = draft.heroConfig.orbitalWorkIds.includes(work.id);
                     const workCats = getWorkCategoryList(work);
                     const rowCatOptions = Array.from(
                       new Set([...categories, ...workCats].filter(Boolean))
@@ -1358,25 +1331,27 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                             <div className="flex flex-col gap-0.5">
                               <button
                                 type="button"
-                                disabled={idx === 0}
+                                disabled={visibleIdx === 0}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  moveWork(idx, -1);
+                                  const prevItem = filteredWorks[visibleIdx - 1];
+                                  if (prevItem) swapWorksById(work.id, prevItem.work.id);
                                 }}
                                 className="p-0.5 rounded hover:bg-[#EFEFEF] text-[#737373] disabled:opacity-25"
-                                title="上移"
+                                title="上移（按当前列表顺序）"
                               >
                                 <ArrowUp className="w-3 h-3" />
                               </button>
                               <button
                                 type="button"
-                                disabled={idx === draft.works.length - 1}
+                                disabled={visibleIdx === filteredWorks.length - 1}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  moveWork(idx, 1);
+                                  const nextItem = filteredWorks[visibleIdx + 1];
+                                  if (nextItem) swapWorksById(work.id, nextItem.work.id);
                                 }}
                                 className="p-0.5 rounded hover:bg-[#EFEFEF] text-[#737373] disabled:opacity-25"
-                                title="下移"
+                                title="下移（按当前列表顺序）"
                               >
                                 <ArrowDown className="w-3 h-3" />
                               </button>
@@ -1397,9 +1372,6 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
 
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-xs font-semibold text-[#111111]">
-                                #{work.code}
-                              </span>
                               <span className="text-sm font-semibold text-[#111111] group-hover:underline truncate">
                                 {work.title}
                               </span>
@@ -1503,18 +1475,6 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
 
                           <button
                             type="button"
-                            onClick={() => toggleWorkInList('heroConfig', work.id)}
-                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
-                              isHero
-                                ? 'bg-[#111111] text-white border-[#111111]'
-                                : 'bg-white text-[#737373] border-[#E5E5E5] hover:border-[#111111]'
-                            }`}
-                          >
-                            Hero精选
-                          </button>
-
-                          <button
-                            type="button"
                             onClick={() =>
                               updateDraft((prev) => ({
                                 ...prev,
@@ -1539,7 +1499,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
 
                           <button
                             type="button"
-                            onClick={() => deleteWork(work.id, work.title, work.code)}
+                            onClick={() => deleteWork(work.id, work.title)}
                             className="p-1.5 rounded-lg border border-[#E5E5E5] hover:border-[#111111] text-[#737373] hover:text-[#111111]"
                             title="删除作品"
                           >
@@ -1559,28 +1519,49 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
           <div className="space-y-6">
             {/* Hero Copy & Identities */}
             <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-5">
-              <h2 className="text-base font-semibold text-[#111111]">首屏 Hero 文案与身份轮播</h2>
+              <div>
+                <h2 className="text-base font-semibold text-[#111111]">首屏 Hero 文案与身份轮播</h2>
+                <p className="text-xs text-[#737373] mt-0.5">
+                  首行问候语中包含字母 <span className="font-mono">O</span> 时，前台会自动在该位置嵌入旋转笑脸图标。
+                </p>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium mb-1.5">首行问候语</label>
-                  <input
-                    type="text"
-                    value={draft.profile.heroGreeting}
-                    onChange={(e) =>
-                      updateDraft((prev) => ({
-                        ...prev,
-                        profile: { ...prev.profile, heroGreeting: e.target.value },
-                      }))
-                    }
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
-                  />
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-medium mb-1.5">首行问候语</label>
+                    <input
+                      type="text"
+                      value={draft.profile.heroGreeting}
+                      onChange={(e) =>
+                        updateDraft((prev) => ({
+                          ...prev,
+                          profile: { ...prev.profile, heroGreeting: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium mb-1.5">首屏按钮文案</label>
+                    <input
+                      type="text"
+                      value={draft.homeCopy?.heroCtaLabel ?? '代表作'}
+                      onChange={(e) =>
+                        updateDraft((prev) => ({
+                          ...prev,
+                          homeCopy: { ...prev.homeCopy, heroCtaLabel: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1.5">
                     轮播大字词条（每行一个词条）
                   </label>
                   <textarea
-                    rows={4}
+                    rows={5}
                     value={draft.profile.heroRotatingIdentities.join('\n')}
                     onChange={(e) =>
                       updateDraft((prev) => ({
@@ -1599,9 +1580,11 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium mb-1.5">首屏介绍文案</label>
+                <label className="block text-xs font-medium mb-1.5">
+                  首屏右侧介绍文案（支持换行，每行一段）
+                </label>
                 <textarea
-                  rows={2}
+                  rows={3}
                   value={draft.profile.heroSubtitle}
                   onChange={(e) =>
                     updateDraft((prev) => ({
@@ -1609,41 +1592,137 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                       profile: { ...prev.profile, heroSubtitle: e.target.value },
                     }))
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm leading-relaxed"
                 />
               </div>
             </div>
 
-            {/* Dual Selector Columns: Selected Works & Hero Orbital */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Selected Works */}
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-base font-semibold text-[#111111]">
-                      首页「代表作品」精选（当前 {draft.selectedWorkConfig.workIds.length} 个）
-                    </h3>
-                    <p className="text-xs text-[#737373]">
-                      支持自由选配 5 个、6 个或任意数量，前台将自动适配横向滚动轨道。
-                    </p>
-                  </div>
+            {/* Homepage Section Headings & CTA Copy */}
+            <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-5">
+              <div>
+                <h2 className="text-base font-semibold text-[#111111]">首页各板块标题与按钮文案</h2>
+                <p className="text-xs text-[#737373] mt-0.5">
+                  对应最新改版的代表作品、联系区分割大字与底部操作按钮；留空时会自动回退到默认文案。
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-medium mb-1.5">代表作品区大标题</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.worksHeading ?? '我的代表作品'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, worksHeading: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
                 </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1.5">代表作品按钮文案</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.worksCtaLabel ?? '查看更多'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, worksCtaLabel: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1.5">联系区电话大字</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.contactPhoneLabel ?? '我的电话'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, contactPhoneLabel: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1.5">联系区邮箱大字</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.contactEmailLabel ?? '我的邮箱'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, contactEmailLabel: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1.5">底部作品集按钮</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.contactWorksCta ?? '我的作品集'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, contactWorksCta: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1.5">底部简历按钮</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.contactResumeCta ?? '我的简历'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, contactResumeCta: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+              </div>
+            </div>
 
-                <div className="space-y-2">
-                  {draft.selectedWorkConfig.workIds.map((id, idx) => {
-                    const w = draft.works.find((item) => item.id === id);
-                    if (!w) return null;
-                    return (
-                      <div
-                        key={id}
-                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]"
-                      >
+            {/* Selected Works Ordering */}
+            <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-semibold text-[#111111]">
+                    首页「代表作品」精选排序（当前 {draft.selectedWorkConfig.workIds.length} 个）
+                  </h3>
+                  <p className="text-xs text-[#737373]">
+                    支持自由选配 5 个、6 个或任意数量；封面比例为 4:3，前台将自动适配横向弧形轨道。
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                {draft.selectedWorkConfig.workIds.map((id, idx) => {
+                  const w = draft.works.find((item) => item.id === id);
+                  if (!w) return null;
+                  const kwVal = draft.selectedWorkConfig.keywords?.[id] ?? '';
+                  return (
+                    <div
+                      key={id}
+                      className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span className="font-mono text-xs text-[#737373]">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           <span className="text-xs font-medium text-[#111111] truncate">
-                            #{w.code} {w.title}
+                            {w.title}
                           </span>
                           {!w.published && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EFEFEF] text-[#737373]">
@@ -1677,109 +1756,50 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                           </button>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-
-                <div className="pt-2 border-t border-[#EFEFEF]">
-                  <p className="text-[11px] text-[#737373] mb-2">从其他作品中添加到代表作品：</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {draft.works
-                      .filter((w) => !draft.selectedWorkConfig.workIds.includes(w.id))
-                      .map((w) => (
-                        <button
-                          key={w.id}
-                          type="button"
-                          onClick={() => toggleWorkInList('selectedWorkConfig', w.id)}
-                          className="px-2.5 py-1 rounded-lg border border-[#E5E5E5] hover:border-[#111111] text-[11px] text-[#595959] hover:text-[#111111]"
-                        >
-                          + #{w.code} {w.title}
-                        </button>
-                      ))}
-                  </div>
-                </div>
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 pl-6">
+                        <label className="text-[11px] text-[#737373] shrink-0 sm:pt-1.5">
+                          3D 大字关键词
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={kwVal}
+                          onChange={(e) => {
+                            const nextVal = e.target.value;
+                            updateDraft((prev) => ({
+                              ...prev,
+                              selectedWorkConfig: {
+                                ...prev.selectedWorkConfig,
+                                keywords: {
+                                  ...(prev.selectedWorkConfig.keywords ?? {}),
+                                  [id]: nextVal,
+                                },
+                              },
+                            }));
+                          }}
+                          placeholder="如：AI助手（支持回车手动折行）"
+                          className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] bg-white text-xs text-[#111111] leading-snug focus:outline-none focus:border-[#111111] resize-none"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
-              {/* Hero Showcase (Max 3) */}
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-4">
-                <div>
-                  <h3 className="text-base font-semibold text-[#111111]">
-                    首屏 Hero 精选作品（当前 {draft.heroConfig.orbitalWorkIds.length} / 3 席）
-                  </h3>
-                  <p className="text-xs text-[#737373]">
-                    对应首页首屏右侧 3×2 工作台中的 3 张精选作品卡片（搭配 3 张设计能力便签）。固定最多选配 3 个，点击卡片直达对应作品详情页。
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  {draft.heroConfig.orbitalWorkIds.map((id, idx) => {
-                    const w = draft.works.find((item) => item.id === id);
-                    if (!w) return null;
-                    return (
-                      <div
-                        key={id}
-                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5]"
+              <div className="pt-2 border-t border-[#EFEFEF]">
+                <p className="text-[11px] text-[#737373] mb-2">从其他作品中添加到代表作品：</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {draft.works
+                    .filter((w) => !draft.selectedWorkConfig.workIds.includes(w.id))
+                    .map((w) => (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() => toggleWorkInList('selectedWorkConfig', w.id)}
+                        className="px-2.5 py-1 rounded-lg border border-[#E5E5E5] hover:border-[#111111] text-[11px] text-[#595959] hover:text-[#111111]"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="font-mono text-xs text-[#737373]">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
-                          <span className="text-xs font-medium text-[#111111] truncate">
-                            #{w.code} {w.title}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() => moveConfigWorkId('heroConfig', idx, -1)}
-                            className="p-1 rounded hover:bg-[#EFEFEF] disabled:opacity-30"
-                          >
-                            <ArrowUp className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === draft.heroConfig.orbitalWorkIds.length - 1}
-                            onClick={() => moveConfigWorkId('heroConfig', idx, 1)}
-                            className="p-1 rounded hover:bg-[#EFEFEF] disabled:opacity-30"
-                          >
-                            <ArrowDown className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => toggleWorkInList('heroConfig', id)}
-                            className="px-2 py-1 text-[11px] text-[#595959] hover:text-[#111111]"
-                          >
-                            移出
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="pt-2 border-t border-[#EFEFEF]">
-                  <p className="text-[11px] text-[#737373] mb-2">
-                    添加作品到首屏 Hero 精选（{draft.heroConfig.orbitalWorkIds.length >= 3 ? '已满 3 席，请先移出再替换' : '还可添加'}）：
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {draft.works
-                      .filter((w) => !draft.heroConfig.orbitalWorkIds.includes(w.id))
-                      .map((w) => (
-                        <button
-                          key={w.id}
-                          type="button"
-                          onClick={() => toggleWorkInList('heroConfig', w.id)}
-                          className={`px-2.5 py-1 rounded-lg border text-[11px] ${
-                            draft.heroConfig.orbitalWorkIds.length >= 3
-                              ? 'border-[#EFEFEF] text-[#A3A3A3] cursor-not-allowed'
-                              : 'border-[#E5E5E5] hover:border-[#111111] text-[#595959] hover:text-[#111111]'
-                          }`}
-                        >
-                          + #{w.code} {w.title}
-                        </button>
-                      ))}
-                  </div>
+                        + {w.title}
+                      </button>
+                    ))}
                 </div>
               </div>
             </div>
@@ -1794,7 +1814,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-semibold text-[#111111]">首页黑曜石模块（AI与我）</h2>
-                  <p className="text-xs text-[#737373]">编辑首页三段滚动打字机宣言文案及按钮文字</p>
+                  <p className="text-xs text-[#737373]">编辑开场左右拆分大字、三段滚动宣言文案及按钮文字</p>
                 </div>
                 <input
                   type="text"
@@ -1808,6 +1828,37 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                   placeholder="按钮文案"
                   className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs font-medium"
                 />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium mb-1">开场左侧大字</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.aiIntroLeft ?? 'AI与我'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, aiIntroLeft: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1">开场右侧大字</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.aiIntroRight ?? '工作生活'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, aiIntroRight: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2406,6 +2457,7 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                     }))
                   }
                   folder="ai"
+                  uploadDir={ghSettings.uploadDir}
                 />
               </div>
 
@@ -2488,9 +2540,8 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                               key={code}
                               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs"
                             >
-                              <span className="font-mono text-[#737373]">#{code}</span>
-                              <span className="font-medium text-[#111111] max-w-[160px] truncate">
-                                {matched?.title || code}
+                              <span className="font-medium text-[#111111] max-w-[180px] truncate">
+                                {matched?.title || '未命名作品'}
                               </span>
                               <button
                                 type="button"
@@ -2603,10 +2654,8 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                             className="w-9 h-7 object-cover rounded bg-[#EDEDED] shrink-0"
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#858585]">
-                              <span>#{work.code}</span>
-                              <span>·</span>
-                              <span className="truncate">{getWorkCategoryList(work).join(' / ')}</span>
+                            <div className="font-mono text-[10px] text-[#858585] truncate">
+                              {getWorkCategoryList(work).join(' / ')}
                             </div>
                             <div className="font-medium text-[#111111] truncate">{work.title}</div>
                           </div>
@@ -2626,11 +2675,11 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
             {/* About & Portrait */}
             <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-5">
               <h2 className="text-base font-semibold text-[#111111]">了解我与个人履历配置</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-medium mb-1">板块大标题</label>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={2}
                     value={draft.about.headline}
                     onChange={(e) =>
                       updateDraft((prev) => ({
@@ -2638,8 +2687,10 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                         about: { ...prev.about, headline: e.target.value },
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                    placeholder="例如：了解我 或 我是怎样的&#10;设计师"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm resize-none leading-snug"
                   />
+                  <p className="mt-1 text-[11px] text-[#858585]">长句自动双行排版，也可按回车手动换行</p>
                 </div>
                 <div>
                   <label className="block text-xs font-medium mb-1">小标题副文案</label>
@@ -2650,6 +2701,20 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                       updateDraft((prev) => ({
                         ...prev,
                         about: { ...prev.about, subtitle: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1">履历按钮文案</label>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.aboutCtaLabel ?? '查看履历'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, aboutCtaLabel: e.target.value },
                       }))
                     }
                     className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm"
@@ -2682,10 +2747,16 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
                   }))
                 }
                 folder="site"
+                uploadDir={ghSettings.uploadDir}
               />
 
               <div className="space-y-3 pt-2">
-                <h3 className="text-xs font-semibold text-[#595959]">5 个节点文案</h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold text-[#595959]">右侧 5 个观点文案</h3>
+                  <span className="text-[11px] text-[#737373]">
+                    已取消静默回退，改完即生效；建议大标题 2–6 字（超出自动缩小字号）、简介 ≤ 26 字。
+                  </span>
+                </div>
                 {draft.about.pillars.map((p, idx) => (
                   <div
                     key={p.id}
@@ -3159,10 +3230,24 @@ function AdminPageContent({ onExitToSite }: AdminPageProps) {
 
             {/* Honors */}
             <div className="bg-white p-6 rounded-2xl border border-[#E5E5E5] space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-[#111111]">
-                  值得信任的我 · 荣誉奖项 ({draft.honors.length})
-                </h2>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-base font-semibold text-[#111111]">
+                    荣誉板块与奖项 ({draft.honors.length})
+                  </h2>
+                  <input
+                    type="text"
+                    value={draft.homeCopy?.honorsHeading ?? '值得信任的我'}
+                    onChange={(e) =>
+                      updateDraft((prev) => ({
+                        ...prev,
+                        homeCopy: { ...prev.homeCopy, honorsHeading: e.target.value },
+                      }))
+                    }
+                    placeholder="板块大标题"
+                    className="px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-xs font-medium"
+                  />
+                </div>
                 <button
                   type="button"
                   onClick={() =>

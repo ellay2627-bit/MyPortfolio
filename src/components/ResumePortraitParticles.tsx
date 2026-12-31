@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { drawBokehParticle, getBokehAtlas } from '../utils/bokehSprites';
 
 interface BustVertex {
   x: number;
@@ -185,6 +186,23 @@ export function ResumePortraitParticles() {
 
     const { vertices, edges } = createSculptedBustMesh();
     const sortedIndices = vertices.map((_, idx) => idx);
+    const lightAtlas = getBokehAtlas('light');
+    const silverAtlas = getBokehAtlas('silver');
+    const haloOffsets = vertices.map((_, idx) => {
+      const s1 = Math.sin(idx * 43.13 + 7.1) * 43758.5453;
+      const r1 = s1 - Math.floor(s1);
+      const s2 = Math.sin(idx * 91.7 + 19.3) * 19283.4123;
+      const r2 = s2 - Math.floor(s2);
+      const s3 = Math.sin(idx * 17.9 + 5.7) * 84721.113;
+      const r3 = s3 - Math.floor(s3);
+      return {
+        ox: (r1 - 0.5) * 18,
+        oy: (r2 - 0.5) * 18,
+        radiusBoost: 1 + r3 * 2.2,
+        blurBias: r3,
+        alphaMul: 0.28 + r1 * 0.4,
+      };
+    });
 
     let width = 0;
     let height = 0;
@@ -340,28 +358,49 @@ export function ResumePortraitParticles() {
         ctx.stroke();
       }
 
-      // Painter's algorithm depth sort (back-to-front) for true 3D occlusion feel
+      // Painter's algorithm depth sort (back-to-front) with dreamy aperture bokeh blur
       sortedIndices.sort((a, b) => vertices[a].pz - vertices[b].pz);
 
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
       for (let s = 0; s < sortedIndices.length; s++) {
-        const v = vertices[sortedIndices[s]];
-        const depthScale = 0.65 + Math.max(0, (v.pz + 0.5) * 0.75);
-        const radius = (v.isContourHighlight ? 1.45 : 1.02) * depthScale;
+        const idx = sortedIndices[s];
+        const v = vertices[idx];
+        const halo = haloOffsets[idx];
+        const depthScale = 0.65 + Math.max(0, (v.pz + 0.5) * 0.8);
+        const dof = Math.min(1, Math.abs(v.pz - 0.14) * 1.15 + halo.blurBias * 0.4);
 
-        if (v.light > 0.62 && v.isContourHighlight) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${(v.light * 0.16).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(v.px, v.py, radius * 2.3, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        // Organic secondary out-of-focus bokeh dust floating softly around the bust mesh
+        const dustRadius = (1.6 + halo.radiusBoost * 1.85) * depthScale;
+        const dustAlpha = (0.06 + v.light * 0.2) * halo.alphaMul;
+        drawBokehParticle(
+          ctx,
+          silverAtlas,
+          v.px + halo.ox * depthScale,
+          v.py + halo.oy * depthScale,
+          dustRadius,
+          dustAlpha,
+          Math.max(0.58, dof)
+        );
 
-        const val = Math.round(135 + v.light * 120);
-        const alpha = 0.16 + v.light * 0.78;
-        ctx.fillStyle = `rgba(${val}, ${val}, ${val}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(v.px, v.py, radius, 0, Math.PI * 2);
-        ctx.fill();
+        // Core sculptural vertex bokeh point (sharper along illuminated focal contours)
+        const baseRadius = (v.isContourHighlight ? 2.1 : 1.45) * depthScale;
+        const coreBlur = v.light > 0.58 ? dof * 0.45 : Math.max(0.28, dof * 0.82);
+        const coreAlpha = Math.min(0.92, 0.14 + v.light * 0.72);
+        drawBokehParticle(
+          ctx,
+          v.light > 0.55 ? lightAtlas : silverAtlas,
+          v.px,
+          v.py,
+          baseRadius * (1 + coreBlur * 0.65),
+          coreAlpha,
+          coreBlur
+        );
       }
+
+      ctx.restore();
+      ctx.globalAlpha = 1;
 
       if (!prefersReduced) {
         rafId = requestAnimationFrame(renderFrame);

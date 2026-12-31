@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, ExternalLink, Link2, MoveHorizontal } from 'lucide-react';
 import { getWorkCategoryList, resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
@@ -12,6 +12,7 @@ import {
   VideoPlayerBox,
 } from './RichContentBlocksView';
 import { ImageViewerModal } from './ImageViewerModal';
+import { FlipHoverText } from './Navbar';
 
 interface CaseStudyPageProps {
   work: WorkEntry;
@@ -95,7 +96,7 @@ function RejectedVsFinalSlider({ work }: { work: WorkEntry }) {
 
       {(rejectedTitle || finalTitle) && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          <div className="p-4 rounded-xl bg-[#F4F4F4] border border-[#E5E5E5]">
+          <div className="p-4 rounded-xl bg-[#F7F7F7] border border-[#E5E5E5]">
             <p className="text-xs font-semibold text-[#595959]">{rejectedTitle || '改版前方案'}</p>
             {rejectedReason && (
               <p className="mt-1.5 text-xs leading-relaxed text-[#595959]">{rejectedReason}</p>
@@ -128,8 +129,12 @@ export function CaseStudyPage({
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32 });
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+  useLayoutEffect(() => {
+    try {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    } catch {
+      window.scrollTo(0, 0);
+    }
   }, [work.id]);
 
   useEffect(() => {
@@ -195,7 +200,7 @@ export function CaseStudyPage({
         delay: 0,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="min-h-screen bg-[#FAFAFA] text-[#111111]"
+      className="min-h-screen bg-[#FCFCFC] text-[#111111]"
     >
       <motion.div
         aria-hidden="true"
@@ -204,34 +209,34 @@ export function CaseStudyPage({
       />
 
       {/* Sticky Case Header */}
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/92 backdrop-blur-md border-b border-[#E5E5E5]">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-[#FCFCFC]/92 backdrop-blur-md border-b border-[#EAEAEA]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111111] hover:text-[#595959] transition-colors whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111111] hover:text-[#595959] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{backLabel}</span>
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <FlipHoverText text={backLabel} />
           </button>
 
-          <div className="font-mono text-xs text-[#595959] tabular-nums truncate">
-            #{work.code} · {work.title}
+          <div className="font-mono text-xs text-[#595959] truncate">
+            {work.title}
           </div>
 
           <button
             type="button"
             onClick={handleCopyShareLink}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E5E5E5] bg-white hover:border-[#111111] text-[11px] font-mono text-[#111111] transition-colors whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#E5E5E5] bg-white hover:border-[#111111] text-[11px] font-medium text-[#111111] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {linkCopied ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
-            <span>{linkCopied ? '已复制链接' : `/work/${work.code}`}</span>
+            <FlipHoverText text={linkCopied ? '已复制' : '复制'} />
           </button>
         </div>
       </header>
 
       {/* Section 1: Full-Bleed Hero Cover */}
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-6 sm:pt-10">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-10 pt-6 sm:pt-10">
         <EditorialReveal y={34}>
           <div className="relative w-full aspect-[3/1] rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#EDEDED]">
             <ProjectVisualMockup
@@ -244,10 +249,7 @@ export function CaseStudyPage({
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"
             />
-            <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between text-white pointer-events-none">
-              <span className="font-serif italic text-3xl sm:text-5xl opacity-90">
-                {work.code}
-              </span>
+            <div className="absolute bottom-5 left-6 right-6 flex items-end justify-end text-white pointer-events-none">
               <span className="font-mono text-[11px] tracking-widest uppercase opacity-85">
                 {work.roleTag} · {work.year}
               </span>
@@ -257,7 +259,7 @@ export function CaseStudyPage({
       </div>
 
       {/* Section 2: Title, One-Line Conclusion & 6-Item Meta Table */}
-      <section className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-12 pb-16 border-b border-[#E5E5E5]">
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-10 pt-12 pb-16 border-b border-[#E5E5E5]">
         <EditorialReveal y={36} className="w-full">
           <h1 className="text-[clamp(1.75rem,7.6vw,5.25rem)] font-semibold tracking-tight leading-[1.08] text-[#111111] text-balance">
             {work.title}
@@ -339,7 +341,7 @@ export function CaseStudyPage({
       </section>
 
       {/* Main Narrative Sections */}
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 divide-y divide-[#E5E5E5]">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-10 divide-y divide-[#E5E5E5]">
         {/* Custom Rich Content Blocks (Text / Image / Pair / Media+Text / Embedded Bilibili Video / Quote) */}
         {hasRichBlocks && (
           <section className="py-16 lg:py-20">
@@ -571,8 +573,8 @@ export function CaseStudyPage({
               className="w-full group py-6 px-4 rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#111111] transition-colors flex items-center justify-between gap-6 text-left"
             >
               <div>
-                <div className="font-mono text-xs text-[#737373] tabular-nums">
-                  {nextWork.code} · {nextWork.roleTag}
+                <div className="font-mono text-xs text-[#737373]">
+                  {nextWork.roleTag}
                 </div>
                 <h3 className="mt-1 text-xl sm:text-3xl font-semibold tracking-tight text-[#111111] group-hover:translate-x-2 transition-transform duration-300">
                   {nextWork.title}

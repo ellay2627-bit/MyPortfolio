@@ -46,8 +46,8 @@ function collectReferencedImagePaths(rootDir: string): string[] {
     }
   }
 
-  // 2. Also include any uploaded assets in public/uploads and brand icons in public/images/icons
-  for (const dirRel of ['public/uploads', 'public/images/icons']) {
+  // 2. Also include any uploaded assets in public/uploads
+  for (const dirRel of ['public/uploads']) {
     const absDir = path.resolve(rootDir, dirRel);
     if (!fs.existsSync(absDir)) continue;
     const walk = (cur: string) => {
@@ -73,15 +73,22 @@ function lqipBlurManifestPlugin(rootDir: string) {
   const virtualId = 'virtual:lqip-manifest';
   const resolvedVirtualId = `\0${virtualId}`;
   let cachedCode: string | null = null;
+  let isBuild = false;
 
   return {
     name: 'lqip-blur-manifest',
+    configResolved(config: {command: 'build' | 'serve'}) {
+      isBuild = config.command === 'build';
+    },
     resolveId(id: string) {
       if (id === virtualId) return resolvedVirtualId;
       return undefined;
     },
     async load(id: string) {
       if (id !== resolvedVirtualId) return undefined;
+      if (!isBuild) {
+        return 'export default {};';
+      }
       if (cachedCode) return cachedCode;
 
       const manifest: Record<string, string> = {};
@@ -234,10 +241,16 @@ export default defineConfig(() => {
               const body = await readJsonBody(req);
               const repoPath = typeof body.repoPath === 'string' ? body.repoPath : '';
               const base64Content = typeof body.base64Content === 'string' ? body.base64Content : '';
+              const onlyIfMissing = Boolean(body.onlyIfMissing);
               const target = resolveSafePublicPath(repoPath);
               if (!target || !base64Content) {
                 res.statusCode = 400;
                 res.end(JSON.stringify({ok: false, error: 'Invalid asset payload'}));
+                return;
+              }
+              if (onlyIfMissing && fs.existsSync(target)) {
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ok: true, repoPath, existed: true}));
                 return;
               }
               fs.mkdirSync(path.dirname(target), {recursive: true});
@@ -297,6 +310,29 @@ export default defineConfig(() => {
     build: {
       target: ['chrome80', 'edge88', 'firefox78', 'safari14'],
       cssTarget: ['chrome80', 'edge88', 'firefox78', 'safari14'],
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 30,
+              },
+              {
+                name: 'vendor-motion',
+                test: /node_modules[\\/](motion|framer-motion)[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'site-content',
+                test: /src[\\/]data[\\/]siteContent\.json$/,
+                priority: 20,
+              },
+            ],
+          },
+        },
+      },
     },
     resolve: {
       alias: {

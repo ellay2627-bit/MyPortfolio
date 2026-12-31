@@ -30,10 +30,18 @@ export type RichContentBlock =
   | {
       id: string;
       type: 'image_pair';
+      /** Legacy 2-image fields kept for 100% backward compatibility with existing JSON */
       leftSrc: string;
       leftCaption?: string;
       rightSrc: string;
       rightCaption?: string;
+      /** Justified equal-height multi-image row preset (2 / 3 / 4 images) */
+      columns?: 2 | 3 | 4;
+      items?: {
+        id: string;
+        src: string;
+        caption?: string;
+      }[];
     }
   | {
       id: string;
@@ -65,6 +73,7 @@ export type RichContentBlock =
       type: 'quote';
       text: string;
       source?: string;
+      sourceUrl?: string;
     }
   | {
       id: string;
@@ -97,6 +106,8 @@ export type RichContentBlock =
       title?: string;
       caption?: string;
       screenLabel?: string;
+      linkUrl?: string;
+      linkLabel?: string;
     }
   | {
       id: string;
@@ -107,6 +118,29 @@ export type RichContentBlock =
       slides: {
         src: string;
         caption?: string;
+      }[];
+    }
+  | {
+      id: string;
+      type: 'live_preview';
+      title?: string;
+      caption?: string;
+      url: string;
+      defaultMode?: 'desktop' | 'phone';
+      allowModeSwitch?: boolean;
+      showUrlBar?: boolean;
+      desktopHeight?: number;
+    }
+  | {
+      id: string;
+      type: 'links';
+      kicker?: string;
+      heading?: string;
+      items: {
+        label: string;
+        url: string;
+        source?: string;
+        note?: string;
       }[];
     };
 
@@ -246,6 +280,20 @@ export interface AiPhilosophyBeat {
   sentence: string;
 }
 
+export interface HomeCopyConfig {
+  heroCtaLabel?: string;
+  aboutCtaLabel?: string;
+  worksHeading?: string;
+  worksCtaLabel?: string;
+  aiIntroLeft?: string;
+  aiIntroRight?: string;
+  honorsHeading?: string;
+  contactPhoneLabel?: string;
+  contactEmailLabel?: string;
+  contactWorksCta?: string;
+  contactResumeCta?: string;
+}
+
 export interface SiteContent {
   version: number;
   profile: {
@@ -262,17 +310,20 @@ export interface SiteContent {
     githubUrl: string;
     legacySiteUrl: string;
   };
+  homeCopy?: HomeCopyConfig;
   taxonomies?: {
     categories: string[];
     capabilities: string[];
   };
-  heroConfig: {
-    /** Ordered work IDs displayed in Hero right showcase (max 3) */
+  heroConfig?: {
+    /** @deprecated Legacy pre-redesign Hero orbital slots kept for backward compatibility */
     orbitalWorkIds: string[];
   };
   selectedWorkConfig: {
     /** Ordered work IDs featured on homepage Selected Work section (supports 5, 6, or any count) */
     workIds: string[];
+    /** Optional 3D showcase giant keywords keyed by work ID (supports manual \n line breaks) */
+    keywords?: Record<string, string>;
   };
   works: WorkEntry[];
   about: {

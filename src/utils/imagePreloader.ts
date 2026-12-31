@@ -170,14 +170,14 @@ export function preloadImageUrls(urls: Array<string | undefined | null>, priorit
  * slow broadband connections are never saturated before a visitor clicks into a specific work.
  */
 export function startPortfolioBackgroundPreload(content: SiteContent): () => void {
-  if (typeof window === 'undefined' || shouldSkipPreload()) return () => {};
+  if (typeof window === 'undefined' || !import.meta.env.PROD || shouldSkipPreload()) {
+    return () => {};
+  }
 
   const timer = window.setTimeout(() => {
     if (preloadPaused) return;
     const published = getPublishedWorks(content);
     const selected = getSelectedWorks(content);
-    const heroIds = new Set(content.heroConfig?.orbitalWorkIds || []);
-    const heroWorks = published.filter((w) => heroIds.has(w.id));
 
     const tier1: string[] = [];
     const tier2: string[] = [];
@@ -186,7 +186,7 @@ export function startPortfolioBackgroundPreload(content: SiteContent): () => voi
       tier1.push(resolveAssetSrc(content.about.portraitImage, {}));
     }
 
-    for (const w of [...heroWorks, ...selected]) {
+    for (const w of selected) {
       if (w.coverSquare) tier1.push(resolveAssetSrc(w.coverSquare, {}));
       if (w.coverBanner) tier1.push(resolveAssetSrc(w.coverBanner, {}));
     }

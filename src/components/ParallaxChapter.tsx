@@ -249,10 +249,6 @@ export function ParallaxChapter({
         style={isDesktop ? { zIndex, top: `${stickyTop}px` } : { zIndex }}
         className={`relative min-h-[100svh] flex flex-col justify-center overflow-x-clip ${
           isDesktop ? 'lg:sticky' : ''
-        } ${
-          !isFirst
-            ? 'lg:rounded-t-[32px] lg:shadow-[0_-28px_80px_-12px_rgba(0,0,0,0.16)]'
-            : ''
         } ${className}`}
       >
         {backdropSlot && (
@@ -299,6 +295,16 @@ const CHAPTERS = [
 
 export function ChapterNavDots() {
   const [active, setActive] = useState('top');
+  const [stageTheme, setStageTheme] = useState<'light' | 'dark' | null>(null);
+
+  useEffect(() => {
+    const onStageTheme = (e: Event) => {
+      const detail = (e as CustomEvent<'light' | 'dark' | null>).detail;
+      setStageTheme(detail);
+    };
+    window.addEventListener('portfolio:stage-theme', onStageTheme);
+    return () => window.removeEventListener('portfolio:stage-theme', onStageTheme);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -320,12 +326,15 @@ export function ChapterNavDots() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const onDarkChapter = active === 'philosophy';
+  const onDarkChapter =
+    stageTheme !== null
+      ? stageTheme === 'dark'
+      : active === 'philosophy' || active === 'about';
 
   return (
     <nav
       aria-label="全屏章节导航"
-      className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-30 flex-col gap-3"
+      className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-[35] flex-col gap-3"
     >
       {CHAPTERS.map((ch) => {
         const isCurrent = active === ch.id;

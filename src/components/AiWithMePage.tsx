@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react';
 import {
@@ -9,6 +9,7 @@ import {
 } from '../data/siteStore';
 import { WorkEntry } from '../types/cms';
 import { EditorialReveal } from './EditorialReveal';
+import { FlipHoverText } from './Navbar';
 import { RichContentBlocksView } from './RichContentBlocksView';
 import { ImageViewerModal } from './ImageViewerModal';
 import { SmartImage } from './SmartImage';
@@ -18,6 +19,9 @@ interface AiWithMePageProps {
   onSelectCase: (code: string) => void;
   initialScrollY?: number;
   onSaveScrollY?: (y: number) => void;
+  previewMode?: boolean;
+  portalMode?: boolean;
+  skipEnterAnimation?: boolean;
 }
 
 /**
@@ -29,6 +33,9 @@ export function AiWithMePage({
   onSelectCase,
   initialScrollY = 0,
   onSaveScrollY,
+  previewMode = false,
+  portalMode = false,
+  skipEnterAnimation = false,
 }: AiWithMePageProps) {
   const { content } = useSiteContent();
   const pendingAssets = usePendingAssetsMap();
@@ -37,6 +44,8 @@ export function AiWithMePage({
   const prefersReduced = useReducedMotion();
   const [lightbox, setLightbox] = useState<{ src: string; alt?: string } | null>(null);
   const { detailPage, beats } = content.aiPhilosophy;
+  const suppressSideEffects = previewMode || portalMode;
+  const noEnterMotion = Boolean(prefersReduced || previewMode || portalMode || skipEnterAnimation);
 
   const featuredWorks = useMemo(() => {
     const codes = detailPage.featuredCases?.workCodes ?? [];
@@ -54,13 +63,26 @@ export function AiWithMePage({
         detailPage.workflowContrast.afterNote
     );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (suppressSideEffects) return;
     const targetY = Math.max(0, initialScrollY);
-    window.scrollTo({ top: targetY, behavior: 'auto' });
+    try {
+      window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+    } catch {
+      window.scrollTo(0, targetY);
+    }
     const raf = requestAnimationFrame(() => {
-      window.scrollTo({ top: targetY, behavior: 'auto' });
+      try {
+        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      } catch {
+        window.scrollTo(0, targetY);
+      }
     });
+    return () => cancelAnimationFrame(raf);
+  }, [initialScrollY, suppressSideEffects]);
 
+  useEffect(() => {
+    if (suppressSideEffects) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onBack();
@@ -68,36 +90,37 @@ export function AiWithMePage({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [initialScrollY, onBack]);
+  }, [onBack, suppressSideEffects]);
 
   return (
     <motion.article
-      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={noEnterMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{
-        duration: prefersReduced ? 0.15 : 0.42,
+        duration: noEnterMotion ? 0.08 : 0.24,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="min-h-screen bg-[#FAFAFA] text-[#111111] pb-24"
+      className="min-h-screen bg-[#FCFCFC] text-[#111111] pb-24"
     >
-      <motion.div
-        aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[#111111] origin-left z-50 pointer-events-none"
-        style={{ scaleX }}
-      />
+      {!portalMode && (
+        <motion.div
+          aria-hidden="true"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-[#111111] origin-left z-50 pointer-events-none"
+          style={{ scaleX }}
+        />
+      )}
 
-      <header className="sticky top-0 z-40 bg-[#FAFAFA]/92 backdrop-blur-md border-b border-[#E5E5E5]">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-[#FCFCFC]/92 backdrop-blur-md border-b border-[#EAEAEA]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111111] hover:text-[#595959] transition-colors"
+            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111111] hover:text-[#595959] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>返回首页</span>
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <FlipHoverText text="返回首页" />
           </button>
 
           <div className="flex items-center gap-2 text-xs font-mono text-[#737373]">
@@ -107,10 +130,10 @@ export function AiWithMePage({
         </div>
       </header>
 
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-20">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-10 py-14 sm:py-20 space-y-20">
         {/* Hero Intro */}
         <section className="space-y-8">
-          <EditorialReveal y={18} className="space-y-5">
+          <EditorialReveal y={18} immediate={skipEnterAnimation} className="space-y-5">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#737373]">
               {detailPage.indexLabel}
             </span>
@@ -126,6 +149,7 @@ export function AiWithMePage({
             <EditorialReveal
               y={14}
               delay={0.05}
+              immediate={skipEnterAnimation}
               className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-6 border-y border-[#E5E5E5] text-xs sm:text-sm"
             >
               {detailPage.meta.map((m, idx) => (
@@ -140,7 +164,7 @@ export function AiWithMePage({
           )}
 
           {/* Dark Monochrome Prologue & Chapter Index Stage */}
-          <EditorialReveal y={18}>
+          <EditorialReveal y={18} immediate={skipEnterAnimation}>
             <div
               data-cursor-theme="dark"
               className="relative rounded-2xl bg-[#111111] text-[#FAFAFA] p-8 sm:p-12 overflow-hidden border border-[#111111]"
@@ -327,9 +351,6 @@ export function AiWithMePage({
                           aria-hidden="true"
                           className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                         />
-                        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-mono font-medium text-[#111111]">
-                          #{work.code}
-                        </div>
                       </div>
 
                       <div className="p-5 flex flex-col justify-between flex-1 gap-3">

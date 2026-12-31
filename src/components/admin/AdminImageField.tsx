@@ -10,8 +10,9 @@ interface AdminImageFieldProps {
   value: string;
   onChange: (nextVal: string) => void;
   folder?: 'works' | 'ai' | 'site';
-  aspect?: 'square' | 'video' | 'banner3x1';
+  aspect?: 'square' | '4x3' | 'video' | 'banner3x1';
   uploadDir?: string;
+  compact?: boolean;
 }
 
 export function AdminImageField({
@@ -22,6 +23,7 @@ export function AdminImageField({
   folder = 'works',
   aspect = 'video',
   uploadDir = 'public/images',
+  compact = false,
 }: AdminImageFieldProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -77,11 +79,15 @@ export function AdminImageField({
 
       {hint && <p className="text-[11px] text-[#737373]">{hint}</p>}
 
-      <div className="flex flex-col sm:flex-row gap-3 items-start">
+      <div className={compact ? 'flex flex-col gap-2.5 items-stretch' : 'flex flex-col sm:flex-row gap-3 items-start'}>
         <div
           className={`shrink-0 rounded-xl border border-[#E5E5E5] bg-[#F4F4F4] overflow-hidden flex items-center justify-center ${
-            aspect === 'square'
+            compact
+              ? 'w-full aspect-[16/10]'
+              : aspect === 'square'
               ? 'w-24 h-24'
+              : aspect === '4x3'
+              ? 'w-32 aspect-[4/3]'
               : aspect === 'banner3x1'
               ? 'w-44 sm:w-48 aspect-[3/1]'
               : 'w-36 aspect-[16/10]'
@@ -92,7 +98,7 @@ export function AdminImageField({
               src={resolvedPreview}
               alt={label}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
+              className={`w-full h-full ${compact ? 'object-contain' : 'object-cover'}`}
             />
           ) : (
             <ImageIcon className="w-5 h-5 text-[#A3A3A3]" />
@@ -141,9 +147,11 @@ export function AdminImageField({
               )}
               <span>{uploading ? '压缩并保存中...' : '选择图片存入仓库'}</span>
             </button>
-            <span className="text-[11px] text-[#858585]">
-              PNG/JPG 上传将自动转 WebP 瘦身（GIF/SVG 保留原格式）
-            </span>
+            {!compact && (
+              <span className="text-[11px] text-[#858585]">
+                PNG/JPG 上传将自动转 WebP 瘦身（GIF/SVG 保留原格式）
+              </span>
+            )}
           </div>
 
           {errMsg && <p className="text-xs text-red-600">{errMsg}</p>}

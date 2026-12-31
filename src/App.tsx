@@ -1,25 +1,46 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import Lenis from 'lenis';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { KineticShutterTransition } from './components/KineticShutterTransition';
+import { AiPortalOrigin, AiPulseTransition } from './components/editorial/AiPulseTransition';
 import { Navbar } from './components/Navbar';
-import { ChapterNavDots, ParallaxStackProvider } from './components/ParallaxChapter';
+import { ParallaxStackProvider } from './components/ParallaxChapter';
 import { ScrollProgressRail } from './components/ScrollProgressRail';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { SelectedWorkSection } from './components/SelectedWorkSection';
+import { EditorialStoryStage } from './components/EditorialStoryStage';
 import { DiagonalInterlude } from './components/DiagonalInterlude';
 import { HonorsNotesSection } from './components/HonorsNotesSection';
 import { ContactSection } from './components/ContactSection';
 import { ADMIN_CONFIG } from './config/adminConfig';
 import { ArchiveCategory } from './types/cms';
 
+type AiWithMeModule = typeof import('./components/AiWithMePage');
+type AboutDrawerModalModule = typeof import('./components/AboutDrawerModal');
+let cachedAiWithMePageComp: AiWithMeModule['AiWithMePage'] | null = null;
+let aiWithMeModulePromise: Promise<AiWithMeModule> | null = null;
+let cachedAboutDrawerModalComp: AboutDrawerModalModule['AboutDrawerModal'] | null = null;
+let aboutDrawerModalPromise: Promise<AboutDrawerModalModule> | null = null;
+
 const loadCaseStudyPage = () => import('./components/CaseStudyPage');
 const loadArchivePage = () => import('./components/ArchivePage');
-const loadAiWithMePage = () => import('./components/AiWithMePage');
-const loadAboutDrawerModal = () => import('./components/AboutDrawerModal');
+const loadAboutDrawerModal = () => {
+  if (!aboutDrawerModalPromise) {
+    aboutDrawerModalPromise = import('./components/AboutDrawerModal').then((m) => {
+      cachedAboutDrawerModalComp = m.AboutDrawerModal;
+      return m;
+    });
+  }
+  return aboutDrawerModalPromise;
+};
+const loadAiWithMePage = () => {
+  if (!aiWithMeModulePromise) {
+    aiWithMeModulePromise = import('./components/AiWithMePage').then((m) => {
+      cachedAiWithMePageComp = m.AiWithMePage;
+      return m;
+    });
+  }
+  return aiWithMeModulePromise;
+};
 const loadAdminPage = () => import('./components/admin/AdminPage');
 
 const CaseStudyPage = lazy(() =>
@@ -28,11 +49,11 @@ const CaseStudyPage = lazy(() =>
 const ArchivePage = lazy(() =>
   loadArchivePage().then((m) => ({ default: m.ArchivePage }))
 );
-const AiWithMePage = lazy(() =>
-  loadAiWithMePage().then((m) => ({ default: m.AiWithMePage }))
-);
-const AboutDrawerModal = lazy(() =>
+const LazyAboutDrawerModal = lazy(() =>
   loadAboutDrawerModal().then((m) => ({ default: m.AboutDrawerModal }))
+);
+const LazyAiWithMePage = lazy(() =>
+  loadAiWithMePage().then((m) => ({ default: m.AiWithMePage }))
 );
 const AdminPage = lazy(() =>
   loadAdminPage().then((m) => ({ default: m.AdminPage }))
@@ -83,15 +104,33 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => parseRouteFromPath());
   const [shutterActive, setShutterActive] = useState(false);
   const [shutterLabel, setShutterLabel] = useState<string | undefined>(undefined);
-  const [aboutDrawerOpen, setAboutDrawerOpen] = useState(false);
+  const [aiPortalActive, setAiPortalActive] = useState(false);
+  const [aiPortalDirection, setAiPortalDirection] = useState<'open' | 'close'>('open');
+  const [aiPortalOrigin, setAiPortalOrigin] = useState<AiPortalOrigin>({ x: 0, y: 0 });
+  const [aiPortalScrollY, setAiPortalScrollY] = useState(0);
+  const lastAiOriginRef = useRef<AiPortalOrigin | null>(null);
   const [archiveFilter, setArchiveFilter] = useState<ArchiveCategory>('all');
+  const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [heroReady, setHeroReady] = useState(() => parseRouteFromPath().type === 'admin');
+  const [eyeSettled, setEyeSettled] = useState(() => parseRouteFromPath().type === 'admin');
+  const handlePrefetchResume = useCallback(() => {
+    void loadAboutDrawerModal();
+  }, []);
+  const handleOpenResume = useCallback(() => {
+    void loadAboutDrawerModal();
+    setAboutModalOpen(true);
+  }, []);
+  const handleCloseResume = useCallback(() => setAboutModalOpen(false), []);
 
   const savedScrollY = useRef<number | null>(null);
   const archiveScrollY = useRef<number>(0);
   const aiStoryScrollY = useRef<number>(0);
+  const visitedArchiveRef = useRef<boolean>(false);
+  const [skipArchiveEnter, setSkipArchiveEnter] = useState(false);
+  const [skipAiEnter, setSkipAiEnter] = useState(false);
   const pendingRestoreScrollRef = useRef<number | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
+  const aboutModalOpenRef = useRef(aboutModalOpen);
+  aboutModalOpenRef.current = aboutModalOpen;
   const isTransitioningRef = useRef(false);
   const prefersReduced = useReducedMotion();
   const isAdminRoute = route.type === 'admin';
@@ -100,19 +139,35 @@ export default function App() {
     setBackgroundPreloadPaused(route.type !== 'home');
   }, [route.type]);
 
+  const contentRef = useRef(content);
+  contentRef.current = content;
+  const preloadSignature = `${content.works.length}|${content.about.portraitImage || ''}|${content.works
+    .map((w) => `${w.coverSquare || ''}:${w.coverBanner || ''}`)
+    .join(',')}`;
+
   useEffect(() => {
     if (!heroReady || isAdminRoute) return;
-    return startPortfolioBackgroundPreload(content);
-  }, [heroReady, isAdminRoute, content]);
+    return startPortfolioBackgroundPreload(contentRef.current);
+  }, [heroReady, isAdminRoute, preloadSignature]);
 
   // Silently warm visitor subpage JS chunks (excluding 310KB AdminPage) right after Hero is visible
-  // so clicking into any Case Study renders titles and copy instantaneously without waiting for JS.
+  // so clicking into any Case Study or AI with Me opens cleanly without waiting for JS.
   useEffect(() => {
     if (!heroReady || isAdminRoute) return;
+    const warmAiChunk = () => {
+      void loadAiWithMePage();
+    };
+    if (!import.meta.env.PROD) {
+      const devTimer = window.setTimeout(() => {
+        warmAiChunk();
+        void loadAboutDrawerModal();
+      }, 900);
+      return () => window.clearTimeout(devTimer);
+    }
     const prefetchSubpages = () => {
       void loadCaseStudyPage();
-      void loadAboutDrawerModal();
       void loadArchivePage();
+      void loadAboutDrawerModal();
       void loadAiWithMePage();
     };
     const w = window as Window & {
@@ -136,8 +191,30 @@ export default function App() {
   }, [heroReady, isAdminRoute]);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    // Always clear any orphaned scroll lock left by unmounted modal/overlay subpages
+    if (!aboutModalOpenRef.current && !document.querySelector('[data-fullscreen-overlay="true"]')) {
+      if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+      if (document.documentElement.style.overflow === 'hidden') {
+        document.documentElement.style.overflow = '';
+      }
+    }
+
+    const instantScrollTo = (y: number) => {
+      try {
+        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+      } catch {
+        window.scrollTo(0, y);
+      }
+    };
+
     if (route.type === 'admin') {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      instantScrollTo(0);
       return;
     }
 
@@ -149,92 +226,108 @@ export default function App() {
           ? Math.max(0, aiStoryScrollY.current)
           : 0;
       const syncNonHomeScroll = () => {
-        if (lenisRef.current) {
-          lenisRef.current.resize();
-          lenisRef.current.scrollTo(targetY, { immediate: true, force: true });
-        } else {
-          window.scrollTo({ top: targetY, behavior: 'auto' });
-        }
-        window.dispatchEvent(new Event('scroll'));
+        instantScrollTo(targetY);
+        window.dispatchEvent(new CustomEvent('portfolio:scroll-sync', { detail: { immediate: true } }));
       };
       syncNonHomeScroll();
       const raf = requestAnimationFrame(syncNonHomeScroll);
       return () => cancelAnimationFrame(raf);
     }
 
-    if (pendingRestoreScrollRef.current === null) {
-      lenisRef.current?.resize();
-      return;
-    }
     const saved = pendingRestoreScrollRef.current;
     pendingRestoreScrollRef.current = null;
+    if (saved === null) {
+      const syncHomeFresh = () => {
+        window.dispatchEvent(new CustomEvent('portfolio:scroll-sync', { detail: { immediate: true } }));
+      };
+      syncHomeFresh();
+      const rafFresh = requestAnimationFrame(syncHomeFresh);
+      return () => cancelAnimationFrame(rafFresh);
+    }
 
     const applyScroll = () => {
       const targetY = Math.max(0, saved);
-      if (lenisRef.current) {
-        lenisRef.current.resize();
-        lenisRef.current.scrollTo(targetY, { immediate: true, force: true });
-      } else {
-        window.scrollTo({ top: targetY, behavior: 'auto' });
-      }
-      window.dispatchEvent(new Event('resize'));
-      window.dispatchEvent(new Event('scroll'));
+      instantScrollTo(targetY);
+      window.dispatchEvent(new CustomEvent('portfolio:scroll-sync', { detail: { immediate: true } }));
     };
 
     applyScroll();
     const raf1 = requestAnimationFrame(applyScroll);
-    const timer = window.setTimeout(applyScroll, 40);
+    const timer = window.setTimeout(applyScroll, 45);
+    const timer2 = window.setTimeout(applyScroll, 120);
 
     return () => {
       cancelAnimationFrame(raf1);
       window.clearTimeout(timer);
+      window.clearTimeout(timer2);
     };
   }, [route.type, route.type === 'case' ? route.slug : '']);
 
   useEffect(() => {
-    if (prefersReduced || isAdminRoute) return;
+    if (isAdminRoute) return;
 
-    const lenis = new Lenis({
-      duration: 1.08,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    // Ensure no stale scroll-lock ever blocks native scrolling
+    const clearStaleLocks = () => {
+      const root = document.documentElement;
+      if (!aboutModalOpenRef.current && !document.querySelector('[data-fullscreen-overlay="true"]')) {
+        if (document.body.style.overflow === 'hidden') {
+          document.body.style.overflow = '';
+        }
+        if (root.style.overflow === 'hidden') {
+          root.style.overflow = '';
+        }
+      }
     };
-    rafId = requestAnimationFrame(raf);
+
+    let syncRaf = 0;
+    const scheduleSync = () => {
+      if (syncRaf) cancelAnimationFrame(syncRaf);
+      syncRaf = requestAnimationFrame(() => {
+        syncRaf = 0;
+        clearStaleLocks();
+        window.dispatchEvent(new CustomEvent('portfolio:scroll-sync', { detail: { immediate: false } }));
+      });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        scheduleSync();
+      }
+    };
 
     const onScrollTo = (e: Event) => {
       const customEvent = e as CustomEvent<{ top: number }>;
-      const top = customEvent.detail?.top ?? 0;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(top, { duration: 0.95 });
-      } else {
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+      const top = Math.max(0, customEvent.detail?.top ?? 0);
+      clearStaleLocks();
+      window.scrollTo({
+        top,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+      window.dispatchEvent(new CustomEvent('portfolio:scroll-sync', { detail: { immediate: false } }));
     };
+
+    clearStaleLocks();
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('focus', scheduleSync, { passive: true });
+    window.addEventListener('wheel', clearStaleLocks, { passive: true });
+    window.addEventListener('touchstart', clearStaleLocks, { passive: true });
+    window.addEventListener('ellay:content-updated', scheduleSync);
+    window.addEventListener('storage', scheduleSync);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('portfolio:scrollto', onScrollTo);
 
     return () => {
+      if (syncRaf) cancelAnimationFrame(syncRaf);
+      window.removeEventListener('resize', scheduleSync);
+      window.removeEventListener('focus', scheduleSync);
+      window.removeEventListener('wheel', clearStaleLocks);
+      window.removeEventListener('touchstart', clearStaleLocks);
+      window.removeEventListener('ellay:content-updated', scheduleSync);
+      window.removeEventListener('storage', scheduleSync);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('portfolio:scrollto', onScrollTo);
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
     };
   }, [prefersReduced, isAdminRoute]);
-
-  useEffect(() => {
-    if (!lenisRef.current) return;
-    if (aboutDrawerOpen) {
-      lenisRef.current.stop();
-    } else {
-      lenisRef.current.start();
-    }
-  }, [aboutDrawerOpen]);
 
   useEffect(() => {
     const onPopState = (e: PopStateEvent) => {
@@ -266,7 +359,11 @@ export default function App() {
       if (isTransitioningRef.current) return;
 
       if (route.type === 'home' && nextRoute.type !== 'home') {
-        savedScrollY.current = Math.max(0, Math.round(lenisRef.current?.scroll ?? window.scrollY));
+        savedScrollY.current = Math.max(0, Math.round(window.scrollY));
+      } else if (route.type === 'archive' && nextRoute.type !== 'archive') {
+        archiveScrollY.current = Math.max(0, Math.round(window.scrollY));
+      } else if (route.type === 'ai-story' && nextRoute.type !== 'ai-story') {
+        aiStoryScrollY.current = Math.max(0, Math.round(window.scrollY));
       }
 
       if (restoreHomeScroll) {
@@ -320,7 +417,7 @@ export default function App() {
       navigateWithShutter(
         { type: 'case', slug: targetCode, source },
         `/work/${targetCode}`,
-        cs ? `#${cs.code} · ${cs.title}` : undefined,
+        cs?.title,
         false,
         { source }
       );
@@ -330,20 +427,99 @@ export default function App() {
 
   const handleOpenArchive = useCallback(() => {
     void loadArchivePage();
-    archiveScrollY.current = 0;
+    setSkipArchiveEnter(visitedArchiveRef.current);
+    visitedArchiveRef.current = true;
     navigateWithShutter({ type: 'archive' }, '/archive', 'MY WORKS');
   }, [navigateWithShutter]);
 
-  const handleOpenAiStory = useCallback(() => {
-    void loadAiWithMePage();
-    aiStoryScrollY.current = 0;
-    navigateWithShutter({ type: 'ai-story' }, '/ai-with-me', 'AI & ME · PHILOSOPHY');
-  }, [navigateWithShutter]);
+  const handleAiPortalCovered = useCallback(() => {
+    setSkipAiEnter(true);
+    setRoute({ type: 'ai-story' });
+    try {
+      window.history.pushState({}, '', '/ai-with-me');
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleAiPortalComplete = useCallback(() => {
+    setAiPortalActive(false);
+    isTransitioningRef.current = false;
+  }, []);
+
+  const handleOpenAiStory = useCallback(
+    async (origin?: AiPortalOrigin) => {
+      if (isTransitioningRef.current) return;
+
+      if (route.type === 'home') {
+        savedScrollY.current = Math.max(0, Math.round(window.scrollY));
+      }
+
+      isTransitioningRef.current = true;
+      try {
+        await loadAiWithMePage();
+      } catch {
+        // fallback cleanly even if chunk retry needed
+      }
+
+      aiStoryScrollY.current = 0;
+
+      if (prefersReduced) {
+        setSkipAiEnter(true);
+        setRoute({ type: 'ai-story' });
+        try {
+          window.history.pushState({}, '', '/ai-with-me');
+        } catch {
+          // ignore
+        }
+        isTransitioningRef.current = false;
+        return;
+      }
+
+      const nextOrigin = origin ?? {
+        x: window.innerWidth * 0.84,
+        y: window.innerHeight * 0.88,
+      };
+      lastAiOriginRef.current = nextOrigin;
+      setAiPortalScrollY(0);
+      setAiPortalDirection('open');
+      setAiPortalOrigin(nextOrigin);
+      setAiPortalActive(true);
+    },
+    [route.type, prefersReduced]
+  );
 
   const handleBackHome = useCallback(() => {
     setHeroReady(true);
+    setEyeSettled(true);
+    if (route.type === 'ai-story' && !prefersReduced) {
+      if (isTransitioningRef.current) return;
+      const frozenArticleY = Math.max(0, Math.round(window.scrollY));
+      aiStoryScrollY.current = frozenArticleY;
+      isTransitioningRef.current = true;
+
+      // Mount portal at exact current scroll position covering 100% of screen while switching Home live underneath
+      setAiPortalScrollY(frozenArticleY);
+      setAiPortalDirection('close');
+      setAiPortalOrigin(
+        lastAiOriginRef.current ?? {
+          x: window.innerWidth * 0.84,
+          y: window.innerHeight * 0.88,
+        }
+      );
+      setAiPortalActive(true);
+
+      pendingRestoreScrollRef.current = savedScrollY.current ?? 0;
+      setRoute({ type: 'home' });
+      try {
+        window.history.pushState({}, '', '/');
+      } catch {
+        // ignore
+      }
+      return;
+    }
     navigateWithShutter({ type: 'home' }, '/', 'ELLAY · HOME', true);
-  }, [navigateWithShutter]);
+  }, [navigateWithShutter, route.type, prefersReduced]);
 
   const handleExitAdminToSite = useCallback(() => {
     setHeroReady(true);
@@ -360,6 +536,8 @@ export default function App() {
 
   const handleBackFromCase = useCallback(() => {
     if (route.type === 'case' && route.source === 'archive') {
+      setSkipArchiveEnter(true);
+      visitedArchiveRef.current = true;
       navigateWithShutter({ type: 'archive' }, '/archive', 'MY WORKS');
       return;
     }
@@ -375,7 +553,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#FAFAFA] text-[#595959] flex items-center justify-center font-mono text-xs">
+          <div className="min-h-screen bg-[#FCFCFC] text-[#595959] flex items-center justify-center font-mono text-xs">
             正在载入内容管理台…
           </div>
         }
@@ -393,11 +571,34 @@ export default function App() {
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
   const activeCase = route.type === 'case' ? findWorkByParam(content, route.slug) ?? null : null;
 
+  const ResolvedAiWithMePage = cachedAiWithMePageComp ?? LazyAiWithMePage;
+  const ResolvedAboutDrawerModal = cachedAboutDrawerModalComp ?? LazyAboutDrawerModal;
+
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111111]">
-      <Preloader onRevealStart={() => setHeroReady(true)} />
+    <div className="min-h-screen bg-[#FCFCFC] text-[#111111]">
+      <Preloader
+        onRevealStart={() => setHeroReady(true)}
+        onSettled={() => setEyeSettled(true)}
+      />
       <CustomCursor />
       <KineticShutterTransition active={shutterActive} label={shutterLabel} />
+      <AiPulseTransition
+        active={aiPortalActive}
+        direction={aiPortalDirection}
+        origin={aiPortalOrigin}
+        frozenScrollY={aiPortalScrollY}
+        onCovered={handleAiPortalCovered}
+        onComplete={handleAiPortalComplete}
+      >
+        <Suspense fallback={null}>
+          <ResolvedAiWithMePage
+            portalMode
+            skipEnterAnimation
+            onBack={handleBackHome}
+            onSelectCase={(code) => handleSelectCase(code, 'ai-story')}
+          />
+        </Suspense>
+      </AiPulseTransition>
 
       <motion.div
         animate={
@@ -409,7 +610,7 @@ export default function App() {
       >
         <Suspense
           fallback={
-            <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center font-mono text-xs text-[#737373]">
+            <div className="min-h-screen bg-[#FCFCFC] flex items-center justify-center font-mono text-xs text-[#737373]">
               正在打开页面…
             </div>
           }
@@ -450,11 +651,12 @@ export default function App() {
               }}
               filter={archiveFilter}
               onFilterChange={setArchiveFilter}
+              skipEnterAnimation={skipArchiveEnter}
             />
           )}
 
           {route.type === 'ai-story' && (
-            <AiWithMePage
+            <ResolvedAiWithMePage
               key="ai-story-view"
               onBack={handleBackHome}
               onSelectCase={(code) => handleSelectCase(code, 'ai-story')}
@@ -462,56 +664,53 @@ export default function App() {
               onSaveScrollY={(y) => {
                 aiStoryScrollY.current = y;
               }}
+              skipEnterAnimation={skipAiEnter}
             />
           )}
         </Suspense>
 
-        <motion.div
-          key="home-view"
-          initial={prefersReduced || heroReady ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: prefersReduced ? 0.15 : 0.32,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className={route.type === 'home' ? 'flex flex-col min-h-screen' : 'hidden'}
-        >
-          <ScrollProgressRail />
-          <Navbar onOpenArchive={handleOpenArchive} />
-          <ChapterNavDots />
+        {route.type === 'home' && (
+          <motion.div
+            key="home-view"
+            initial={prefersReduced || heroReady ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: prefersReduced ? 0.15 : 0.32,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="flex flex-col min-h-screen"
+          >
+            <ScrollProgressRail />
+            <Navbar onOpenArchive={handleOpenArchive} />
 
-          <ParallaxStackProvider>
-            <main className="flex-1 relative">
-              <HeroSection
-                readyToEnter={heroReady || Boolean(prefersReduced)}
-                onSelectCase={(code) => handleSelectCase(code, 'home')}
-              />
-              <AboutSection
-                onOpenExperienceDrawer={() => {
-                  void loadAboutDrawerModal();
-                  setAboutDrawerOpen(true);
-                }}
-              />
-              <SelectedWorkSection
-                onSelectCase={(code) => handleSelectCase(code, 'home')}
-                onOpenArchive={handleOpenArchive}
-              />
-              <DiagonalInterlude onOpenAiPage={handleOpenAiStory} />
-              <HonorsNotesSection />
-              <ContactSection />
-            </main>
-          </ParallaxStackProvider>
-        </motion.div>
+            <ParallaxStackProvider>
+              <main className="flex-1 relative">
+                <EditorialStoryStage
+                  readyToEnter={heroReady || Boolean(prefersReduced)}
+                  eyeSettled={eyeSettled || Boolean(prefersReduced)}
+                  onSelectCase={(code) => handleSelectCase(code, 'home')}
+                  onOpenArchive={handleOpenArchive}
+                  onOpenResume={handleOpenResume}
+                  onPrefetchResume={handlePrefetchResume}
+                  onOpenAiPage={handleOpenAiStory}
+                />
+                <DiagonalInterlude onOpenAiPage={handleOpenAiStory} />
+                <HonorsNotesSection />
+                <ContactSection />
+              </main>
+            </ParallaxStackProvider>
+
+            {aboutModalOpen && (
+              <Suspense fallback={null}>
+                <ResolvedAboutDrawerModal
+                  open={aboutModalOpen}
+                  onClose={handleCloseResume}
+                />
+              </Suspense>
+            )}
+          </motion.div>
+        )}
       </motion.div>
-
-      {aboutDrawerOpen && (
-        <Suspense fallback={null}>
-          <AboutDrawerModal
-            open={aboutDrawerOpen}
-            onClose={() => setAboutDrawerOpen(false)}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

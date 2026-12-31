@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +15,11 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23FFFFFF' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFFFFF'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,28 +29,38 @@
       onload="this.media='all'"
     />
   </head>
-  <body class="bg-[#FAFAFA] text-[#111111] antialiased selection:bg-[#111111]/12 selection:text-[#111111]">
+  <body class="bg-[#FCFCFC] text-[#111111] antialiased selection:bg-[#111111]/12 selection:text-[#111111]">
     <div id="root">
       <div
         id="ellay-boot-splash"
-        style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:90;background:#111111;color:#FAFAFA;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;user-select:none;"
+        style="position:fixed;inset:0;z-index:90;background:#111111;color:#FAFAFA;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;user-select:none;"
       >
         <style>
-          @keyframes ellayBootSweep{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}
-          #ellay-boot-bar{width:46%;height:100%;background:#ffffff;opacity:.82;animation:ellayBootSweep 1.35s ease-in-out infinite}
+          @keyframes ellayBootRoll{0%{transform:translateY(0%)}58%,100%{transform:translateY(-50%)}}
+          @keyframes ellayBootSweep{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+          .ellay-boot-word{display:inline-flex;align-items:center;gap:0.04em;font-size:clamp(18px,1.4vw,20px);font-weight:600;letter-spacing:0.26em;padding-left:0.26em;line-height:1;color:#FFFFFF;}
+          .ellay-boot-slot{position:relative;display:inline-block;overflow:hidden;height:1.14em;line-height:1.14em;}
+          .ellay-boot-track{display:block;will-change:transform;animation:ellayBootRoll 0.9s cubic-bezier(0.76,0,0.24,1) infinite;}
+          .ellay-boot-track>span{display:block;height:1.14em;line-height:1.14em;}
+          #ellay-boot-bar{width:38%;height:100%;background:#FFFFFF;opacity:.85;animation:ellayBootSweep 1.35s ease-in-out infinite}
+          .ellay-boot-wrap{width:100%;max-width:2560px;margin:0 auto;padding:0 56px;box-sizing:border-box}
+          @media(max-width:1279px){.ellay-boot-wrap{padding:0 32px}}
+          @media(max-width:639px){.ellay-boot-wrap{padding:0}}
         </style>
-        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+        <div class="ellay-boot-wrap" style="display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.55);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
           <span>Ellay</span>
-          <span>PORTFOLIO ARCHIVE · 2026</span>
+          <span>PORTFOLIO ARCHIVE</span>
         </div>
-        <div style="max-width:560px;">
-          <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:rgba(255,255,255,.78);">
-            Clarity before ornament.
-          </p>
-          <p style="margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.55);">
-            先把业务讲清楚，再把界面做轻。
-          </p>
-          <div id="ellay-boot-retry" style="display:none;margin-top:20px;">
+
+        <div style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:20px;">
+          <div class="ellay-boot-word" aria-label="ELLAY">
+            <span class="ellay-boot-slot"><span class="ellay-boot-track" style="animation-delay:0s"><span>E</span><span>E</span></span></span>
+            <span class="ellay-boot-slot"><span class="ellay-boot-track" style="animation-delay:0.08s"><span>L</span><span>L</span></span></span>
+            <span class="ellay-boot-slot"><span class="ellay-boot-track" style="animation-delay:0.16s"><span>L</span><span>L</span></span></span>
+            <span class="ellay-boot-slot"><span class="ellay-boot-track" style="animation-delay:0.24s"><span>A</span><span>A</span></span></span>
+            <span class="ellay-boot-slot"><span class="ellay-boot-track" style="animation-delay:0.32s"><span>Y</span><span>Y</span></span></span>
+          </div>
+          <div id="ellay-boot-retry" style="display:none;">
             <button
               type="button"
               onclick="window.location.reload()"
@@ -55,13 +70,17 @@
             </button>
           </div>
         </div>
-        <div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;">
+
+        <div class="ellay-boot-wrap" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;">
             <span style="font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.5);text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
               Loading Experience
             </span>
+            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:32px;font-weight:500;font-variant-numeric:tabular-nums;color:#FFFFFF;">
+              00%
+            </span>
           </div>
-          <div style="height:1px;width:100%;background:rgba(255,255,255,.16);overflow:hidden;">
+          <div style="height:1.5px;width:100%;background:rgba(255,255,255,.15);overflow:hidden;">
             <div id="ellay-boot-bar"></div>
           </div>
         </div>
@@ -78,7 +97,7 @@
             if (retry && document.getElementById('ellay-boot-splash')) {
               retry.style.display = 'block';
             }
-          }, 15000);
+          }, 12000);
         })();
       </script>
     </div>

@@ -360,7 +360,7 @@ export function SmartImage({
             src={activeSrc}
             alt={alt}
             loading={effectiveLoading}
-            decoding={callerDecoding ?? 'auto'}
+            decoding={callerDecoding ?? (isLoaded ? 'sync' : 'auto')}
             onLoad={(e) => {
               if (activeSrc) {
                 markImageLoaded(activeSrc);

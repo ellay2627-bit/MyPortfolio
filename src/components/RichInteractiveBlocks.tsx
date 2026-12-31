@@ -6,6 +6,7 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Maximize2,
   Minimize2,
   Monitor,
@@ -757,8 +758,6 @@ export function FlipbookBlockView({
             data-cursor-theme="dark"
             data-cursor-prominent="true"
             data-fullscreen-overlay="true"
-            data-lenis-prevent=""
-            data-lenis-prevent-wheel=""
             className="fixed inset-0 z-[200] bg-[#0B0B0D] text-white flex flex-col justify-between p-4 sm:p-8 select-none"
           >
             {/* Top Fullscreen Header */}
@@ -878,7 +877,18 @@ interface DevicePreviewBlockViewProps {
   title?: string;
   caption?: string;
   screenLabel?: string;
+  linkUrl?: string;
+  linkLabel?: string;
   onOpenLightbox?: (src: string, alt?: string) => void;
+}
+
+function getSafeExternalUrl(raw?: string): string | null {
+  const clean = (raw || '').trim();
+  if (!clean) return null;
+  if (clean.startsWith('https://') || clean.startsWith('http://') || clean.startsWith('/')) {
+    return clean;
+  }
+  return null;
 }
 
 export function DevicePreviewBlockView({
@@ -887,8 +897,12 @@ export function DevicePreviewBlockView({
   title,
   caption,
   screenLabel,
+  linkUrl,
+  linkLabel,
   onOpenLightbox,
 }: DevicePreviewBlockViewProps) {
+  const safeLinkUrl = getSafeExternalUrl(linkUrl);
+  const resolvedLinkLabel = (linkLabel || '').trim() || '访问线上体验';
   const pendingAssets = usePendingAssetsMap();
   const resolvedSrc = resolveAssetSrc(src, pendingAssets);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -1018,6 +1032,17 @@ export function DevicePreviewBlockView({
               <span>原图</span>
             </button>
           )}
+          {safeLinkUrl && (
+            <a
+              href={safeLinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#111111] hover:bg-[#2E2E2E] text-white font-sans text-[11px] font-medium transition-colors whitespace-nowrap"
+            >
+              <ExternalLink className="w-3 h-3" />
+              <span>{resolvedLinkLabel}</span>
+            </a>
+          )}
         </div>
       </div>
 
@@ -1050,12 +1075,9 @@ export function DevicePreviewBlockView({
                   <span className="w-2 h-2 rounded-full bg-[#1C2433] ring-1 ring-white/10" />
                 </div>
 
-                {/* Scrollable Long-Image Viewport (Lenis wheel-bypass enabled) */}
+                {/* Scrollable Long-Image Viewport */}
                 <div
                   ref={scrollRef}
-                  data-lenis-prevent=""
-                  data-lenis-prevent-wheel=""
-                  data-lenis-prevent-touch=""
                   data-cursor-prominent="true"
                   onScroll={updateScrollMetrics}
                   onWheelCapture={(e) => e.stopPropagation()}
@@ -1120,13 +1142,10 @@ export function DevicePreviewBlockView({
                 </span>
               </div>
 
-              {/* Scrollable Desktop Screen Viewport (Lenis wheel-bypass enabled) */}
+              {/* Scrollable Desktop Screen Viewport */}
               <div className="relative w-full aspect-[16/10] max-h-[70vh] rounded-[10px] sm:rounded-[12px] overflow-hidden bg-white border border-black/40">
                 <div
                   ref={scrollRef}
-                  data-lenis-prevent=""
-                  data-lenis-prevent-wheel=""
-                  data-lenis-prevent-touch=""
                   data-cursor-prominent="true"
                   onScroll={updateScrollMetrics}
                   onWheelCapture={(e) => e.stopPropagation()}
@@ -1509,8 +1528,6 @@ export function PptStageBlockView({
             data-cursor-theme="dark"
             data-cursor-prominent="true"
             data-fullscreen-overlay="true"
-            data-lenis-prevent=""
-            data-lenis-prevent-wheel=""
             className="fixed inset-0 z-[200] bg-[#0B0B0D] text-white flex flex-col justify-between p-4 sm:p-8 select-none"
           >
             <div className="flex items-center justify-between gap-4">

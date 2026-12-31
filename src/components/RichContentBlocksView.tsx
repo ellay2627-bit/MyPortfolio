@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, ImageOff, Maximize2, MoveHorizontal, PlayCircle } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ExternalLink, ImageOff, Link2, Maximize2, MoveHorizontal, PlayCircle } from 'lucide-react';
 import { RichContentBlock } from '../types/cms';
 import { parseVideoSource } from '../utils/media';
 import { resolveAssetSrc, usePendingAssetsMap } from '../data/siteStore';
@@ -12,6 +12,192 @@ import {
   FlipbookBlockView,
   PptStageBlockView,
 } from './RichInteractiveBlocks';
+import { LivePreviewBlockView } from './LivePreviewBlockView';
+import {
+  ImagePairBlock,
+  getImageRowItems,
+} from '../utils/imageRow';
+
+function getSafeHref(raw?: string): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('/')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function renderInlineLinks(text: string): ReactNode {
+  if (!text || !text.includes('](')) return text;
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyIdx = 0;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const safeHref = getSafeHref(match[2]);
+    if (safeHref) {
+      const isInternal = safeHref.startsWith('/');
+      parts.push(
+        <a
+          key={`lnk-${keyIdx++}`}
+          href={safeHref}
+          target={isInternal ? undefined : '_blank'}
+          rel={isInternal ? undefined : 'noopener noreferrer'}
+          className="inline-flex items-baseline gap-1 mx-0.5 text-[#111111] underline underline-offset-4 decoration-[#A3A3A3] hover:decoration-[#111111] transition-colors"
+        >
+          <Link2
+            className="w-3.5 h-3.5 shrink-0 translate-y-[2px] text-[#737373]"
+            aria-hidden="true"
+          />
+          <span>{label}</span>
+        </a>
+      );
+    } else {
+      parts.push(match[0]);
+    }
+    lastIndex = pattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function clampAspectRatio(ratio: number): number {
+  if (!Number.isFinite(ratio) || ratio <= 0) return 4 / 3;
+  return Math.max(0.35, Math.min(5.5, ratio));
+}
+
+function ImageRowBlockView({
+  block,
+  idx,
+  pendingAssets,
+  onOpenLightbox,
+}: {
+  block: ImagePairBlock;
+  idx: number;
+  pendingAssets: Record<string, string>;
+  onOpenLightbox?: (src: string, caption?: string) => void;
+}) {
+  const rawItems = getImageRowItems(block);
+  const resolvedItems = rawItems
+    .map((item, slotIdx) => ({
+      ...item,
+      slotIdx,
+      resolvedSrc: resolveAssetSrc(item.src, pendingAssets),
+    }))
+    .filter((item) => Boolean(item.resolvedSrc));
+
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const srcSignature = resolvedItems.map((it) => `${it.id}:${it.resolvedSrc}`).join('|');
+
+  useEffect(() => {
+    if (resolvedItems.length === 0) return;
+    let cancelled = false;
+    resolvedItems.forEach((item) => {
+      const url = item.resolvedSrc;
+      if (!url) return;
+      const probe = new Image();
+      probe.referrerPolicy = 'no-referrer';
+      probe.onload = () => {
+        if (cancelled) return;
+        if (probe.naturalWidth > 0 && probe.naturalHeight > 0) {
+          const r = clampAspectRatio(probe.naturalWidth / probe.naturalHeight);
+          setRatios((prev) =>
+            prev[item.id] && Math.abs(prev[item.id] - r) < 0.004
+              ? prev
+              : { ...prev, [item.id]: r }
+          );
+        }
+      };
+      probe.src = url;
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [srcSignature]);
+
+  if (resolvedItems.length === 0) return null;
+
+  const gridTemplate = resolvedItems
+    .map((item) => `${(ratios[item.id] || 4 / 3).toFixed(4)}fr`)
+    .join(' ');
+  const gapClass = resolvedItems.length >= 4 ? 'gap-3.5 sm:gap-4' : 'gap-4 sm:gap-5';
+
+  return (
+    <EditorialReveal key={block.id} y={28} className="w-full">
+      <div
+        className={`grid grid-cols-1 md:[grid-template-columns:var(--row-cols)] items-start ${gapClass}`}
+        style={{ ['--row-cols' as string]: gridTemplate } as React.CSSProperties}
+      >
+      {resolvedItems.map((item) => {
+        const ratio = ratios[item.id] || 4 / 3;
+        const label = item.caption || `并排配图 ${item.slotIdx + 1}`;
+        return (
+          <div key={item.id} className="min-w-0 flex flex-col gap-2.5">
+            <div
+              role="button"
+              tabIndex={0}
+              data-cursor="view"
+              style={{ aspectRatio: `${ratio.toFixed(4)}` }}
+              onClick={() => onOpenLightbox?.(item.resolvedSrc, label)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onOpenLightbox?.(item.resolvedSrc, label);
+                }
+              }}
+              className="group relative w-full rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F4F4F4] flex items-center justify-center cursor-zoom-in focus-visible:outline-none"
+            >
+              <SmartImage
+                src={item.resolvedSrc}
+                alt={label}
+                referrerPolicy="no-referrer"
+                loading={idx < 4 ? 'eager' : undefined}
+                nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
+                wrapperClassName="w-full h-full"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                    const r = clampAspectRatio(img.naturalWidth / img.naturalHeight);
+                    setRatios((prev) =>
+                      prev[item.id] && Math.abs(prev[item.id] - r) < 0.004
+                        ? prev
+                        : { ...prev, [item.id]: r }
+                    );
+                  }
+                }}
+              />
+              <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                <Maximize2 className="w-3.5 h-3.5" />
+              </div>
+            </div>
+            {item.caption && (
+              <p className="text-xs text-[#595959]">{item.caption}</p>
+            )}
+          </div>
+        );
+      })}
+      </div>
+    </EditorialReveal>
+  );
+}
 
 interface VideoPlayerBoxProps {
   url: string;
@@ -540,7 +726,7 @@ export function RichContentBlocksView({
                     : 'w-full text-base leading-[1.85] text-[#262626] whitespace-pre-line'
                 }
               >
-                {block.text}
+                {renderInlineLinks(block.text)}
               </p>
             </EditorialReveal>
           );
@@ -593,81 +779,14 @@ export function RichContentBlocksView({
         }
 
         if (block.type === 'image_pair') {
-          const left = resolveAssetSrc(block.leftSrc, pendingAssets);
-          const right = resolveAssetSrc(block.rightSrc, pendingAssets);
           return (
-            <EditorialReveal key={block.id} y={28} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2.5">
-                <div
-                  role="button"
-                  tabIndex={0}
-                  data-cursor="view"
-                  onClick={() => left && onOpenLightbox?.(left, block.leftCaption || '左侧配图')}
-                  onKeyDown={(e) => {
-                    if ((e.key === 'Enter' || e.key === ' ') && left) {
-                      e.preventDefault();
-                      onOpenLightbox?.(left, block.leftCaption || '左侧配图');
-                    }
-                  }}
-                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F4F4F4] flex items-center justify-center cursor-zoom-in focus-visible:outline-none"
-                >
-                  {left && (
-                    <>
-                      <SmartImage
-                        src={left}
-                        alt={block.leftCaption || '左侧配图'}
-                        referrerPolicy="no-referrer"
-                        loading={idx < 4 ? 'eager' : undefined}
-                        nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
-                        wrapperClassName="w-full h-full"
-                        className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      </div>
-                    </>
-                  )}
-                </div>
-                {block.leftCaption && (
-                  <p className="text-xs text-[#595959]">{block.leftCaption}</p>
-                )}
-              </div>
-              <div className="space-y-2.5">
-                <div
-                  role="button"
-                  tabIndex={0}
-                  data-cursor="view"
-                  onClick={() => right && onOpenLightbox?.(right, block.rightCaption || '右侧配图')}
-                  onKeyDown={(e) => {
-                    if ((e.key === 'Enter' || e.key === ' ') && right) {
-                      e.preventDefault();
-                      onOpenLightbox?.(right, block.rightCaption || '右侧配图');
-                    }
-                  }}
-                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F4F4F4] flex items-center justify-center cursor-zoom-in focus-visible:outline-none"
-                >
-                  {right && (
-                    <>
-                      <SmartImage
-                        src={right}
-                        alt={block.rightCaption || '右侧配图'}
-                        referrerPolicy="no-referrer"
-                        loading={idx < 4 ? 'eager' : undefined}
-                        nearViewportMargin={idx >= 4 ? '1400px 0px' : undefined}
-                        wrapperClassName="w-full h-full"
-                        className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute top-3 right-3 p-1.5 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      </div>
-                    </>
-                  )}
-                </div>
-                {block.rightCaption && (
-                  <p className="text-xs text-[#595959]">{block.rightCaption}</p>
-                )}
-              </div>
-            </EditorialReveal>
+            <ImageRowBlockView
+              key={block.id}
+              block={block}
+              idx={idx}
+              pendingAssets={pendingAssets}
+              onOpenLightbox={onOpenLightbox}
+            />
           );
         }
 
@@ -734,7 +853,7 @@ export function RichContentBlocksView({
                   <h3 className="text-lg sm:text-xl font-semibold text-[#111111]">{block.title}</h3>
                 )}
                 <p className="text-sm sm:text-base leading-relaxed text-[#595959] whitespace-pre-line">
-                  {block.text}
+                  {renderInlineLinks(block.text)}
                 </p>
               </div>
             </EditorialReveal>
@@ -772,11 +891,27 @@ export function RichContentBlocksView({
                 >
                   “{block.text}”
                 </p>
-                {block.source && (
-                  <footer className="mt-2 font-mono text-xs text-[#666666]">
-                    — {block.source}
-                  </footer>
-                )}
+                {block.source && (() => {
+                  const safeSourceHref = getSafeHref(block.sourceUrl);
+                  return (
+                    <footer className="mt-2 font-mono text-xs text-[#666666] flex flex-wrap items-center gap-1.5">
+                      <span>—</span>
+                      {safeSourceHref ? (
+                        <a
+                          href={safeSourceHref}
+                          target={safeSourceHref.startsWith('/') ? undefined : '_blank'}
+                          rel={safeSourceHref.startsWith('/') ? undefined : 'noopener noreferrer'}
+                          className="inline-flex items-center gap-1.5 text-[#595959] underline underline-offset-4 decoration-[#BFBFBF] hover:text-[#111111] hover:decoration-[#111111] transition-colors"
+                        >
+                          <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{block.source}</span>
+                        </a>
+                      ) : (
+                        <span>{block.source}</span>
+                      )}
+                    </footer>
+                  );
+                })()}
               </blockquote>
             </EditorialReveal>
           );
@@ -785,8 +920,10 @@ export function RichContentBlocksView({
         if (block.type === 'key_cards') {
           const cards = block.cards || [];
           if (cards.length === 0) return null;
-          const colsClass =
-            block.columns === 2
+          const isFiveCards = cards.length === 5 && block.columns !== 2;
+          const colsClass = isFiveCards
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-6'
+            : block.columns === 2
               ? 'grid-cols-1 md:grid-cols-2'
               : 'grid-cols-1 md:grid-cols-3';
           return (
@@ -806,28 +943,37 @@ export function RichContentBlocksView({
                 </div>
               )}
               <div className={`grid ${colsClass} gap-6`}>
-                {cards.map((card, idx) => (
-                  <div
-                    key={`${block.id}-card-${idx}`}
-                    className="p-7 rounded-2xl bg-white border border-[#E5E5E5] space-y-4 flex flex-col justify-between"
-                  >
-                    {card.index && (
-                      <span className="font-serif italic text-2xl text-[#737373]">
-                        {card.index}
-                      </span>
-                    )}
-                    <div className="space-y-2.5">
-                      {card.title && (
-                        <h3 className="text-lg font-semibold text-[#111111]">{card.title}</h3>
+                {cards.map((card, idx) => {
+                  const spanClass = isFiveCards
+                    ? idx < 3
+                      ? 'lg:col-span-2'
+                      : idx === 4
+                        ? 'sm:col-span-2 lg:col-span-3'
+                        : 'lg:col-span-3'
+                    : '';
+                  return (
+                    <div
+                      key={`${block.id}-card-${idx}`}
+                      className={`p-6 sm:p-7 rounded-2xl bg-white border border-[#E5E5E5] space-y-4 flex flex-col justify-start ${spanClass}`}
+                    >
+                      {card.index && (
+                        <span className="font-serif italic text-2xl text-[#737373]">
+                          {card.index}
+                        </span>
                       )}
-                      {card.description && (
-                        <p className="text-sm leading-relaxed text-[#595959] whitespace-pre-line">
-                          {card.description}
-                        </p>
-                      )}
+                      <div className="space-y-2.5">
+                        {card.title && (
+                          <h3 className="text-lg font-semibold text-[#111111]">{card.title}</h3>
+                        )}
+                        {card.description && (
+                          <p className="text-sm leading-relaxed text-[#595959] whitespace-pre-line">
+                            {renderInlineLinks(card.description)}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </EditorialReveal>
           );
@@ -856,6 +1002,8 @@ export function RichContentBlocksView({
                 title={block.title}
                 caption={block.caption}
                 screenLabel={block.screenLabel}
+                linkUrl={block.linkUrl}
+                linkLabel={block.linkLabel}
                 onOpenLightbox={onOpenLightbox}
               />
             </EditorialReveal>
@@ -871,6 +1019,86 @@ export function RichContentBlocksView({
                 aspectRatio={block.aspectRatio}
                 slides={block.slides || []}
               />
+            </EditorialReveal>
+          );
+        }
+
+        if (block.type === 'live_preview') {
+          return (
+            <EditorialReveal key={block.id} y={24}>
+              <LivePreviewBlockView
+                title={block.title}
+                caption={block.caption}
+                url={block.url}
+                defaultMode={block.defaultMode}
+                allowModeSwitch={block.allowModeSwitch}
+                showUrlBar={block.showUrlBar}
+                desktopHeight={block.desktopHeight}
+              />
+            </EditorialReveal>
+          );
+        }
+
+        if (block.type === 'links') {
+          const validItems = (block.items || [])
+            .map((item) => ({
+              ...item,
+              safeHref: getSafeHref(item.url),
+            }))
+            .filter((item) => Boolean(item.label?.trim() && item.safeHref));
+          if (validItems.length === 0) return null;
+          return (
+            <EditorialReveal key={block.id} y={20} className="space-y-5 pt-4">
+              {(block.kicker || block.heading) && (
+                <div>
+                  {block.kicker && (
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#737373] mb-2">
+                      {block.kicker}
+                    </p>
+                  )}
+                  {block.heading && (
+                    <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#111111]">
+                      {block.heading}
+                    </h2>
+                  )}
+                </div>
+              )}
+              <ul className="divide-y divide-[#EAEAEA] border-y border-[#E5E5E5]">
+                {validItems.map((item, itemIdx) => {
+                  const isInternal = item.safeHref!.startsWith('/');
+                  return (
+                    <li
+                      key={`${block.id}-link-${itemIdx}`}
+                      className="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-6"
+                    >
+                      <div className="space-y-1 min-w-0">
+                        <a
+                          href={item.safeHref!}
+                          target={isInternal ? undefined : '_blank'}
+                          rel={isInternal ? undefined : 'noopener noreferrer'}
+                          className="group inline-flex items-baseline gap-2 text-sm sm:text-[15px] font-medium text-[#111111] underline underline-offset-4 decoration-[#C4C4C4] hover:decoration-[#111111] transition-colors"
+                        >
+                          <Link2
+                            className="w-3.5 h-3.5 shrink-0 translate-y-[2px] text-[#737373] group-hover:text-[#111111] transition-colors"
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </a>
+                        {item.note && (
+                          <p className="text-xs sm:text-[13px] leading-relaxed text-[#666666] pl-5.5">
+                            {item.note}
+                          </p>
+                        )}
+                      </div>
+                      {item.source && (
+                        <span className="font-mono text-[11px] text-[#737373] shrink-0 pl-5.5 sm:pl-0">
+                          {item.source}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </EditorialReveal>
           );
         }

@@ -4,9 +4,9 @@ let manifestCache: Record<string, string> = {};
 let versionCounter = 0;
 const listeners = new Set<() => void>();
 
-// Asynchronously fetch the lightweight (~25KB gzipped) blur-up manifest right after boot
-// so initial HTML -> JS startup never waits on image blur placeholders.
-if (typeof window !== 'undefined') {
+// Asynchronously fetch the lightweight (~25KB gzipped) blur-up manifest right after boot in production only
+// so dev refreshes skip downloading the full 358-image manifest chunk and startup stays instantaneous.
+if (import.meta.env.PROD && typeof window !== 'undefined') {
   import('virtual:lqip-manifest')
     .then((mod) => {
       manifestCache = mod.default || {};

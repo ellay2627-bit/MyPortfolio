@@ -1,4 +1,5 @@
 import { RichContentBlock, SiteContent } from '../types/cms';
+import { buildImageRowPatch, getImageRowColumns, getImageRowItems } from './imageRow';
 
 export interface StaticAssetRef {
   kind: 'work-cover' | 'work-banner' | 'work-screen' | 'work-block' | 'about' | 'ai-block';
@@ -51,8 +52,15 @@ function collectBlocksRefs(
     if (blk.type === 'image') {
       addRef(blk.src, { kind, label: `${labelPrefix} · 单图`, workId, workCode });
     } else if (blk.type === 'image_pair') {
-      addRef(blk.leftSrc, { kind, label: `${labelPrefix} · 双图左`, workId, workCode });
-      addRef(blk.rightSrc, { kind, label: `${labelPrefix} · 双图右`, workId, workCode });
+      const cols = getImageRowColumns(blk);
+      getImageRowItems(blk).forEach((item, idx) => {
+        addRef(item.src, {
+          kind,
+          label: `${labelPrefix} · ${cols}图并排 #${idx + 1}`,
+          workId,
+          workCode,
+        });
+      });
     } else if (blk.type === 'before_after') {
       addRef(blk.beforeSrc, { kind, label: `${labelPrefix} · 前后对比(前)`, workId, workCode });
       addRef(blk.afterSrc, { kind, label: `${labelPrefix} · 前后对比(后)`, workId, workCode });
@@ -123,7 +131,7 @@ export function scanSiteAssets(content: SiteContent): StaticAssetUsage[] {
   );
 
   for (const work of content.works) {
-    const prefix = `#${work.code} ${work.title}`;
+    const prefix = work.title || '未命名作品';
     addRef(work.coverSquare, {
       kind: 'work-cover',
       label: `${prefix} · 封面`,
@@ -216,10 +224,13 @@ function stripAssetFromBlocks(
       }
       next.push(blk);
     } else if (blk.type === 'image_pair') {
+      const cols = getImageRowColumns(blk);
+      const nextItems = getImageRowItems(blk).map((item) =>
+        item.src === targetPath ? { ...item, src: '' } : item
+      );
       next.push({
         ...blk,
-        leftSrc: blk.leftSrc === targetPath ? '' : blk.leftSrc,
-        rightSrc: blk.rightSrc === targetPath ? '' : blk.rightSrc,
+        ...buildImageRowPatch(cols, nextItems),
       });
     } else if (blk.type === 'before_after') {
       next.push({

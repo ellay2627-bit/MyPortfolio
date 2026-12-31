@@ -57,7 +57,7 @@ export function scheduleWorkspaceContentSync(content: SiteContent): void {
   workspaceSaveTimer = window.setTimeout(() => {
     workspaceSaveTimer = null;
     void syncWorkspaceContentNow(content);
-  }, 350);
+  }, 1500);
 }
 
 const WORK10_SHOWCASE_SEEDED_KEY = 'ellay_work10_showcase_seeded_v2';
@@ -117,6 +117,18 @@ export function loadDraftContent(): SiteContent | null {
       window.localStorage.setItem(WORK31_SEEDED_KEY, '1');
     }
 
+    if (
+      STATIC_SITE_CONTENT.selectedWorkConfig?.keywords &&
+      (!parsed.selectedWorkConfig?.keywords ||
+        Object.keys(parsed.selectedWorkConfig.keywords).length === 0)
+    ) {
+      parsed.selectedWorkConfig = {
+        ...parsed.selectedWorkConfig,
+        keywords: { ...STATIC_SITE_CONTENT.selectedWorkConfig.keywords },
+      };
+      draftChanged = true;
+    }
+
     if (draftChanged) {
       window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(parsed));
     }
@@ -171,7 +183,31 @@ export function useSiteContent(): {
   );
 
   useEffect(() => {
-    const sync = () => {
+    let lastSignature = '';
+    const readSignature = () => {
+      try {
+        return `${window.localStorage.getItem(PREVIEW_MODE_KEY) || '0'}::${
+          window.localStorage.getItem(DRAFT_STORAGE_KEY) || ''
+        }`;
+      } catch {
+        return '';
+      }
+    };
+    lastSignature = readSignature();
+
+    const sync = (event?: Event) => {
+      if (event instanceof StorageEvent) {
+        if (
+          event.key !== null &&
+          event.key !== DRAFT_STORAGE_KEY &&
+          event.key !== PREVIEW_MODE_KEY
+        ) {
+          return;
+        }
+      }
+      const nextSig = readSignature();
+      if (nextSig && nextSig === lastSignature) return;
+      lastSignature = nextSig;
       setIsPreviewingDraft(isDraftPreviewEnabled());
       setContent(getActiveSiteContent());
     };
@@ -186,28 +222,77 @@ export function useSiteContent(): {
   return { content, isPreviewingDraft };
 }
 
-export function usePendingAssetsMap(): Record<string, string> {
-  const [assetMap, setAssetMap] = useState<Record<string, string>>({});
+let cachedPendingAssetsMap: Record<string, string> = {};
+let pendingAssetsLoaded = false;
+let pendingAssetsInFlight: Promise<Record<string, string>> | null = null;
+const pendingAssetsListeners = new Set<(map: Record<string, string>) => void>();
+let pendingAssetsWindowBound = false;
 
-  useEffect(() => {
-    let active = true;
-    const refresh = async () => {
-      const list: PendingUploadAsset[] = await getAllPendingAssets();
-      if (!active) return;
+let devMissingSyncAttempted = false;
+
+function refreshSharedPendingAssets(): Promise<Record<string, string>> {
+  if (pendingAssetsInFlight) return pendingAssetsInFlight;
+  pendingAssetsInFlight = getAllPendingAssets()
+    .then((list: PendingUploadAsset[]) => {
       const next: Record<string, string> = {};
       for (const item of list) {
         next[item.publicPath] = item.previewDataUrl;
       }
-      setAssetMap(next);
-    };
+      cachedPendingAssetsMap = next;
+      pendingAssetsLoaded = true;
+      pendingAssetsListeners.forEach((cb) => cb(next));
 
-    refresh();
-    window.addEventListener('ellay:assets-updated', refresh);
+      if (import.meta.env.DEV && !devMissingSyncAttempted && list.length > 0) {
+        devMissingSyncAttempted = true;
+        for (const item of list) {
+          if (item.repoPath && item.base64Content) {
+            void fetch('/__local-cms/save-asset', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                repoPath: item.repoPath,
+                base64Content: item.base64Content,
+                onlyIfMissing: true,
+              }),
+            }).catch(() => {});
+          }
+        }
+      }
+
+      return next;
+    })
+    .finally(() => {
+      pendingAssetsInFlight = null;
+    });
+  return pendingAssetsInFlight;
+}
+
+export function usePendingAssetsMap(): Record<string, string> {
+  const [assetMap, setAssetMap] = useState<Record<string, string>>(
+    () => cachedPendingAssetsMap
+  );
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && !pendingAssetsWindowBound) {
+      pendingAssetsWindowBound = true;
+      window.addEventListener('ellay:assets-updated', () => {
+        void refreshSharedPendingAssets();
+      });
+    }
+
+    const listener = (next: Record<string, string>) => setAssetMap(next);
+    pendingAssetsListeners.add(listener);
+
+    if (!pendingAssetsLoaded) {
+      void refreshSharedPendingAssets();
+    } else if (assetMap !== cachedPendingAssetsMap) {
+      setAssetMap(cachedPendingAssetsMap);
+    }
+
     return () => {
-      active = false;
-      window.removeEventListener('ellay:assets-updated', refresh);
+      pendingAssetsListeners.delete(listener);
     };
-  }, []);
+  }, [assetMap]);
 
   return assetMap;
 }
@@ -281,7 +366,7 @@ export function getPublishedWorks(content: SiteContent): WorkEntry[] {
 export function getHeroOrbitalWorks(content: SiteContent): WorkEntry[] {
   const published = getPublishedWorks(content);
   const byId = new Map(published.map((w) => [w.id, w]));
-  const picked = content.heroConfig.orbitalWorkIds
+  const picked = (content.heroConfig?.orbitalWorkIds || [])
     .map((id) => byId.get(id))
     .filter((w): w is WorkEntry => Boolean(w));
   return picked.length > 0 ? picked.slice(0, 3) : published.slice(0, 3);
@@ -310,12 +395,27 @@ export function findWorkByParam(
 }
 
 export function generateNextWorkCode(works: WorkEntry[]): string {
-  let maxNum = 0;
+  const existing = new Set<string>();
   for (const w of works) {
-    const parsed = parseInt(w.code, 10);
-    if (!Number.isNaN(parsed) && parsed > maxNum) {
-      maxNum = parsed;
-    }
+    if (w.code) existing.add(w.code.toLowerCase());
+    if (w.legacySlug) existing.add(w.legacySlug.toLowerCase());
+    if (w.id) existing.add(w.id.toLowerCase());
   }
-  return String(maxNum + 1).padStart(2, '0');
+  const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+  for (let attempt = 0; attempt < 20; attempt++) {
+    let slug = '';
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      for (let i = 0; i < 8; i++) {
+        slug += chars[bytes[i] % chars.length];
+      }
+    } else {
+      for (let i = 0; i < 8; i++) {
+        slug += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+    if (!existing.has(slug)) return slug;
+  }
+  return `w${Date.now().toString(36)}`;
 }

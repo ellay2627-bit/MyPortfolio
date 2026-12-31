@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ellay-media-cache-v1';
+const CACHE_NAME = 'ellay-media-cache-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

@@ -1,6 +1,8 @@
-import { ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { ReactNode, createContext, useContext, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChapterPhase, ChapterPhaseContext } from './ParallaxChapter';
+
+export const EditorialRevealImmediateContext = createContext(false);
 
 interface EditorialRevealProps {
   children: ReactNode;
@@ -13,6 +15,8 @@ interface EditorialRevealProps {
    * that should trigger based on their own active viewport band rather than parent chapter.
    */
   independentViewport?: boolean;
+  /** Render immediately without initial opacity:0 delay (e.g. inside live portal transitions). */
+  immediate?: boolean;
 }
 
 /**
@@ -30,9 +34,12 @@ export function EditorialReveal({
   className = '',
   once = false,
   independentViewport = false,
+  immediate = false,
 }: EditorialRevealProps) {
   const prefersReduced = useReducedMotion();
   const chapterPhase = useContext(ChapterPhaseContext);
+  const contextImmediate = useContext(EditorialRevealImmediateContext);
+  const isImmediate = immediate || contextImmediate;
   const elRef = useRef<HTMLDivElement | null>(null);
 
   const useChapterDriven = chapterPhase !== null && !independentViewport;
@@ -40,7 +47,7 @@ export function EditorialReveal({
   const hasEnteredOnceRef = useRef(false);
 
   useEffect(() => {
-    if (useChapterDriven || prefersReduced) return;
+    if (isImmediate || useChapterDriven || prefersReduced) return;
 
     const updateBand = () => {
       const el = elRef.current;
@@ -71,9 +78,9 @@ export function EditorialReveal({
       window.removeEventListener('scroll', updateBand);
       window.removeEventListener('resize', updateBand);
     };
-  }, [once, prefersReduced, useChapterDriven]);
+  }, [isImmediate, once, prefersReduced, useChapterDriven]);
 
-  if (prefersReduced) {
+  if (prefersReduced || isImmediate) {
     return <div className={className}>{children}</div>;
   }
 

@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowUp,
   Check,
+  ExternalLink,
   Eye,
   EyeOff,
   Info,
@@ -23,13 +24,11 @@ interface AdminWorkEditorProps {
   categories: string[];
   capabilityOptions: string[];
   isSelectedWork: boolean;
-  isHeroOrbital: boolean;
-  heroCount: number;
   onToggleSelectedWork: () => void;
-  onToggleHeroOrbital: () => void;
   onAddCapability?: (name: string) => void;
   onChange: (nextWork: WorkEntry) => void;
   onClose: () => void;
+  uploadDir?: string;
 }
 
 type EditorSubTab = 'basic' | 'blocks' | 'structured';
@@ -39,13 +38,11 @@ export function AdminWorkEditor({
   categories,
   capabilityOptions,
   isSelectedWork,
-  isHeroOrbital,
-  heroCount,
   onToggleSelectedWork,
-  onToggleHeroOrbital,
   onAddCapability,
   onChange,
   onClose,
+  uploadDir = 'public/images',
 }: AdminWorkEditorProps) {
   const [subTab, setSubTab] = useState<EditorSubTab>('basic');
   const [copiedCode, setCopiedCode] = useState(false);
@@ -136,18 +133,28 @@ export function AdminWorkEditor({
             <span>保存并返回列表</span>
           </button>
           <h2 className="text-base sm:text-lg font-semibold text-[#111111] truncate">
-            #{work.code} · {work.title || '未命名作品'}
+            {work.title || '未命名作品'}
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={`/work/${work.code}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] text-xs font-medium text-[#111111] transition-colors"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>预览作品页</span>
+          </a>
+
           <button
             type="button"
             onClick={copyShareUrl}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E5E5] bg-white hover:border-[#111111] text-xs font-mono text-[#111111]"
           >
             {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
-            <span>{copiedCode ? '已复制分享链接' : `/work/${work.code}`}</span>
+            <span>{copiedCode ? '已复制分享链接' : '复制分享链接'}</span>
           </button>
 
           <button
@@ -190,22 +197,7 @@ export function AdminWorkEditor({
       {subTab === 'basic' && (
         <div className="space-y-6 bg-white p-5 sm:p-6 rounded-2xl border border-[#E5E5E5]">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-            <div className="sm:col-span-3">
-              <label className="block text-xs font-medium text-[#111111] mb-1.5">
-                分享数字编码 (URL 后缀)
-              </label>
-              <input
-                type="text"
-                value={work.code}
-                onChange={(e) =>
-                  patch({ code: e.target.value.replace(/[^a-zA-Z0-9_-]/g, '') })
-                }
-                placeholder="01"
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E5E5] text-sm font-mono focus:outline-none focus:border-[#111111]"
-              />
-            </div>
-
-            <div className="sm:col-span-9">
+            <div className="sm:col-span-12">
               <label className="block text-xs font-medium text-[#111111] mb-1.5">
                 作品标题
               </label>
@@ -383,23 +375,6 @@ export function AdminWorkEditor({
             >
               {isSelectedWork ? '✓ 已选入首页「代表作品」' : '+ 选入首页「代表作品」'}
             </button>
-            <button
-              type="button"
-              onClick={onToggleHeroOrbital}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                isHeroOrbital
-                  ? 'bg-[#111111] text-white border-[#111111]'
-                  : heroCount >= 3
-                  ? 'bg-[#F4F4F4] text-[#858585] border-[#E5E5E5] hover:border-[#111111]'
-                  : 'bg-white text-[#595959] border-[#D4D4D4] hover:border-[#111111]'
-              }`}
-            >
-              {isHeroOrbital
-                ? '✓ 已选入首屏 Hero 精选 (上限 3 席)'
-                : heroCount >= 3
-                ? '首屏 Hero 精选已满 (3/3)'
-                : `+ 选入首屏 Hero 精选 (${heroCount}/3)`}
-            </button>
           </div>
 
           {/* 能力标签 */}
@@ -460,23 +435,25 @@ export function AdminWorkEditor({
 
           <hr className="border-[#E5E5E5]" />
 
-          {/* 1:1 正方形封面 & 3:1 详情横幅主图 */}
+          {/* 4:3 作品封面 & 3:1 详情横幅主图 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <AdminImageField
-              label="1:1 正方形封面图"
-              hint="用于首页 Hero 精选卡片、「代表作品」卡片及「我的作品」列表 Hover 预览"
+              label="4:3 作品封面图"
+              hint="用于首页「代表作品」卡片及「我的作品」列表悬浮预览（建议分辨率 ≥ 1080×810px）"
               value={work.coverSquare}
               onChange={(coverSquare) => patch({ coverSquare })}
               folder="works"
-              aspect="square"
+              aspect="4x3"
+              uploadDir={uploadDir}
             />
             <AdminImageField
               label="详情页横幅主图 (3:1 超宽横幅)"
-              hint="用于作品详情页顶部 3:1 横幅大图展示（留空将自动复用正方形封面）"
+              hint="用于作品详情页顶部 3:1 横幅大图展示（留空将自动复用 4:3 封面）"
               value={work.coverBanner}
               onChange={(coverBanner) => patch({ coverBanner })}
               folder="works"
               aspect="banner3x1"
+              uploadDir={uploadDir}
             />
           </div>
 
@@ -593,13 +570,14 @@ export function AdminWorkEditor({
           <div className="space-y-1">
             <h3 className="text-sm font-semibold text-[#111111]">可视化图文与交互模块编辑器</h3>
             <p className="text-xs text-[#737373]">
-              可自由组合标题、长正文、单图、双图并排、<strong>前后对比滑杆（上传两张同尺寸前后图拖动对比）</strong>、图文混排、Bilibili 内嵌视频或引用金句，按从上到下顺序呈现在作品详情页中。
+              可自由组合标题、长正文、单图、多图并排（支持 2 / 3 / 4 图等高比例自适应与调序）、<strong>前后对比滑杆（上传两张同尺寸前后图拖动对比）</strong>、图文混排、Bilibili 内嵌视频或引用金句，按从上到下顺序呈现在作品详情页中。
             </p>
           </div>
           <AdminBlockEditor
             blocks={work.contentBlocks}
             onChange={(contentBlocks) => patch({ contentBlocks })}
             folder="works"
+            uploadDir={uploadDir}
           />
         </div>
       )}
@@ -892,6 +870,7 @@ export function AdminWorkEditor({
                       })
                     }
                     folder="works"
+                    uploadDir={uploadDir}
                   />
                   <input
                     type="text"
@@ -941,6 +920,7 @@ export function AdminWorkEditor({
                       })
                     }
                     folder="works"
+                    uploadDir={uploadDir}
                   />
                   <input
                     type="text"
@@ -1066,6 +1046,7 @@ export function AdminWorkEditor({
                       patch({ solutionScreens: next });
                     }}
                     folder="works"
+                    uploadDir={uploadDir}
                   />
                 </div>
               ))}

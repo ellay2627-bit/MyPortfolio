@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useSiteContent } from '../data/siteStore';
 import { AiParticleField } from './AiParticleField';
 import { EditorialReveal } from './EditorialReveal';
 import { ParallaxChapter } from './ParallaxChapter';
+import { FlipHoverText } from './Navbar';
 
 interface DiagonalInterludeProps {
-  onOpenAiPage: () => void;
+  onOpenAiPage: (origin?: { x: number; y: number }) => void;
 }
 
 interface BeatTiming {
@@ -38,11 +39,41 @@ function clamp01(v: number) {
  * - Flowing luminous pure-white & brand-ice "AI 与我" CTA entering standalone feature page `/ai-with-me`
  */
 export function DiagonalInterlude({ onOpenAiPage }: DiagonalInterludeProps) {
+  const prefersReduced = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  if (isDesktop && !prefersReduced) {
+    return null;
+  }
+
+  return (
+    <DiagonalInterludeInner
+      onOpenAiPage={onOpenAiPage}
+      prefersReduced={prefersReduced}
+    />
+  );
+}
+
+function DiagonalInterludeInner({
+  onOpenAiPage,
+  prefersReduced,
+}: DiagonalInterludeProps & { prefersReduced: boolean | null }) {
   const { content } = useSiteContent();
   const aiData = content.aiPhilosophy;
   const beats = aiData.beats;
 
-  const prefersReduced = useReducedMotion();
   const trackRef = useRef<HTMLDivElement | null>(null);
 
   const beatRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -307,7 +338,10 @@ export function DiagonalInterlude({ onOpenAiPage }: DiagonalInterludeProps) {
                 <button
                   type="button"
                   data-cursor="view"
-                  onClick={onOpenAiPage}
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    onOpenAiPage({ x: rect.left + rect.width * 0.5, y: rect.top + rect.height * 0.5 });
+                  }}
                   className="relative overflow-hidden inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[#F2F2F2] text-[#111111] text-xs sm:text-sm font-semibold tracking-wide shadow-[0_0_24px_rgba(255,255,255,0.35)] hover:shadow-[0_0_40px_rgba(255,255,255,0.85)] transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {/* Brisk light sheen synced with the pulse, then rests */}
@@ -372,11 +406,14 @@ export function DiagonalInterlude({ onOpenAiPage }: DiagonalInterludeProps) {
             )}
             <button
               type="button"
-              onClick={onOpenAiPage}
-              className="relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[#F2F2F2] text-[#111111] text-sm font-semibold shadow-[0_0_24px_rgba(255,255,255,0.4)] transition-all"
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                onOpenAiPage({ x: rect.left + rect.width * 0.5, y: rect.top + rect.height * 0.5 });
+              }}
+              className="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[#F2F2F2] text-[#111111] text-sm font-semibold shadow-[0_0_24px_rgba(255,255,255,0.4)] transition-all cursor-pointer"
             >
-              <span>{aiData.buttonLabel}</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <FlipHoverText text={aiData.buttonLabel} />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </div>

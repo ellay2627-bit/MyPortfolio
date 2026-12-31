@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { Flame, X } from 'lucide-react';
 import { AbilityRadarItem } from '../types/cms';
 import { useSiteContent } from '../data/siteStore';
@@ -245,7 +246,36 @@ export function AboutDrawerModal({ open, onClose }: AboutDrawerModalProps) {
   const { content } = useSiteContent();
   const aboutData = content.about;
   const [activeTab, setActiveTab] = useState<ResumeTab>('experience');
+  const [rendered, setRendered] = useState(open);
+  const [visible, setVisible] = useState(false);
   const prefersReduced = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      if (prefersReduced) {
+        setVisible(true);
+        return;
+      }
+      const raf = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    setVisible(false);
+    const activeEl = document.activeElement;
+    if (activeEl instanceof HTMLElement && dialogRef.current?.contains(activeEl)) {
+      activeEl.blur();
+    }
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new CustomEvent('portfolio:scroll-sync', { detail: { immediate: false } }));
+    });
+    const unmountTimer = window.setTimeout(
+      () => setRendered(false),
+      prefersReduced ? 0 : 240
+    );
+    return () => window.clearTimeout(unmountTimer);
+  }, [open, prefersReduced]);
 
   useEffect(() => {
     if (!open) return;
@@ -256,106 +286,82 @@ export function AboutDrawerModal({ open, onClose }: AboutDrawerModalProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="about-drawer-title"
-          data-cursor-theme="dark"
-          data-lenis-prevent=""
-          data-lenis-prevent-wheel=""
-          data-lenis-prevent-touch=""
-          initial={prefersReduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={prefersReduced ? undefined : { opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#111111]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+  if (!rendered || typeof document === 'undefined') return null;
+
+  const isActive = open && visible;
+
+  return createPortal(
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal={open}
+      aria-hidden={!open}
+      aria-labelledby="about-drawer-title"
+      data-cursor-theme="dark"
+      onClick={open ? onClose : undefined}
+      className={`fixed inset-0 z-50 bg-[#111111]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 transition-opacity duration-200 ${
+        isActive ? 'opacity-100' : 'opacity-0'
+      } ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className={`w-full max-w-5xl h-[84vh] max-h-[780px] rounded-2xl bg-[#FCFCFC] border border-[#E5E5E5] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-0 transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isActive ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-4 scale-[0.975]'
+        }`}
+      >
+        {/* Left Main Content (8 cols) */}
+        <div
+          data-cursor-theme="light"
+          className="md:col-span-8 flex flex-col h-full min-h-0 overflow-hidden"
         >
-          <motion.div
-            data-lenis-prevent=""
-            data-lenis-prevent-wheel=""
-            data-lenis-prevent-touch=""
-            onWheel={(e) => e.stopPropagation()}
-            initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.965 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: 14, scale: 0.975 }}
-            transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl h-[84vh] max-h-[780px] min-h-[480px] rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-0"
-          >
-            {/* Left Main Content (8 cols) */}
+          {/* Fixed Top Tabs Header */}
+          <div className="shrink-0 px-5 sm:px-8 pt-6 pb-4 border-b border-[#E5E5E5] bg-white flex items-center justify-between gap-4">
             <div
-              data-cursor-theme="light"
-              className="md:col-span-8 flex flex-col h-full min-h-0 overflow-hidden"
+              role="tablist"
+              aria-label="个人履历切换"
+              className="inline-flex items-center gap-1.5"
             >
-              {/* Fixed Top Tabs Header */}
-              <div className="shrink-0 px-5 sm:px-8 pt-6 pb-4 border-b border-[#E5E5E5] bg-white flex items-center justify-between gap-4">
-                <div
-                  role="tablist"
-                  aria-label="个人履历切换"
-                  className="inline-flex items-center gap-1.5"
-                >
-                  {TABS.map((tab) => {
-                    const isSelected = activeTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isSelected}
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`relative px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
-                          isSelected
-                            ? 'text-white'
-                            : 'text-[#595959] bg-[#F2F2F2] hover:text-[#111111]'
-                        }`}
-                      >
-                        {isSelected && (
-                          <motion.span
-                            layoutId="resume-modal-tab-pill"
-                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-full bg-[#111111]"
-                          />
-                        )}
-                        <span className="relative z-10">{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+              {TABS.map((tab) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`relative px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                      isSelected
+                        ? 'bg-[#111111] text-white'
+                        : 'text-[#595959] bg-[#F2F2F2] hover:text-[#111111]'
+                    }`}
+                  >
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="关闭我的履历"
-                  className="md:hidden w-9 h-9 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-center text-[#111111]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="关闭我的履历"
+              className="md:hidden w-9 h-9 rounded-full border border-[#E5E5E5] bg-[#FCFCFC] flex items-center justify-center text-[#111111]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
 
-              {/* Scrollable Tab Body */}
+          {/* Scrollable Tab Body */}
+          <div
+            tabIndex={0}
+            className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8 focus-visible:outline-none"
+          >
+            {activeTab === 'experience' && (
               <div
-                tabIndex={0}
-                data-lenis-prevent=""
-                data-lenis-prevent-wheel=""
-                data-lenis-prevent-touch=""
-                onWheel={(e) => e.stopPropagation()}
-                onTouchMove={(e) => e.stopPropagation()}
-                className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8 focus-visible:outline-none"
+                key="tab-experience"
+                className="relative pl-6 border-l border-[#DFDFDF] space-y-7 pb-4"
               >
-                <AnimatePresence mode="wait">
-                  {activeTab === 'experience' && (
-                    <motion.div
-                      key="tab-experience"
-                      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                      transition={{ duration: 0.24 }}
-                      className="relative pl-6 border-l border-[#DFDFDF] space-y-7 pb-4"
-                    >
                       {aboutData.timeline.map((item, idx) => (
                         <div key={`${item.period}-${item.company}`} className="relative">
                           <span
@@ -385,54 +391,39 @@ export function AboutDrawerModal({ open, onClose }: AboutDrawerModalProps) {
                           </p>
                         </div>
                       ))}
-                    </motion.div>
-                  )}
-
-                  {activeTab === 'milestones' && (
-                    <motion.div
-                      key="tab-milestones"
-                      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                      transition={{ duration: 0.24 }}
-                      className="space-y-8 pb-4"
-                    >
-                      {aboutData.milestones.map((m) => (
-                        <div key={m.year + m.title} className="space-y-1.5">
-                          <div className="text-3xl sm:text-4xl font-bold tracking-tight text-[#D8D8D8] leading-none tabular-nums select-none">
-                            {m.year}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                            <span className="px-2 py-0.5 rounded bg-[#EFEFEF] border border-[#E0E0E0] text-[#111111] text-[11px] font-medium whitespace-nowrap">
-                              {m.tag}
-                            </span>
-                            <h3 className="text-base sm:text-lg font-semibold text-[#111111]">
-                              {m.title}
-                            </h3>
-                          </div>
-                          <p className="text-xs sm:text-sm leading-relaxed text-[#595959]">
-                            {m.detail}
-                          </p>
-                        </div>
-                      ))}
-                    </motion.div>
-                  )}
-
-                  {activeTab === 'abilities' && (
-                    <motion.div
-                      key="tab-abilities"
-                      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                      transition={{ duration: 0.24 }}
-                      className="pb-2"
-                    >
-                      <MonochromeAbilityRadar items={aboutData.abilities} />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
-            </div>
+            )}
+
+            {activeTab === 'milestones' && (
+              <div key="tab-milestones" className="space-y-8 pb-4">
+                {aboutData.milestones.map((m) => (
+                  <div key={m.year + m.title} className="space-y-1.5">
+                    <div className="text-3xl sm:text-4xl font-bold tracking-tight text-[#D8D8D8] leading-none tabular-nums select-none">
+                      {m.year}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <span className="px-2 py-0.5 rounded bg-[#EFEFEF] border border-[#E0E0E0] text-[#111111] text-[11px] font-medium whitespace-nowrap">
+                        {m.tag}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-semibold text-[#111111]">
+                        {m.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#595959]">
+                      {m.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'abilities' && (
+              <div key="tab-abilities" className="pb-2">
+                <MonochromeAbilityRadar items={aboutData.abilities} />
+              </div>
+            )}
+          </div>
+        </div>
 
             {/* Right Dark Monochrome Editorial Column (4 cols) */}
             <div
@@ -473,9 +464,8 @@ export function AboutDrawerModal({ open, onClose }: AboutDrawerModalProps) {
                 </p>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>,
+    document.body
   );
 }

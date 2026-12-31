@@ -136,10 +136,10 @@ export async function publishSiteToGitHub(params: {
     sha: string | null;
   }[] = [];
 
-  // 1. 只上传当前 JSON 中仍在被引用的新增原图（或媒体库直接上传的新增静态图）
+  // 1. 只上传当前 JSON 中仍在被引用的新增原图（或媒体库直接批量上传的静态图）
   const serializedJson = JSON.stringify(content, null, 2);
   const referencedAssets = pendingAssets.filter(
-    (asset) => serializedJson.includes(asset.publicPath) || asset.repoPath.startsWith('public/images/') || asset.repoPath.startsWith('public/uploads/')
+    (asset) => serializedJson.includes(asset.publicPath) || Boolean(asset.preserveUnreferenced)
   );
   const uploadedRepoPathSet = new Set(referencedAssets.map((a) => a.repoPath));
 

@@ -123,7 +123,7 @@ export function AdminMediaLibraryTab({
     setUploading(true);
     try {
       for (const f of files) {
-        await stageImageUpload(f, 'works', uploadTargetDir);
+        await stageImageUpload(f, 'works', uploadTargetDir, true);
       }
       onToast(`已暂存 ${files.length} 张静态图片（推送到 GitHub 后正式生效）`);
     } catch (err) {
@@ -157,21 +157,23 @@ export function AdminMediaLibraryTab({
       title: `确认删除图片「${filename}」？`,
       description:
         refCount > 0
-          ? `该图片当前正在被 ${refCount} 处作品或模块引用！删除后将立即清空这些位置的配图引用，并在下次推送 GitHub 时从仓库彻底删除源文件 (${publicPath})。`
+          ? isPending
+            ? `该待上传图片当前正在被 ${refCount} 处作品或模块引用！删除后将立即清空引用并移除本地待上传文件 (${publicPath})。`
+            : `该图片当前正在被 ${refCount} 处作品或模块引用！删除后将清空这些位置的引用，并在下次推送 GitHub 时从仓库彻底删除源文件 (${publicPath})；推送前仍可通过「恢复线上版」找回。`
           : isPending
-          ? `将从浏览器待上传队列中移除此图片 (${publicPath})，无法恢复。`
-          : `将移除图片引用并加入待清理队列，下次推送 GitHub 时会从仓库删除此文件 (${publicPath})。`,
+          ? `将从浏览器待上传队列及本地工作区临时文件中移除此图片 (${publicPath})，无法恢复。`
+          : `将移除图片引用并加入待清理队列，下次推送 GitHub 时才会从仓库删除源文件 (${publicPath})；推送前仍可通过「恢复线上版」恢复。`,
       confirmLabel: '确认删除图片',
     });
     if (!ok) return;
 
     onUpdateDraft((prev) => removeAssetReferencesFromContent(prev, publicPath));
-    await tryDeleteWorkspaceAsset(publicPath);
     if (isPending) {
+      await tryDeleteWorkspaceAsset(publicPath);
       await removePendingAsset(publicPath);
       onToast('已移除待上传图片及工作区对应文件');
     } else {
-      onToast('已移除图片引用，并加入「待从仓库彻底删除」队列');
+      onToast('已移除图片引用，并加入「待从仓库彻底删除」队列（推送前未删本地原图）');
     }
   };
 
@@ -319,7 +321,7 @@ export function AdminMediaLibraryTab({
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="搜索文件名、作品编号（如 #01）或标题..."
+              placeholder="搜索文件名或作品标题..."
               className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-xs focus:outline-none focus:border-[#111111]"
             />
           </div>

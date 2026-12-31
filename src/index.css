@@ -5,9 +5,9 @@
   --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #FAFAFA;
+  --color-canvas: #FCFCFC;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F4F4F4;
+  --color-surface-subtle: #F7F7F7;
   --color-ink: #111111;
   --color-ink-muted: #595959;
   --color-ink-subtle: #858585;
@@ -157,3 +157,120 @@
   animation: ellay-skeleton-sweep 1.6s ease-in-out infinite;
   pointer-events: none;
 }
+
+/* Apple Intelligence / Siri-inspired iridescent AI Easter Egg animations */
+@property --ai-aurora-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ai-aurora-spin {
+  0% {
+    --ai-aurora-angle: 0deg;
+  }
+  100% {
+    --ai-aurora-angle: 360deg;
+  }
+}
+
+@keyframes ai-aurora-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    filter: blur(26px) saturate(1.18);
+  }
+  33% {
+    opacity: 0.96;
+    filter: blur(32px) saturate(1.32);
+  }
+  66% {
+    opacity: 0.84;
+    filter: blur(22px) saturate(1.24);
+  }
+}
+
+@keyframes ai-edge-tremble {
+  0%, 100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.9985);
+  }
+  50% {
+    opacity: 0.76;
+    transform: scale(1.001);
+  }
+  75% {
+    opacity: 0.95;
+    transform: scale(0.999);
+  }
+}
+
+@keyframes ai-idle-halo {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.56;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ai-mote-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  28% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--mote-dx, 0px), var(--mote-dy, -26px), 0) scale(1.15);
+  }
+}
+
+@keyframes ai-pulse-wave {
+  0% {
+    opacity: 0;
+    transform: scale(0.06);
+  }
+  12% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.92);
+  }
+}
+
+@keyframes ai-lens-impulse {
+  0% {
+    transform: perspective(1400px) scale(1) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
+  }
+  18% {
+    transform: perspective(1400px) scale(1.006) rotateX(-0.2deg) rotateY(0.18deg) translate3d(-0.4px, -0.3px, 0);
+  }
+  38% {
+    transform: perspective(1400px) scale(1.002) rotateX(0.12deg) rotateY(-0.1deg) translate3d(0.3px, 0.2px, 0);
+  }
+  64% {
+    transform: perspective(1400px) scale(1.003) rotateX(-0.05deg) rotateY(0.04deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: perspective(1400px) scale(1) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-aurora-animated {
+    animation: none !important;
+  }
+}
+

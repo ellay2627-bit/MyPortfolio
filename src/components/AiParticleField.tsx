@@ -1,112 +1,84 @@
 import { useEffect, useRef } from 'react';
 import { MotionValue, useReducedMotion } from 'motion/react';
+import { drawBokehParticle, getBokehAtlas } from '../utils/bokehSprites';
 
 interface AiParticleFieldProps {
   scrollYProgress: MotionValue<number>;
+  /**
+   * When true (desktop unified sticky stage):
+   * - 0.00 -> 0.29: Centered scroll-rotated monochrome stardust sphere
+   * - 0.29 -> 0.51: Left (0.24W) 4-Point AI Crystal Star
+   * - 0.51 -> 0.72: Right (0.76W) Swirling Stardust Vortex Funnel
+   * - 0.72 -> 0.87: Left (0.24W) Volumetric Tubular 3D DNA Double Helix
+   * - 0.87 -> 1.00: Center (0.50W) DNA scatters outward into ambient drifting background particles
+   */
+  includeIntroOrb?: boolean;
+  /**
+   * Normalized [0..1] ink inversion (0 = dark #111 ink on light #F4F4F4, 1 = bright #FFF starlight on dark #0F0F0F).
+   */
+  invertProgress?: MotionValue<number>;
+  /**
+   * Set to false when stage is off-screen / visibility:hidden so 6,400 particles stop burning CPU/GPU.
+   */
+  active?: boolean;
 }
 
 interface Particle {
-  // Shape 1 (Left): Bold 3D "AI" Typography
-  x1: number;
-  y1: number;
-  z1: number;
-  g1: number; // 0 = 'A', 1 = 'I'
-  // Shape 2 (Right): Twin 4-Point AI Sparkle Stars (1 large + 1 small, stored in local star coords + center)
-  x2Local: number;
-  y2Local: number;
-  z2Local: number;
-  cx2: number;
-  cy2: number;
-  cz2: number;
-  g2: number; // 0 = Large Star, 1 = Small Star
-  // Shape 3 (Left): Rotating 3D Earth Globe + Tilted Orbital Ring
+  // Shape 0 (Center): Dense Clustered Stardust Sphere + Tilted Orbital Ribbon Clouds
+  x0: number;
+  y0: number;
+  z0: number;
+  g0: number;
+  // Shape 1 (Left): Faceted Monochrome 4-Point AI Stars
+  x1Local: number;
+  y1Local: number;
+  z1Local: number;
+  cx1: number;
+  cy1: number;
+  cz1: number;
+  g1: number;
+  // Shape 2 (Right): 3D Swirling Stardust Vortex Funnel
+  funnelY: number;
+  funnelRadius: number;
+  funnelAngle0: number;
+  funnelNormY: number;
+  g2: number;
+  // Shape 3 (Left): Volumetric Tubular 3D DNA Double Helix + Cylindrical Rungs
   x3: number;
   y3: number;
   z3: number;
-  g3: number; // 0 = Globe, 1 = Orbital Ring
-  isContinent: boolean;
-  // Live screen coordinates
+  g3: number;
+  // Shape 4 (Full-Bleed Ambient): Dispersed Background Particles for Honors Handoff
+  x4: number;
+  y4: number;
+  z4: number;
+  driftFreqX: number;
+  driftFreqY: number;
+  // Rendering & enhanced sparkle modulation
   px: number;
   py: number;
+  pz: number;
   size: number;
-  alpha: number;
-  phase: number;
-  isBrightNode: boolean;
+  baseAlpha: number;
+  phaseA: number;
+  phaseB: number;
+  twinkleSpeedA: number;
+  twinkleSpeedB: number;
+  sparkExponent: number;
+  hasFilament: boolean;
+  isFocalGrain: boolean;
 }
 
-const PARTICLE_COUNT = 560;
+const PARTICLE_COUNT = 6400;
 
-function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-}
-
-// Deterministic pseudo-random helper [0, 1) so silhouettes stay crisp & consistent
-function hash01(seed: number): number {
+function seededRand(seed: number): number {
   const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
   return x - Math.floor(x);
 }
 
-function sampleSegmentRibbon(
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  halfWidth: number,
-  tAlong: number,
-  tAcross: number,
-  tDepth: number
-) {
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len;
-  const ny = dx / len;
-  // Bias slightly toward outer contour edges so letter silhouettes read razor-sharp
-  const acrossBias =
-    Math.sign(tAcross - 0.5) * Math.pow(Math.abs((tAcross - 0.5) * 2), 0.72) * halfWidth;
-  return {
-    x: x0 + dx * tAlong + nx * acrossBias,
-    y: y0 + dy * tAlong + ny * acrossBias,
-    z: (tDepth - 0.5) * 0.30,
-  };
-}
-
-// Procedural spherical Earth continent lobes (lat in [-PI/2, PI/2], lon in [-PI, PI])
-function isEarthContinent(lat: number, lon: number): boolean {
-  const degLat = (lat * 180) / Math.PI;
-  const degLon = (lon * 180) / Math.PI;
-
-  const blobs: [number, number, number, number][] = [
-    // North America
-    [48, -104, 24, 34],
-    [25, -96, 14, 18],
-    // South America
-    [-14, -60, 22, 16],
-    [-34, -66, 16, 8],
-    // Europe
-    [52, 18, 16, 22],
-    // Africa
-    [12, 16, 22, 22],
-    [-16, 24, 18, 12],
-    // Asia (Eurasia main + India + East Asia)
-    [54, 78, 22, 46],
-    [34, 106, 18, 24],
-    [20, 78, 13, 12],
-    // Australia
-    [-25, 135, 13, 18],
-  ];
-
-  for (let i = 0; i < blobs.length; i++) {
-    const [bLat, bLon, rLat, rLon] = blobs[i];
-    const dLat = (degLat - bLat) / rLat;
-    const dLon = (degLon - bLon) / rLon;
-    const ripple = Math.sin(degLat * 0.14 + degLon * 0.11) * 0.22;
-    if (dLat * dLat + dLon * dLon < 1.0 + ripple) {
-      return true;
-    }
-  }
-  return false;
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
 }
 
 function astroidPoint(theta: number, radius: number) {
@@ -118,185 +90,285 @@ function astroidPoint(theta: number, radius: number) {
   };
 }
 
+function norm3(x: number, y: number, z: number): [number, number, number] {
+  const len = Math.hypot(x, y, z) || 1;
+  return [x / len, y / len, z / len];
+}
+
+function cross3(
+  ax: number,
+  ay: number,
+  az: number,
+  bx: number,
+  by: number,
+  bz: number
+): [number, number, number] {
+  return [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
+}
+
 function createParticles(): Particle[] {
   const list: Particle[] = [];
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-  // Shape 1 allocations: 340 for 'A', 220 for 'I'
-  const aCount = 340;
-  // Shape 2 allocations: 390 for Big Star, 170 for Small Star
-  const bigStarCount = 390;
-  // Shape 3 allocations: 455 for Earth Globe, 105 for Orbital Ring
-  const globeCount = 455;
+  const orbBodyCount = 3820;
+  const bigStarCount = 4720;
+  const dnaStrandCount = 4860;
+
+  const dnaTurns = 1.65;
+  const dnaR = 0.62;
+  const dnaHalfH = 1.24;
+  const omega = dnaTurns * Math.PI * 2;
+  const vySlope = dnaHalfH * 2;
+  const strandTubeR = 0.145;
+  const totalRungs = 12;
+  const rungTubeR = 0.044;
 
   for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const r1 = seededRand(i + 1);
+    const r2 = seededRand(i + 1013);
+    const r3 = seededRand(i + 2029);
+    const r4 = seededRand(i + 3049);
+    const r5 = seededRand(i + 4093);
+    const r6 = seededRand(i + 5113);
+    const r7 = seededRand(i + 6173);
+
     // =========================================================================
-    // 1. BOLD MONUMENTAL "AI" TYPOGRAPHY
+    // 0. LUSH 4,800-GRAIN SAND-CLOUD SPHERE + 4 ORBITAL RIBBON STREAMS
     // =========================================================================
-    let x1 = 0;
-    let y1 = 0;
-    let z1 = 0;
+    let x0 = 0;
+    let y0 = 0;
+    let z0 = 0;
+    let g0 = 0;
+
+    if (i < orbBodyCount) {
+      g0 = 0;
+      const yUnit = 1 - (i / (orbBodyCount - 1)) * 2;
+      const rLat = Math.sqrt(Math.max(0, 1 - yUnit * yUnit));
+      const patchOffset = Math.sin(yUnit * 8.5 + r1 * 2.4) * 0.22 + (r2 - 0.5) * 0.18;
+      const lon = goldenAngle * i + patchOffset;
+      const shellR = 0.88 + (r3 - 0.5) * 0.18;
+      x0 = Math.cos(lon) * rLat * shellR;
+      y0 = yUnit * shellR;
+      z0 = Math.sin(lon) * rLat * shellR;
+    } else {
+      const ribbonIdx = i - orbBodyCount;
+      const ribbonTotal = PARTICLE_COUNT - orbBodyCount;
+      const band = (ribbonIdx % 4) + 1;
+      g0 = band;
+      const t = (ribbonIdx / ribbonTotal) * Math.PI * 4 + (r1 - 0.5) * 0.07;
+      const ribbonRadius = 1.02 + band * 0.055 + (r2 - 0.5) * 0.05;
+      const clusterJitter = (r3 - 0.5) * (0.05 + Math.pow(r4, 1.8) * 0.16);
+      const rx = Math.cos(t) * (ribbonRadius + clusterJitter);
+      const ry = Math.sin(t * 2 + band) * 0.17 + (r5 - 0.5) * 0.08;
+      const rz = Math.sin(t) * (ribbonRadius + clusterJitter);
+      const tilt = (band - 2.5) * 0.42;
+      const yaw = band * 0.55;
+      const tx = rx * Math.cos(tilt) - ry * Math.sin(tilt);
+      const ty = rx * Math.sin(tilt) + ry * Math.cos(tilt);
+      x0 = tx * Math.cos(yaw) - rz * Math.sin(yaw);
+      y0 = ty;
+      z0 = tx * Math.sin(yaw) + rz * Math.cos(yaw);
+    }
+
+    // =========================================================================
+    // 1. VOLUMETRIC 4-POINT AI CRYSTAL STARS
+    // =========================================================================
+    let x1Local = 0;
+    let y1Local = 0;
+    let z1Local = 0;
+    let cx1 = 0;
+    let cy1 = 0;
+    let cz1 = 0;
     let g1 = 0;
 
-    if (i < aCount) {
-      g1 = 0; // Letter "A" centered around x = -0.46
-      const u1 = hash01(i * 3 + 1);
-      const u2 = hash01(i * 3 + 2);
-      const u3 = hash01(i * 3 + 3);
-      const seg = i % 10;
-      if (seg < 4) {
-        // Left diagonal leg of A
-        const pt = sampleSegmentRibbon(-0.92, 0.72, -0.46, -0.72, 0.115, u1, u2, u3);
-        x1 = pt.x;
-        y1 = pt.y;
-        z1 = pt.z;
-      } else if (seg < 8) {
-        // Right diagonal leg of A
-        const pt = sampleSegmentRibbon(-0.46, -0.72, 0.0, 0.72, 0.115, u1, u2, u3);
-        x1 = pt.x;
-        y1 = pt.y;
-        z1 = pt.z;
-      } else {
-        // Crossbar of A
-        const pt = sampleSegmentRibbon(-0.74, 0.22, -0.18, 0.22, 0.085, u1, u2, u3);
-        x1 = pt.x;
-        y1 = pt.y;
-        z1 = pt.z;
-      }
-    } else {
-      g1 = 1; // Letter "I" centered at x = +0.62
-      const j = i - aCount;
-      const u1 = hash01(j * 5 + 11);
-      const u2 = hash01(j * 5 + 13);
-      const u3 = hash01(j * 5 + 17);
-      const seg = j % 5;
-      if (seg < 3) {
-        // Main vertical stem of I
-        const pt = sampleSegmentRibbon(0.62, -0.68, 0.62, 0.68, 0.115, u1, u2, u3);
-        x1 = pt.x;
-        y1 = pt.y;
-        z1 = pt.z;
-      } else if (seg === 3) {
-        // Top cap bar
-        const pt = sampleSegmentRibbon(0.32, -0.68, 0.92, -0.68, 0.082, u1, u2, u3);
-        x1 = pt.x;
-        y1 = pt.y;
-        z1 = pt.z;
-      } else {
-        // Bottom cap bar
-        const pt = sampleSegmentRibbon(0.32, 0.68, 0.92, 0.68, 0.082, u1, u2, u3);
-        x1 = pt.x;
-        y1 = pt.y;
-        z1 = pt.z;
-      }
-    }
-
-    // =========================================================================
-    // 2. TWIN 3D FACETED 4-POINT AI CRYSTALS (1 LARGE + 1 SMALL)
-    // =========================================================================
-    let x2Local = 0;
-    let y2Local = 0;
-    let z2Local = 0;
-    let cx2 = 0;
-    let cy2 = 0;
-    let cz2 = 0;
-    let g2 = 0;
-
     if (i < bigStarCount) {
-      g2 = 0;
-      cx2 = -0.2;
-      cy2 = 0.14;
-      cz2 = 0;
-      const maxR = 1.06;
-      const theta = (i / bigStarCount) * Math.PI * 2;
-      const shellChoice = i % 12;
+      g1 = 0;
+      cx1 = -0.15;
+      cy1 = 0.08;
+      cz1 = 0;
+      const maxR = 1.16;
+      const theta = (i / bigStarCount) * Math.PI * 2 + (r1 - 0.5) * 0.05;
+      const shellChoice = r2;
       const shellR =
-        shellChoice < 6
-          ? maxR
-          : shellChoice < 9
-          ? 0.72
-          : shellChoice < 11
-          ? 0.42
-          : 0.14;
+        shellChoice < 0.48
+          ? maxR * (0.93 + r3 * 0.1)
+          : shellChoice < 0.76
+          ? 0.76 * (0.88 + r3 * 0.18)
+          : shellChoice < 0.92
+          ? 0.46 * (0.85 + r3 * 0.22)
+          : 0.18 * (0.7 + r3 * 0.5);
       const starPt = astroidPoint(theta, shellR);
-      const rNorm = shellR / maxR;
-      const bevelDepth = (1 - rNorm) * 0.44;
-      x2Local = starPt.x;
-      y2Local = starPt.y;
-      z2Local = (i % 2 === 0 ? 1 : -1) * bevelDepth;
+      const rNorm = Math.min(1, shellR / maxR);
+      const bevelDepth = (1 - rNorm) * 0.48 + (r4 - 0.5) * 0.11;
+      x1Local = starPt.x + (r5 - 0.5) * 0.048;
+      y1Local = starPt.y + (r6 - 0.5) * 0.048;
+      z1Local = (i % 2 === 0 ? 1 : -1) * bevelDepth;
     } else {
-      g2 = 1;
-      cx2 = 0.74;
-      cy2 = -0.64;
-      cz2 = 0.18;
+      g1 = 1;
+      cx1 = 0.76;
+      cy1 = -0.64;
+      cz1 = 0.2;
       const j = i - bigStarCount;
       const smallTotal = PARTICLE_COUNT - bigStarCount;
-      const maxR = 0.46;
-      const theta = (j / smallTotal) * Math.PI * 2;
-      const shellChoice = j % 6;
-      const shellR = shellChoice < 3 ? maxR : shellChoice < 5 ? 0.28 : 0.1;
+      const maxR = 0.45;
+      const theta = (j / smallTotal) * Math.PI * 2 + (r1 - 0.5) * 0.07;
+      const shellR =
+        r2 < 0.52
+          ? maxR * (0.92 + r3 * 0.11)
+          : r2 < 0.85
+          ? 0.25 * (0.88 + r3 * 0.18)
+          : 0.11;
       const starPt = astroidPoint(theta, shellR);
-      const rNorm = shellR / maxR;
+      const rNorm = Math.min(1, shellR / maxR);
       const bevelDepth = (1 - rNorm) * 0.22;
-      x2Local = starPt.x;
-      y2Local = starPt.y;
-      z2Local = (j % 2 === 0 ? 1 : -1) * bevelDepth;
+      x1Local = starPt.x + (r4 - 0.5) * 0.028;
+      y1Local = starPt.y + (r5 - 0.5) * 0.028;
+      z1Local = (j % 2 === 0 ? 1 : -1) * bevelDepth;
     }
 
     // =========================================================================
-    // 3. ROTATING 3D AI EARTH GLOBE + ORBITAL SATELLITE RING
+    // 2. DENSE 6-STREAM 3D STARDUST VORTEX FUNNEL
+    // =========================================================================
+    const funnelNormY = Math.pow(i / (PARTICLE_COUNT - 1), 0.96);
+    const funnelY = 1.08 - funnelNormY * 2.16 + (r1 - 0.5) * 0.055;
+    const g2 = i % 6;
+    const baseConeR = 0.07 + Math.pow(funnelNormY, 1.82) * 1.14;
+    const funnelRadialSpread = (r2 - 0.5) * (0.055 + funnelNormY * 0.17);
+    const funnelRadius = Math.max(0.045, baseConeR + funnelRadialSpread);
+    const funnelAngle0 =
+      funnelNormY * Math.PI * 11.4 + (g2 * Math.PI * 2) / 6 + (r3 - 0.5) * 0.34;
+
+    // =========================================================================
+    // 3. VOLUMETRIC TUBULAR 3D DNA DOUBLE HELIX + 12 CYLINDRICAL RUNGS
     // =========================================================================
     let x3 = 0;
     let y3 = 0;
     let z3 = 0;
     let g3 = 0;
-    let isContinent = false;
 
-    if (i < globeCount) {
-      g3 = 0;
-      const yUnit = 1 - (i / (globeCount - 1)) * 2;
-      const radiusAtLat = Math.sqrt(Math.max(0, 1 - yUnit * yUnit));
-      const lon = ((goldenAngle * i) % (Math.PI * 2)) - Math.PI;
-      const lat = Math.asin(yUnit);
-      isContinent = isEarthContinent(lat, lon);
-      const R = isContinent ? 1.12 : 1.09;
-      x3 = Math.cos(lon) * radiusAtLat * R;
-      y3 = yUnit * R;
-      z3 = Math.sin(lon) * radiusAtLat * R;
+    if (i < dnaStrandCount) {
+      const isStrandB = i % 2 === 1;
+      g3 = isStrandB ? 1 : 0;
+      const strandIdx = Math.floor(i / 2);
+      const strandTotal = dnaStrandCount / 2;
+      const s = strandIdx / (strandTotal - 1) + (r1 - 0.5) * 0.004;
+      const clampedS = Math.max(0, Math.min(1, s));
+      const phaseOffset = isStrandB ? Math.PI : 0;
+      const theta = clampedS * omega + phaseOffset;
+
+      const px0 = Math.cos(theta) * dnaR;
+      const py0 = -dnaHalfH + clampedS * (dnaHalfH * 2);
+      const pz0 = Math.sin(theta) * dnaR;
+
+      const tx = -dnaR * omega * Math.sin(theta);
+      const ty = vySlope;
+      const tz = dnaR * omega * Math.cos(theta);
+      const T = norm3(tx, ty, tz);
+
+      const rx = -Math.cos(theta);
+      const rz = -Math.sin(theta);
+      const B = norm3(...cross3(T[0], T[1], T[2], rx, 0, rz));
+      const N = norm3(...cross3(B[0], B[1], B[2], T[0], T[1], T[2]));
+
+      const phi = r2 * Math.PI * 2;
+      const shellBias = r3 < 0.72 ? 0.8 + r4 * 0.24 : 0.25 + r4 * 0.65;
+      const rad = strandTubeR * shellBias;
+      const cosP = Math.cos(phi);
+      const sinP = Math.sin(phi);
+
+      x3 = px0 + rad * (cosP * N[0] + sinP * B[0]);
+      y3 = py0 + rad * (cosP * N[1] + sinP * B[1]);
+      z3 = pz0 + rad * (cosP * N[2] + sinP * B[2]);
     } else {
-      g3 = 1;
-      const j = i - globeCount;
-      const ringTotal = PARTICLE_COUNT - globeCount;
-      const ang = (j / ringTotal) * Math.PI * 2;
-      const ringR = 1.48 + ((j % 3) - 1) * 0.03;
-      x3 = Math.cos(ang) * ringR;
-      y3 = Math.sin(ang) * 0.28;
-      z3 = Math.sin(ang) * ringR * 0.92;
+      g3 = 2;
+      const rungParticleIdx = i - dnaStrandCount;
+      const rungIndex = rungParticleIdx % totalRungs;
+      const s = (rungIndex + 0.5) / totalRungs;
+      const theta = s * omega;
+      const yBase = -dnaHalfH + s * (dnaHalfH * 2);
+
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+      const spanR = dnaR - strandTubeR * 0.55;
+      const xA = cosT * spanR;
+      const zA = sinT * spanR;
+      const xB = -xA;
+      const zB = -zA;
+
+      const along = r1;
+      const tangX = -sinT;
+      const tangZ = cosT;
+      const phi = r2 * Math.PI * 2;
+      const rad = rungTubeR * (0.45 + r3 * 0.62);
+      const offTang = Math.cos(phi) * rad;
+      const offY = Math.sin(phi) * rad;
+
+      x3 = xA + (xB - xA) * along + tangX * offTang;
+      y3 = yBase + offY;
+      z3 = zA + (zB - zA) * along + tangZ * offTang;
     }
 
+    // =========================================================================
+    // 4. DISPERSED FULL-BLEED BACKGROUND DUST (HANDOFF TO HONORS STAGE)
+    // =========================================================================
+    const x4 = (r1 - 0.5) * 5.6;
+    const y4 = (r2 - 0.5) * 3.4;
+    const z4 = (r3 - 0.5) * 1.4;
+
+    // Dramatic Bokeh Size & Enhanced Monochrome Twinkle
+    const size =
+      r5 < 0.54
+        ? 0.48 + r6 * 0.52
+        : r5 < 0.86
+        ? 1.15 + r6 * 1.05
+        : 2.55 + Math.pow(r6, 1.3) * 2.55;
+
+    const isFocalGrain = r5 >= 0.78;
+    const baseAlpha =
+      r5 < 0.54
+        ? 0.08 + r4 * 0.30
+        : r5 < 0.86
+        ? 0.34 + r4 * 0.48
+        : 0.58 + r4 * 0.42;
+
     list.push({
-      x1,
-      y1,
-      z1,
+      x0,
+      y0,
+      z0,
+      g0,
+      x1Local,
+      y1Local,
+      z1Local,
+      cx1,
+      cy1,
+      cz1,
       g1,
-      x2Local,
-      y2Local,
-      z2Local,
-      cx2,
-      cy2,
-      cz2,
+      funnelY,
+      funnelRadius,
+      funnelAngle0,
+      funnelNormY,
       g2,
       x3,
       y3,
       z3,
       g3,
-      isContinent,
+      x4,
+      y4,
+      z4,
+      driftFreqX: 0.16 + r6 * 0.25,
+      driftFreqY: 0.14 + r7 * 0.24,
       px: 0,
       py: 0,
-      size: 1.4 + (i % 4) * 0.45,
-      alpha: 0.5 + (i % 6) * 0.09,
-      phase: i * 0.13,
-      isBrightNode: i % 4 === 0,
+      pz: 0,
+      size,
+      baseAlpha,
+      phaseA: r1 * Math.PI * 2,
+      phaseB: r2 * Math.PI * 2,
+      twinkleSpeedA: 1.2 + r3 * 3.6,
+      twinkleSpeedB: 1.8 + r7 * 4.2,
+      sparkExponent: r7 > 0.70 ? 2.4 : 1.35,
+      hasFilament: i % 20 === 0,
+      isFocalGrain,
     });
   }
 
@@ -304,14 +376,22 @@ function createParticles(): Particle[] {
 }
 
 /**
- * Semantic 60fps Canvas 2D Particle Choreography (560 particles):
- * - Beat 1 (0.00 -> 0.34): LEFT (0.24W) Monumental 3D "AI" Letters
- * - Beat 2 (0.34 -> 0.68): RIGHT (0.76W) Twin Rotating 4-Point AI Sparkle Stars (1 large + 1 small)
- * - Beat 3 (0.68 -> 1.00): LEFT (0.24W) Rotating 3D Earth Globe with Continent Glow & Orbital Ring
+ * Monochrome 4,800-Grain Volumetric Stardust Particle Field:
+ * - High density, bold bokeh contrast (0.48px..5.1px), crisp crystalline monochrome twinkle
+ * - Shapes: Orb -> AI Star -> Vortex Funnel -> 3D Tubular DNA -> Dispersed Honors Background Dust
  */
-export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
+export function AiParticleField({
+  scrollYProgress,
+  includeIntroOrb = false,
+  invertProgress,
+  active = true,
+}: AiParticleFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const progressRef = useRef(0);
+  const invertRef = useRef(includeIntroOrb ? 0 : 1);
+  const activeRef = useRef(active);
+  activeRef.current = active;
+  const wakeRef = useRef<(() => void) | null>(null);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
     x: -9999,
     y: -9999,
@@ -327,12 +407,26 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
   }, [scrollYProgress]);
 
   useEffect(() => {
+    if (!invertProgress) {
+      invertRef.current = includeIntroOrb ? 0 : 1;
+      return;
+    }
+    invertRef.current = invertProgress.get();
+    return invertProgress.on('change', (v) => {
+      invertRef.current = v;
+    });
+  }, [invertProgress, includeIntroOrb]);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const particles = createParticles();
+    const lightAtlas = getBokehAtlas('light');
+    const silverAtlas = getBokehAtlas('silver');
+    const darkAtlas = getBokehAtlas('dark');
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -374,135 +468,216 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
     const startTime = performance.now();
 
     const renderFrame = (now: number) => {
-      if (!isVisible || canvas.offsetParent === null || width <= 0 || height <= 0) {
+      if (
+        !activeRef.current ||
+        !isVisible ||
+        document.hidden ||
+        canvas.offsetParent === null ||
+        width <= 0 ||
+        height <= 0
+      ) {
         rafId = 0;
         return;
       }
+
       const elapsed = prefersReduced ? 0 : (now - startTime) * 0.001;
-      const p = prefersReduced ? 0 : progressRef.current;
+      const rawP = prefersReduced ? (includeIntroOrb ? 0.36 : 0) : progressRef.current;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Left (0.24W) -> Right (0.76W) -> Left (0.24W)
-      const goRight = smoothstep(0.28, 0.42, p);
-      const returnLeft = smoothstep(0.62, 0.76, p);
-      const xRatio = 0.24 + (goRight - returnLeft) * 0.52;
-      const centerX = width * xRatio;
+      let w0Weight = 0;
+      let w1Weight = 1;
+      let w2Weight = 0;
+      let w3Weight = 0;
+      let w4Weight = 0;
+      let centerX = width * 0.24;
+      let travelEnergy = 0;
+      const inkInvert = includeIntroOrb ? invertRef.current : 1;
+
+      if (includeIntroOrb) {
+        const toStar = smoothstep(0.28, 0.38, rawP);
+        const toVortex = smoothstep(0.49, 0.60, rawP);
+        const toDna = smoothstep(0.69, 0.79, rawP);
+        const toScatter = smoothstep(0.86, 0.96, rawP);
+
+        w0Weight = 1 - toStar;
+        w1Weight = toStar * (1 - toVortex);
+        w2Weight = toVortex * (1 - toDna);
+        w3Weight = toDna * (1 - toScatter);
+        w4Weight = toScatter;
+
+        centerX =
+          width *
+          (0.50 - toStar * 0.26 + toVortex * 0.52 - toDna * 0.52 + toScatter * 0.26);
+
+        travelEnergy =
+          Math.sin(toStar * Math.PI) * 0.28 +
+          Math.sin(toVortex * Math.PI) * 0.24 +
+          Math.sin(toDna * Math.PI) * 0.24 +
+          Math.sin(toScatter * Math.PI) * 0.20;
+      } else {
+        const goRight = smoothstep(0.28, 0.42, rawP);
+        const returnLeft = smoothstep(0.62, 0.76, rawP);
+        centerX = width * (0.24 + (goRight - returnLeft) * 0.52);
+        w1Weight = 1 - goRight;
+        w2Weight = goRight * (1 - returnLeft);
+        w3Weight = returnLeft;
+        travelEnergy =
+          Math.sin(goRight * Math.PI) * 0.24 + Math.sin(returnLeft * Math.PI) * 0.24;
+      }
+
       const centerY = height * 0.5;
-      const baseScale = Math.min(width, height) * 0.265;
+      const baseScale =
+        Math.min(width, height) *
+        (includeIntroOrb && w0Weight > 0.5
+          ? 0.282
+          : w3Weight > 0.5
+          ? 0.295
+          : 0.272);
 
-      // Soft localized luminous aura anchored behind the active constellation
-      const auraGrad = ctx.createRadialGradient(
-        centerX,
-        centerY,
-        0,
-        centerX,
-        centerY,
-        baseScale * 1.7
-      );
-      auraGrad.addColorStop(0, 'rgba(255, 255, 255, 0.11)');
-      auraGrad.addColorStop(0.55, 'rgba(180, 180, 180, 0.045)');
-      auraGrad.addColorStop(1, 'rgba(15, 15, 15, 0)');
-      ctx.fillStyle = auraGrad;
-      ctx.fillRect(0, 0, width, height);
+      const normPtrX =
+        pointerRef.current.active && !prefersReduced
+          ? (pointerRef.current.x / Math.max(1, width) - 0.5) * 0.55
+          : 0;
+      const normPtrY =
+        pointerRef.current.active && !prefersReduced
+          ? (pointerRef.current.y / Math.max(1, height) - 0.5) * 0.45
+          : 0;
 
-      // Smooth morph blending weights
-      const w2 = smoothstep(0.27, 0.42, p);
-      const w3 = smoothstep(0.61, 0.76, p);
-      const w1Weight = 1 - w2;
-      const w2Weight = w2 * (1 - w3);
-      const w3Weight = w3;
+      const orbYaw = rawP * Math.PI * 7.2 + elapsed * 0.14 + normPtrX;
+      const orbPitch = Math.sin(rawP * Math.PI * 2.2) * 0.35 + normPtrY + 0.18;
+      const cosOrbY = Math.cos(orbYaw);
+      const sinOrbY = Math.sin(orbYaw);
+      const cosOrbX = Math.cos(orbPitch);
+      const sinOrbX = Math.sin(orbPitch);
 
-      // Shape-specific transforms keep each silhouette iconic & sculptural:
-      // 1) "AI" breathes softly with subtle floating hover & neural depth ripple
-      const aiYaw = Math.sin(elapsed * 0.72) * 0.26;
-      const aiPitch = Math.sin(elapsed * 0.98) * 0.13;
-      const aiFloatY = Math.sin(elapsed * 1.15) * 0.045;
-      const cosAiY = Math.cos(aiYaw);
-      const sinAiY = Math.sin(aiYaw);
-      const cosAiX = Math.cos(aiPitch);
-      const sinAiX = Math.sin(aiPitch);
-      // Traveling subtle luminous neural wave sweeping left-to-right across "AI"
-      const aiPulseX = -1.35 + ((elapsed * 0.34) % 1) * 2.75;
-
-      // 2) Twin 3D faceted 4-point crystals rotate gently in 3D space (yaw + pitch, NO clockwise Z spin)
-      const bigYaw = Math.sin(elapsed * 0.78) * 0.44;
-      const bigPitch = Math.cos(elapsed * 0.62) * 0.28;
+      const bigYaw = Math.sin(elapsed * 0.52) * 0.36 + rawP * 1.4;
+      const bigPitch = Math.cos(elapsed * 0.44) * 0.22;
       const cosBigY = Math.cos(bigYaw);
       const sinBigY = Math.sin(bigYaw);
       const cosBigX = Math.cos(bigPitch);
       const sinBigX = Math.sin(bigPitch);
 
-      const smallYaw = Math.sin(elapsed * 0.96 + 1.35) * 0.5;
-      const smallPitch = Math.cos(elapsed * 0.8 + 0.7) * 0.32;
-      const smallFloatY = Math.sin(elapsed * 1.35 + 0.6) * 0.04;
+      const smallYaw = Math.sin(elapsed * 0.72 + 1.3) * 0.46;
+      const smallPitch = Math.cos(elapsed * 0.6 + 0.7) * 0.28;
+      const smallFloatY = Math.sin(elapsed * 1.1 + 0.5) * 0.04;
       const cosSmallY = Math.cos(smallYaw);
       const sinSmallY = Math.sin(smallYaw);
       const cosSmallX = Math.cos(smallPitch);
       const sinSmallX = Math.sin(smallPitch);
 
-      // 3) Rotating 3D Earth with authentic 23.4 deg axial tilt
-      const earthSpin = elapsed * 0.36;
-      const earthTilt = 0.38;
-      const cosEY = Math.cos(earthSpin);
-      const sinEY = Math.sin(earthSpin);
-      const cosET = Math.cos(earthTilt);
-      const sinET = Math.sin(earthTilt);
+      const funnelTilt = 0.15;
+      const cosFT = Math.cos(funnelTilt);
+      const sinFT = Math.sin(funnelTilt);
 
-      // Swirling transition dispersion when moving Left <-> Right
-      const travelEnergy =
-        Math.sin(goRight * Math.PI) * 0.26 + Math.sin(returnLeft * Math.PI) * 0.26;
+      const dnaSpin = elapsed * 0.36 + rawP * 2.2;
+      const dnaTilt = -0.36;
+      const cosDY = Math.cos(dnaSpin);
+      const sinDY = Math.sin(dnaSpin);
+      const cosDT = Math.cos(dnaTilt);
+      const sinDT = Math.sin(dnaTilt);
 
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
 
-        // --- Transformed Coord 1: Living Sculptural "AI" ---
-        const aiBreath = 1 + Math.sin(elapsed * 1.9 + pt.phase) * 0.014;
-        const x1b = pt.x1 * aiBreath;
-        const y1b = pt.y1 * aiBreath + aiFloatY;
-        const z1b = pt.z1 + Math.sin(elapsed * 2.1 - pt.x1 * 2.5) * 0.032;
-        const ax = x1b * cosAiY - z1b * sinAiY;
-        const az0 = x1b * sinAiY + z1b * cosAiY;
-        const ay = y1b * cosAiX - az0 * sinAiX;
-        const az = y1b * sinAiX + az0 * cosAiX;
-
-        // --- Transformed Coord 2: Twin 3D Oscillating 4-Point AI Crystals ---
-        const isBig = pt.g2 === 0;
-        const cyYaw = isBig ? cosBigY : cosSmallY;
-        const syYaw = isBig ? sinBigY : sinSmallY;
-        const cxPitch = isBig ? cosBigX : cosSmallX;
-        const sxPitch = isBig ? sinBigX : sinSmallX;
-
-        const sx1 = pt.x2Local * cyYaw - pt.z2Local * syYaw;
-        const sz1 = pt.x2Local * syYaw + pt.z2Local * cyYaw;
-        const sy1 = pt.y2Local * cxPitch - sz1 * sxPitch;
-        const sz2 = pt.y2Local * sxPitch + sz1 * cxPitch;
-
-        const sx = sx1 + pt.cx2;
-        const sy = sy1 + pt.cy2 + (isBig ? 0 : smallFloatY);
-        const sz = sz2 + pt.cz2;
-
-        // --- Transformed Coord 3: Rotating Earth + Orbital Ring ---
-        const spinSpeed = pt.g3 === 0 ? 1 : -0.65;
-        const cosE = spinSpeed === 1 ? cosEY : Math.cos(earthSpin * spinSpeed);
-        const sinE = spinSpeed === 1 ? sinEY : Math.sin(earthSpin * spinSpeed);
-        const ex0 = pt.x3 * cosE - pt.z3 * sinE;
-        const ez0 = pt.x3 * sinE + pt.z3 * cosE;
-        const ey = pt.y3 * cosET - ez0 * sinET;
-        const ez = pt.y3 * sinET + ez0 * cosET;
-        const ex = ex0;
-
-        // Blend across the 3 semantic shapes
-        let mx = ax * w1Weight + sx * w2Weight + ex * w3Weight;
-        let my = ay * w1Weight + sy * w2Weight + ey * w3Weight;
-        let mz = az * w1Weight + sz * w2Weight + ez * w3Weight;
-
-        if (travelEnergy > 0.01) {
-          mx += Math.cos(pt.phase + elapsed * 2.5) * travelEnergy;
-          my += Math.sin(pt.phase * 1.3 + elapsed * 2.5) * travelEnergy;
+        // --- 0. Orb ---
+        let mx0 = 0;
+        let my0 = 0;
+        let mz0 = 0;
+        if (w0Weight > 0.002) {
+          const ox1 = pt.x0 * cosOrbY - pt.z0 * sinOrbY;
+          const oz1 = pt.x0 * sinOrbY + pt.z0 * cosOrbY;
+          my0 = pt.y0 * cosOrbX - oz1 * sinOrbX;
+          mz0 = pt.y0 * sinOrbX + oz1 * cosOrbX;
+          mx0 = ox1;
         }
 
-        const perspective = 2.8 / (2.8 - mz * 0.65);
+        // --- 1. AI Stars ---
+        let mx1 = 0;
+        let my1 = 0;
+        let mz1 = 0;
+        if (w1Weight > 0.002) {
+          const isBig = pt.g1 === 0;
+          const cyYaw = isBig ? cosBigY : cosSmallY;
+          const syYaw = isBig ? sinBigY : sinSmallY;
+          const cxPitch = isBig ? cosBigX : cosSmallX;
+          const sxPitch = isBig ? sinBigX : sinSmallX;
+
+          const sx1 = pt.x1Local * cyYaw - pt.z1Local * syYaw;
+          const sz1 = pt.x1Local * syYaw + pt.z1Local * cyYaw;
+          const sy1 = pt.y1Local * cxPitch - sz1 * sxPitch;
+          const sz2 = pt.y1Local * sxPitch + sz1 * cxPitch;
+
+          mx1 = sx1 + pt.cx1;
+          my1 = sy1 + pt.cy1 + (isBig ? 0 : smallFloatY);
+          mz1 = sz2 + pt.cz1;
+        }
+
+        // --- 2. Vortex Funnel ---
+        let mx2 = 0;
+        let my2 = 0;
+        let mz2 = 0;
+        if (w2Weight > 0.002) {
+          const angularRate = 1.15 + (1 - pt.funnelNormY) * 1.95;
+          const theta = pt.funnelAngle0 + elapsed * angularRate + rawP * 3.5;
+          const swayX =
+            Math.sin(elapsed * 1.1 + pt.funnelNormY * 2.8) * (1 - pt.funnelNormY) * 0.08;
+          const fx0 = Math.cos(theta) * pt.funnelRadius + swayX;
+          const fy0 = pt.funnelY;
+          const fz0 = Math.sin(theta) * pt.funnelRadius;
+          mx2 = fx0 * cosFT - fy0 * sinFT;
+          my2 = fx0 * sinFT + fy0 * cosFT;
+          mz2 = fz0;
+        }
+
+        // --- 3. Volumetric DNA Double Helix ---
+        let mx3 = 0;
+        let my3 = 0;
+        let mz3 = 0;
+        if (w3Weight > 0.002) {
+          const dx0 = pt.x3 * cosDY - pt.z3 * sinDY;
+          const dz0 = pt.x3 * sinDY + pt.z3 * cosDY;
+          const dy0 = pt.y3;
+          mx3 = dx0 * cosDT - dy0 * sinDT;
+          my3 = dx0 * sinDT + dy0 * cosDT;
+          mz3 = dz0;
+        }
+
+        // --- 4. Dispersed Ambient Dust ---
+        let mx4 = 0;
+        let my4 = 0;
+        let mz4 = 0;
+        if (w4Weight > 0.002) {
+          mx4 = pt.x4 + Math.sin(elapsed * pt.driftFreqX + pt.phaseA) * 0.14;
+          my4 = pt.y4 + Math.cos(elapsed * pt.driftFreqY + pt.phaseB) * 0.12;
+          mz4 = pt.z4;
+        }
+
+        let mx =
+          mx0 * w0Weight +
+          mx1 * w1Weight +
+          mx2 * w2Weight +
+          mx3 * w3Weight +
+          mx4 * w4Weight;
+        let my =
+          my0 * w0Weight +
+          my1 * w1Weight +
+          my2 * w2Weight +
+          my3 * w3Weight +
+          my4 * w4Weight;
+        let mz =
+          mz0 * w0Weight +
+          mz1 * w1Weight +
+          mz2 * w2Weight +
+          mz3 * w3Weight +
+          mz4 * w4Weight;
+
+        if (travelEnergy > 0.01) {
+          mx += Math.cos(pt.phaseA + elapsed * 2.6) * travelEnergy;
+          my += Math.sin(pt.phaseB + elapsed * 2.6) * travelEnergy;
+        }
+
+        const perspective = 2.65 / (2.65 - mz * 0.72);
         let screenX = centerX + mx * baseScale * perspective;
         let screenY = centerY + my * baseScale * perspective;
 
@@ -510,9 +685,9 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
           const dx = screenX - pointerRef.current.x;
           const dy = screenY - pointerRef.current.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 19000 && distSq > 1) {
+          if (distSq < 18500 && distSq > 1) {
             const dist = Math.sqrt(distSq);
-            const push = (1 - dist / 138) * 28;
+            const push = (1 - dist / 136) * 22;
             screenX += (dx / dist) * push;
             screenY += (dy / dist) * push;
           }
@@ -520,86 +695,101 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
 
         pt.px = screenX;
         pt.py = screenY;
+        pt.pz = mz;
       }
 
-      // Draw crisp short filaments ONLY within the same letter/star/globe group to preserve sharp edges
-      ctx.lineWidth = 0.72;
-      const inTransition = travelEnergy > 0.08;
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        const b = particles[(i + 3) % particles.length];
-        if (!inTransition) {
-          const sameGroup =
-            w1Weight > 0.6
-              ? a.g1 === b.g1
-              : w2Weight > 0.6
-              ? a.g2 === b.g2
-              : a.g3 === b.g3;
-          if (!sameGroup) continue;
-        }
-        const dx = a.px - b.px;
-        const dy = a.py - b.py;
-        const d2 = dx * dx + dy * dy;
-        const maxDistSq = w1Weight > 0.6 ? 2600 : 4800;
-        if (d2 < maxDistSq) {
-          const lineAlpha = (1 - d2 / maxDistSq) * 0.26;
-          ctx.strokeStyle = a.isBrightNode
-            ? `rgba(255, 255, 255, ${(lineAlpha * 0.92).toFixed(3)})`
-            : `rgba(195, 195, 195, ${lineAlpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(a.px, a.py);
-          ctx.lineTo(b.px, b.py);
-          ctx.stroke();
+      const rgb = Math.round(17 + inkInvert * 238);
+      const midRgb = Math.round(52 + inkInvert * 186);
+
+      // Hairline filaments only on Orb / Star / Vortex
+      if (w3Weight + w4Weight < 0.45) {
+        ctx.lineWidth = 0.5;
+        const inTransition = travelEnergy > 0.12;
+        for (let i = 0; i < particles.length; i++) {
+          const a = particles[i];
+          if (!a.hasFilament) continue;
+          const b = particles[(i + 6) % particles.length];
+
+          if (!inTransition) {
+            const sameGroup =
+              w0Weight > 0.55
+                ? a.g0 === b.g0 && a.g0 > 0
+                : w1Weight > 0.55
+                ? a.g1 === b.g1
+                : a.g2 === b.g2;
+            if (!sameGroup) continue;
+          }
+
+          const dx = a.px - b.px;
+          const dy = a.py - b.py;
+          const d2 = dx * dx + dy * dy;
+          const maxDistSq = w0Weight > 0.55 ? 3600 : 2100;
+          if (d2 < maxDistSq) {
+            const depthFade = 0.5 + Math.max(-0.35, Math.min(0.45, a.pz * 0.35));
+            const lineAlpha = (1 - d2 / maxDistSq) * 0.11 * depthFade;
+            ctx.strokeStyle = `rgba(${midRgb}, ${midRgb}, ${midRgb}, ${lineAlpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.px, a.py);
+            ctx.lineTo(b.px, b.py);
+            ctx.stroke();
+          }
         }
       }
 
-      // Render luminous monochrome particles (crisp white continents over subtle charcoal-gray oceans)
+      // Scattered background dust softens calmly into light canvas decor
+      const ambientSoftener = 1 - w4Weight * 0.72;
+
+      const isDarkBg = inkInvert >= 0.5;
+      if (isDarkBg) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+      }
+
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
-        const continentBoost = w3Weight * (pt.isContinent ? 1 : -0.35);
+        const depthFactor = Math.max(0.22, Math.min(1.26, 0.72 + pt.pz * 0.44));
 
-        if (w3Weight > 0.6 && pt.g3 === 0) {
-          if (pt.isContinent) {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-            ctx.beginPath();
-            ctx.arc(pt.px, pt.py, pt.size * 2.0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-            ctx.beginPath();
-            ctx.arc(pt.px, pt.py, pt.size * 1.18, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = 'rgba(145, 145, 145, 0.42)';
-            ctx.beginPath();
-            ctx.arc(pt.px, pt.py, pt.size * 0.85, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          continue;
-        }
+        // Crisp high-contrast monochrome opacity twinkle
+        const rawWave =
+          0.5 +
+          0.5 *
+            Math.sin(elapsed * pt.twinkleSpeedA + pt.phaseA) *
+            Math.cos(elapsed * pt.twinkleSpeedB + pt.phaseB);
+        const twinkle = Math.pow(rawWave, pt.sparkExponent);
+        const alphaMod = pt.isFocalGrain
+          ? 0.14 + twinkle * 0.86
+          : 0.26 + twinkle * 0.74;
 
-        const aiNeuralWave =
-          w1Weight > 0.5
-            ? Math.max(0, 1 - Math.abs(pt.x1 - aiPulseX) * 2.4) * w1Weight
-            : 0;
+        // True camera depth-of-field blur: sharp near focal plane, dreamy bokeh far/near
+        const randLens = (i * 0.6180339887) % 1;
+        const dof = Math.min(1, Math.abs(pt.pz - 0.1) * 0.92 + randLens * 0.42);
+        const isBokehOrb = dof > 0.62 && randLens > 0.36;
 
-        if (pt.isBrightNode || continentBoost > 0.3 || aiNeuralWave > 0.35) {
-          ctx.fillStyle = `rgba(245, 245, 245, ${(0.16 + aiNeuralWave * 0.22).toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(pt.px, pt.py, pt.size * (1.95 + aiNeuralWave * 0.45), 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(
-            1,
-            pt.alpha + 0.36 + aiNeuralWave * 0.2
-          ).toFixed(2)})`;
-        } else if (i % 3 === 0) {
-          ctx.fillStyle = `rgba(232, 232, 232, ${Math.min(0.95, pt.alpha + 0.2).toFixed(2)})`;
-        } else {
-          ctx.fillStyle = `rgba(176, 176, 176, ${Math.min(0.88, pt.alpha + 0.08).toFixed(2)})`;
-        }
-        ctx.beginPath();
-        ctx.arc(pt.px, pt.py, pt.size * (1 + aiNeuralWave * 0.2), 0, Math.PI * 2);
-        ctx.fill();
+        const baseRadius = pt.size * (0.58 + depthFactor * 0.42);
+        const radius = isBokehOrb
+          ? baseRadius * (1.85 + randLens * 1.45)
+          : baseRadius * (1.1 + dof * 0.55);
+
+        // Soften alpha on large out-of-focus bokeh orbs so they glow ethereally without clutter
+        const bokehSoften = isBokehOrb ? 0.34 : 0.72 + (1 - dof) * 0.28;
+        const finalAlpha = Math.max(
+          0.02,
+          Math.min(0.95, pt.baseAlpha * depthFactor * alphaMod * ambientSoftener * bokehSoften)
+        );
+
+        const atlas = isDarkBg
+          ? pt.isFocalGrain && !isBokehOrb
+            ? lightAtlas
+            : silverAtlas
+          : darkAtlas;
+
+        drawBokehParticle(ctx, atlas, pt.px, pt.py, radius, finalAlpha, dof);
       }
+
+      if (isDarkBg) {
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
 
       if (!prefersReduced) {
         rafId = requestAnimationFrame(renderFrame);
@@ -607,7 +797,7 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
     };
 
     const ensureRunning = () => {
-      if (isVisible && canvas.offsetParent !== null) {
+      if (activeRef.current && isVisible && !document.hidden && canvas.offsetParent !== null) {
         handleResize();
         if (!rafId) {
           rafId = requestAnimationFrame(renderFrame);
@@ -615,10 +805,30 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        ensureRunning();
+      }
+    };
+
+    wakeRef.current = () => {
+      if (activeRef.current) {
+        ensureRunning();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible) {
+        if (isVisible && activeRef.current) {
           ensureRunning();
         } else if (rafId) {
           cancelAnimationFrame(rafId);
@@ -628,18 +838,27 @@ export function AiParticleField({ scrollYProgress }: AiParticleFieldProps) {
       { threshold: 0.02 }
     );
     io.observe(canvas);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    rafId = requestAnimationFrame(renderFrame);
+    if (activeRef.current && !document.hidden) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
 
     return () => {
+      wakeRef.current = null;
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, includeIntroOrb, invertProgress]);
+
+  useEffect(() => {
+    wakeRef.current?.();
+  }, [active]);
 
   return (
     <canvas
