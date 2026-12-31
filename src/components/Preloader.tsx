@@ -124,19 +124,39 @@ export function Preloader({ onRevealStart, onSettled }: PreloaderProps = {}) {
         })
     );
 
+    const mainCssEl =
+      typeof document !== 'undefined'
+        ? (document.getElementById('ellay-main-css') as HTMLLinkElement | null)
+        : null;
+    const isMainCssReady = () =>
+      !mainCssEl || mainCssEl.dataset.loaded === '1' || mainCssEl.media === 'all' || Boolean(mainCssEl.sheet && mainCssEl.media !== 'print');
+
+    const cssPromise = isMainCssReady()
+      ? Promise.resolve()
+      : new Promise<void>((resolve) => {
+          const done = () => resolve();
+          mainCssEl!.addEventListener('load', done, { once: true });
+          mainCssEl!.addEventListener('error', done, { once: true });
+          window.setTimeout(done, 2500);
+        });
+
     const readyGuard = Promise.race([
       Promise.all([fontPromise, ...imagePromises]),
       new Promise<void>((resolve) => window.setTimeout(resolve, 520)),
     ]);
 
-    readyGuard.then(() => {
+    Promise.all([readyGuard, cssPromise]).then(() => {
       assetsReady = true;
     });
 
     const failsafeTimer = window.setTimeout(() => {
       if (!cancelled) {
-        setProgress(100);
-        beginSettle();
+        cssPromise.then(() => {
+          if (!cancelled) {
+            setProgress(100);
+            beginSettle();
+          }
+        });
       }
     }, 950);
 

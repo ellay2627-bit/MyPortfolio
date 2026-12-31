@@ -180,6 +180,20 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'non-blocking-main-css',
+        apply: 'build',
+        enforce: 'post',
+        transformIndexHtml(html) {
+          return html.replace(
+            /<link\s+rel="stylesheet"\s+(?:crossorigin\s+)?href="(\/assets\/[^"]+\.css)"\s*\/?>/gi,
+            (_match, href: string) =>
+              `<link rel="preload" as="style" crossorigin href="${href}">\n    ` +
+              `<link id="ellay-main-css" rel="stylesheet" crossorigin href="${href}" media="print" onload="this.media='all';this.dataset.loaded='1'">\n    ` +
+              `<noscript><link rel="stylesheet" crossorigin href="${href}"></noscript>`
+          );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

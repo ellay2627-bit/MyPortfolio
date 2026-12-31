@@ -229,9 +229,28 @@ const pendingAssetsListeners = new Set<(map: Record<string, string>) => void>();
 let pendingAssetsWindowBound = false;
 
 let devMissingSyncAttempted = false;
+let devContentSyncAttempted = false;
+
+function syncExistingDraftToWorkspace(): void {
+  if (typeof window === 'undefined' || !import.meta.env.DEV || devContentSyncAttempted) return;
+  devContentSyncAttempted = true;
+  if (!isDraftPreviewEnabled()) return;
+  const draft = loadDraftContent();
+  if (!draft) return;
+  try {
+    if (JSON.stringify(draft) !== JSON.stringify(STATIC_SITE_CONTENT)) {
+      void syncWorkspaceContentNow(draft);
+    }
+  } catch {
+    // ignore serialization errors
+  }
+}
 
 function refreshSharedPendingAssets(): Promise<Record<string, string>> {
   if (pendingAssetsInFlight) return pendingAssetsInFlight;
+  if (import.meta.env.DEV) {
+    syncExistingDraftToWorkspace();
+  }
   pendingAssetsInFlight = getAllPendingAssets()
     .then((list: PendingUploadAsset[]) => {
       const next: Record<string, string> = {};
@@ -244,8 +263,17 @@ function refreshSharedPendingAssets(): Promise<Record<string, string>> {
 
       if (import.meta.env.DEV && !devMissingSyncAttempted && list.length > 0) {
         devMissingSyncAttempted = true;
+        let activeJson = '';
+        try {
+          activeJson = JSON.stringify(getActiveSiteContent());
+        } catch {
+          activeJson = '';
+        }
         for (const item of list) {
-          if (item.repoPath && item.base64Content) {
+          const stillReferenced =
+            Boolean(item.preserveUnreferenced) ||
+            (activeJson ? activeJson.includes(item.publicPath) : true);
+          if (stillReferenced && item.repoPath && item.base64Content) {
             void fetch('/__local-cms/save-asset', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
